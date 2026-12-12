@@ -77,6 +77,11 @@ pub fn show(ui: &mut Ui, state: &State, channel: &Channel, actions: &mut Vec<Act
     let locale = state.settings.language;
 
     results::panel(ui, |ui| {
+        if !state.page_videos.items().is_empty()
+            && !matches!(state.channel_tab, ChannelTab::About | ChannelTab::Playlists)
+        {
+            results::selection_bar(ui, state, actions);
+        }
         egui::ScrollArea::vertical()
             .auto_shrink(false)
             .show(ui, |ui| {
@@ -144,12 +149,7 @@ pub fn show(ui: &mut Ui, state: &State, channel: &Channel, actions: &mut Vec<Act
                 match &state.channel_tab {
                     ChannelTab::About => about(ui, state, actions),
                     ChannelTab::Playlists => playlists(ui, state, actions),
-                    tab => {
-                        if has_videos {
-                            results::selection_bar(ui, state, actions);
-                        }
-                        videos(ui, state, tab, actions);
-                    }
+                    tab => videos(ui, state, tab, actions),
                 }
             });
     });
@@ -313,9 +313,6 @@ fn channel_search(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
     if query != state.channel_query {
         actions.push(Action::SetChannelQuery(query.clone()));
     }
-    if field.has_focus() && ui.input(|input| input.key_pressed(egui::Key::Escape)) {
-        field.surrender_focus();
-    }
     if field.lost_focus()
         && ui.input(|input| input.key_pressed(egui::Key::Enter))
         && !query.trim().is_empty()
@@ -366,6 +363,7 @@ fn videos(ui: &mut Ui, state: &State, tab: &ChannelTab, actions: &mut Vec<Action
         },
         Listing::Ready(videos) => {
             let (columns, width) = widgets::grid_columns(ui.available_width(), CARD_WIDTH, GAP, 5);
+            results::grid(ui, state, columns, Vec::new());
             let row_height = widgets::video_card_height(ui, width);
             let row_count = videos.len().div_ceil(columns);
             let selected_row = state.cursor_moved.then_some(state.cursor / columns);

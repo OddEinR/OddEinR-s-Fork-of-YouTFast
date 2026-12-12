@@ -50,6 +50,8 @@ pub(super) fn show(ui: &mut egui::Ui, state: &State, actions: &mut Vec<Action>) 
     }
 }
 
+struct TabDrag(String);
+
 fn video_tab(
     ui: &mut egui::Ui,
     state: &State,
@@ -78,7 +80,27 @@ fn video_tab(
     let spec = state.applied_interface_style.spec();
     let tab_height = (spec.tab_bar_height - 8.0).clamp(24.0, 30.0);
     let tab_size = vec2(204.0, tab_height);
-    let (rect, response) = ui.allocate_exact_size(tab_size, Sense::click());
+    let (rect, response) = ui.allocate_exact_size(tab_size, Sense::click_and_drag());
+    if response.drag_started() {
+        response.dnd_set_drag_payload(TabDrag(id.to_owned()));
+    }
+    if let Some(drag) = response.dnd_hover_payload::<TabDrag>()
+        && drag.0 != id
+    {
+        ui.painter().hline(
+            rect.x_range(),
+            rect.bottom(),
+            Stroke::new(2.0, palette.accent),
+        );
+    }
+    if let Some(drag) = response.dnd_release_payload::<TabDrag>()
+        && drag.0 != id
+    {
+        actions.push(Action::MoveVideoTab {
+            id: drag.0.clone(),
+            target: id.to_owned(),
+        });
+    }
     response.widget_info(|| {
         egui::WidgetInfo::selected(egui::WidgetType::Button, true, selected, title)
     });
@@ -195,6 +217,25 @@ fn video_tab(
     } else if response.clicked() && !close_response.hovered() {
         actions.push(Action::SelectVideoTab(id.to_owned()));
     }
+    response.context_menu(|ui| {
+        if ui.button(tr(locale, "Copy link").as_ref()).clicked() {
+            actions.push(Action::CopyLink(video.url()));
+            ui.close();
+        }
+        if state.video_tabs.videos().nth(1).is_some()
+            && ui.button(tr(locale, "Close other tabs").as_ref()).clicked()
+        {
+            // Close the playing tab last to avoid starting intermediate videos.
+            let mut others: Vec<_> = state.video_tabs.videos().filter(|v| v.id != id).collect();
+            others.sort_by_key(|v| state.video_tabs.active() == Some(v.id.as_str()));
+            actions.extend(
+                others
+                    .into_iter()
+                    .map(|v| Action::CloseVideoTab(v.id.clone())),
+            );
+            ui.close();
+        }
+    });
     response.on_hover_text(hover);
 }
 

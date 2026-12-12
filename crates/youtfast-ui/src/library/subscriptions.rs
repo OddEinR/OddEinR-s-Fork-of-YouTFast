@@ -287,6 +287,7 @@ fn channel_grid_content(
         CHANNEL_GRID_GAP,
         4,
     );
+    results::grid(ui, state, columns, Vec::new());
     let selected_row = state.cursor_moved.then(|| state.cursor / columns);
     results::virtual_rows(
         ui,
@@ -751,7 +752,9 @@ fn paint_card_preview_strip(
         palette.secondary,
     );
 
-    if strip_resp.clicked() {
+    if strip_resp.middle_clicked() || (strip_resp.clicked() && ui.input(|i| i.modifiers.command)) {
+        actions.push(Action::OpenVideoTab(video.clone()));
+    } else if strip_resp.clicked() {
         actions.push(Action::Open(video.clone()));
     }
     strip_resp.hovered().then(|| {
@@ -938,6 +941,55 @@ mod tests {
         );
         assert!(texts.iter().any(|t| t == "Inside Modern Compilers"));
         assert!(texts.iter().any(|t| t.starts_with("Latest ·")));
+        let pos = output
+            .shapes
+            .iter()
+            .find_map(|shape| match &shape.shape {
+                egui::Shape::Text(text) if text.galley.text() == "Inside Modern Compilers" => {
+                    Some(Rect::from_min_size(text.pos, text.galley.size()).center())
+                }
+                _ => None,
+            })
+            .expect("preview title");
+        let video = &state.feed.items()[0];
+        for (button, modifiers, expected) in [
+            (
+                egui::PointerButton::Primary,
+                egui::Modifiers::NONE,
+                Action::Open(video.clone()),
+            ),
+            (
+                egui::PointerButton::Primary,
+                egui::Modifiers::COMMAND,
+                Action::OpenVideoTab(video.clone()),
+            ),
+            (
+                egui::PointerButton::Middle,
+                egui::Modifiers::NONE,
+                Action::OpenVideoTab(video.clone()),
+            ),
+        ] {
+            let mut actions = Vec::new();
+            for pressed in [true, false] {
+                let _ = ctx.run_ui(
+                    egui::RawInput {
+                        events: vec![
+                            egui::Event::ModifiersChanged(modifiers),
+                            egui::Event::PointerMoved(pos),
+                            egui::Event::PointerButton {
+                                pos,
+                                button,
+                                pressed,
+                                modifiers,
+                            },
+                        ],
+                        ..Default::default()
+                    },
+                    |ui| subscriptions(ui, &state, &mut actions),
+                );
+            }
+            assert_eq!(actions, [expected]);
+        }
     }
 
     #[test]

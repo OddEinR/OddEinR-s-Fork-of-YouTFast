@@ -2365,7 +2365,18 @@ impl App {
                 self.apply(ctx, Action::Navigate(View::Home));
                 self.state.video_tabs.request_new_tab();
             }
-            Action::CloseVideoTab(id) => self.close_video_tab(ctx, &id),
+            Action::MoveVideoTab { id, target } => self.state.video_tabs.move_to(&id, &target),
+            Action::ReopenVideoTab => {
+                if let Some(id) = self.state.video_tabs.reopen() {
+                    self.apply(ctx, Action::SelectVideoTab(id));
+                }
+            }
+            Action::CloseVideoTab(id) => {
+                if self.state.view != View::Watch && self.state.video_tabs.video(&id).is_some() {
+                    self.state.notice = Some("Tab closed".into());
+                }
+                self.close_video_tab(ctx, &id);
+            }
             Action::LoadExtras => self.load_extras(),
             Action::ToggleTranscript => {
                 self.state.transcript_open = !self.state.transcript_open;
@@ -2855,6 +2866,19 @@ impl App {
                 }
                 self.load_visible_for_you();
                 self.load_visible_home_feed();
+            }
+            Action::ShowShortcuts => self.state.keys_open = true,
+            Action::CopyLinkAtCurrentTime => {
+                if let (Some(video), Some(player)) = (&self.state.watching, &self.player) {
+                    let position = player.status().position;
+                    let seconds = if position.is_finite() {
+                        position.max(0.0) as u64
+                    } else {
+                        0
+                    };
+                    let url = util::video_link(&video.id, Some(seconds));
+                    self.apply(ctx, Action::CopyLink(url));
+                }
             }
             Action::CopyLink(url) => {
                 ctx.copy_text(url);

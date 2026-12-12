@@ -437,8 +437,8 @@ msgstr "Se unió el"
 msgid "Keyboard shortcuts"
 msgstr "Atajos de teclado"
 
-msgid "Keyboard shortcuts (?)"
-msgstr "Atajos de teclado (?)"
+msgid "Keyboard shortcuts (? / F1)"
+msgstr "Atajos de teclado (? / F1)"
 
 msgid "LIVE"
 msgstr "EN DIRECTO"
@@ -2072,6 +2072,7 @@ msgstr "No se pueden crear más listas en este dispositivo"
 
 msgid "Playlist is full"
 msgstr "La lista está llena"
+
 msgid "Picture-in-picture"
 msgstr "Imagen en imagen"
 
@@ -2083,6 +2084,7 @@ msgstr "Reproduciendo en imagen en imagen"
 
 msgid "Return video to main window"
 msgstr "Devolver el vídeo a la ventana principal"
+
 msgid "Command palette"
 msgstr "Paleta de comandos"
 
@@ -2674,3 +2676,90 @@ msgstr "5 MB/s"
 
 msgid "10 MB/s"
 msgstr "10 MB/s"
+
+msgid "Tab closed"
+msgstr "Pestaña cerrada"
+
+msgid "Close other tabs"
+msgstr "Cerrar otras pestañas"
+
+msgid "Search YouTube"
+msgstr "Buscar en YouTube"
+
+msgid "Video tabs"
+msgstr "Pestañas de vídeo"
+
+msgid "Switch account"
+msgstr "Cambiar de cuenta"
+
+msgid "Clear queue"
+msgstr "Vaciar cola"
+
+msgid "Clear queue?"
+msgstr "¿Vaciar cola?"
+
+msgid "Focus filter"
+msgstr "Enfocar filtro"
+
+msgid "Fill suggestion"
+msgstr "Completar sugerencia"
+
+msgid "Reopen tab"
+msgstr "Reabrir pestaña"
+
+msgid "Close miniplayer"
+msgstr "Cerrar minirreproductor"
+
+msgid "Grid columns"
+msgstr "Columnas de la cuadrícula"
+
+msgid "Select all"
+msgstr "Seleccionar todo"
+
+msgid "Select range"
+msgstr "Seleccionar rango"
+
+msgid "Open or close tab"
+msgstr "Abrir o cerrar pestaña"
+
+msgid "Temporary 2×"
+msgstr "2× temporal"
+
+msgid "Skip segment"
+msgstr "Saltar segmento"
+
+msgid "Tabs and lists"
+msgstr "Pestañas y listas"
+
+msgid "Middle click"
+msgstr "Clic central"
+
+msgid "Double click"
+msgstr "Doble clic"
+
+msgid "Hold Space / click"
+msgstr "Mantener espacio / clic"
+
+msgid "Shift+click"
+msgstr "Mayús+clic"
+
+msgid "Ctrl/Cmd+click"
+msgstr "Ctrl/Cmd+clic"
+
+msgid "Open in new tab"
+msgstr "Abrir en una pestaña nueva"
+
+msgid "Mouse 4 / 5"
+msgstr "Ratón 4 / 5"
+
+msgid "Back (Cmd+[)"
+msgstr "Atrás (Cmd+[)"
+
+msgid "Forward (Cmd+])"
+msgstr "Adelante (Cmd+])"
+
+msgid "Refresh page (Ctrl+R)"
+msgstr "Recargar página (Ctrl+R)"
+
+msgid "Refresh page (Cmd+R)"
+msgstr "Recargar página (Cmd+R)"

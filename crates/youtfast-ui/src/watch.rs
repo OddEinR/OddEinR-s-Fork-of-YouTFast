@@ -1846,14 +1846,16 @@ fn queue(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
         &tr(locale, "Queue"),
         Some(state.queue.len()),
         |ui| {
-            if widgets::button(
-                ui,
-                &state.palette,
-                &tr(locale, "Clear"),
-                widgets::ButtonStyle::Normal,
-            )
-            .clicked()
-            {
+            if widgets::confirm_clear(
+                widgets::button(
+                    ui,
+                    &state.palette,
+                    &tr(locale, "Clear"),
+                    widgets::ButtonStyle::Normal,
+                ),
+                locale,
+                "Queue",
+            ) {
                 actions.push(Action::ClearQueue);
             }
             for (index, video) in state.queue.iter().enumerate() {
@@ -1926,7 +1928,11 @@ fn queue(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     })
                     .inner;
                 let response = row.inner;
-                if response.clicked() {
+                if response.middle_clicked()
+                    || (response.clicked() && ui.input(|i| i.modifiers.command))
+                {
+                    actions.push(Action::OpenVideoTab(video.clone()));
+                } else if response.clicked() {
                     actions.push(Action::Open(video.clone()));
                 }
                 if row.response.dnd_hover_payload::<QueueDrag>().is_some() {

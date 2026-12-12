@@ -14,6 +14,139 @@ use youtfast_appearance::icons::Icon;
 use youtfast_appearance::theme;
 use youtfast_core::model::{Listing, Video, View};
 
+// Keys run before layout. Use the previous frame's column count, including
+// partial rows at the end of each date group in Home.
+#[derive(Clone)]
+struct Grid {
+    frame: u64,
+    view: View,
+    columns: usize,
+    groups: Vec<usize>,
+}
+
+pub(crate) fn grid(ui: &Ui, state: &State, columns: usize, groups: Vec<usize>) {
+    let grid = Grid {
+        frame: ui.ctx().cumulative_frame_nr(),
+        view: state.view,
+        columns: columns.max(1),
+        groups,
+    };
+    ui.data_mut(|data| data.insert_temp(egui::Id::new("listing grid"), grid));
+}
+
+impl Grid {
+    fn step(&self, cursor: usize, count: usize, key: egui::Key) -> usize {
+        let i = self.groups.partition_point(|&start| start <= cursor);
+        let start = i.checked_sub(1).map_or(0, |n| self.groups[n]);
+        let end = self.groups.get(i).copied().unwrap_or(count).min(count);
+        let column = (cursor - start) % self.columns;
+        let left = cursor - column;
+        let right = (left + self.columns).min(end);
+        match key {
+            egui::Key::H | egui::Key::ArrowLeft => cursor.saturating_sub(1).max(left),
+            egui::Key::L | egui::Key::ArrowRight => (cursor + 1).min(right - 1),
+            egui::Key::J if right < count => {
+                let limit = self
+                    .groups
+                    .get(i + usize::from(right == end))
+                    .copied()
+                    .unwrap_or(count);
+                (right + column).min(limit.min(count) - 1)
+            }
+            egui::Key::K if left > start => cursor - self.columns,
+            egui::Key::K if start > 0 => {
+                let prev = i.checked_sub(2).map_or(0, |n| self.groups[n]);
+                let last_row = start - 1 - (start - 1 - prev) % self.columns;
+                (last_row + column).min(start - 1)
+            }
+            _ => cursor,
+        }
+    }
+}
+
+pub(crate) fn listing_keys(
+    ctx: &egui::Context,
+    state: &mut State,
+    actions: &mut Vec<Action>,
+) -> bool {
+    use egui::Key;
+    if state.keys_open || state.player_menu != youtfast_app::PlayerMenu::Closed {
+        return false;
+    }
+    let Some((key, repeated)) = ctx.input(|input| {
+        input.events.iter().find_map(|event| {
+            let egui::Event::Key {
+                key,
+                pressed: true,
+                repeat,
+                modifiers,
+                ..
+            } = event
+            else {
+                return None;
+            };
+            let matches = match key {
+                Key::Enter => modifiers.command && !modifiers.shift && !modifiers.alt,
+                Key::H | Key::L => state.view != View::Channel && modifiers.is_none(),
+                Key::ArrowLeft | Key::ArrowRight | Key::J | Key::K | Key::Q | Key::W | Key::X => {
+                    modifiers.is_none()
+                }
+                _ => false,
+            };
+            matches.then_some((*key, *repeat))
+        })
+    }) else {
+        return false;
+    };
+    if matches!(key, Key::Enter | Key::Q | Key::W | Key::X) {
+        if !state.cursor_active || repeated {
+            return false;
+        }
+        let Some(Action::Open(video)) = super::open_at(state, state.cursor) else {
+            return false;
+        };
+        let modifiers = if key == Key::Enter {
+            egui::Modifiers::COMMAND
+        } else {
+            egui::Modifiers::NONE
+        };
+        ctx.input_mut(|input| input.consume_key(modifiers, key));
+        actions.push(match key {
+            Key::Enter => Action::OpenVideoTab(video),
+            Key::Q => Action::Enqueue { video, next: false },
+            Key::W => Action::ToggleWatchLater(video),
+            _ => Action::SelectVideo {
+                id: video.id,
+                index: state.cursor,
+                range: false,
+            },
+        });
+        return true;
+    }
+    let Some(grid) = ctx.data(|d| d.get_temp::<Grid>(egui::Id::new("listing grid"))) else {
+        return false;
+    };
+    if grid.frame + 1 != ctx.cumulative_frame_nr() || grid.view != state.view {
+        return false;
+    }
+    let count = super::cursor_count(state);
+    if count == 0 {
+        return false;
+    }
+    ctx.input_mut(|input| input.consume_key(egui::Modifiers::NONE, key));
+    if matches!(key, Key::ArrowLeft | Key::ArrowRight) {
+        ctx.memory_mut(|memory| memory.move_focus(egui::FocusDirection::None));
+    }
+    state.cursor = if state.cursor_active {
+        grid.step(state.cursor.min(count - 1), count, key)
+    } else {
+        0
+    };
+    state.cursor_moved = true;
+    state.cursor_active = true;
+    true
+}
+
 /// A page's central panel with DESIGN.md's padding: 24 px at the sides,
 /// 16 px at the top.
 pub fn panel(ui: &mut Ui, add_contents: impl FnOnce(&mut Ui)) {
@@ -221,47 +354,51 @@ fn rows<'a>(
     let locale = state.settings.language;
 
     let videos: Vec<&Video> = videos.into_iter().collect();
-    egui::ScrollArea::vertical()
-        .auto_shrink(false)
-        .show(ui, |ui| {
-            let height = if large {
-                (ui.available_width() / 2.0).clamp(168.0, 360.0) * 9.0 / 16.0 + 12.0
-            } else {
-                106.0
-            };
-            virtual_rows(
+    let mut draw = |ui: &mut Ui| {
+        let height = if large {
+            (ui.available_width() / 2.0).clamp(168.0, 360.0) * 9.0 / 16.0 + 12.0
+        } else {
+            106.0
+        };
+        virtual_rows(
+            ui,
+            height,
+            videos.len(),
+            state.cursor_moved.then_some(state.cursor),
+            |ui, index| {
+                let video = videos[index];
+                let selected = state.is_cursor(index);
+                let watched = widgets::watched(&state.library, video);
+                let response = if large {
+                    widgets::video_row_large(ui, state, video, watched, selected, locale)
+                } else {
+                    widgets::video_row(ui, state, video, None, watched, selected, locale)
+                };
+                if selected && state.cursor_moved {
+                    response.clone().scroll_to_me(None);
+                }
+                let selectable = (state.view != View::Watch).then_some(index);
+                widgets::video_interactions_at(ui, &response, state, video, selectable, actions);
+            },
+        );
+        if more {
+            widgets::more_row(
                 ui,
-                height,
-                videos.len(),
-                state.cursor_moved.then_some(state.cursor),
-                |ui, index| {
-                    let video = videos[index];
-                    let selected = state.is_cursor(index);
-                    let watched = widgets::watched(&state.library, video);
-                    let response = if large {
-                        widgets::video_row_large(ui, state, video, watched, selected, locale)
-                    } else {
-                        widgets::video_row(ui, state, video, None, watched, selected, locale)
-                    };
-                    if selected && state.cursor_moved {
-                        response.clone().scroll_to_me(None);
-                    }
-                    let selectable = (state.view != View::Watch).then_some(index);
-                    widgets::video_interactions_at(
-                        ui, &response, state, video, selectable, actions,
-                    );
-                },
+                state,
+                &state.results_more_state,
+                state.results_more.is_some(),
+                actions,
             );
-            if more {
-                widgets::more_row(
-                    ui,
-                    state,
-                    &state.results_more_state,
-                    state.results_more.is_some(),
-                    actions,
-                );
-            }
-        });
+        }
+    };
+    // Up next and Related share the watch page's own scroll offset.
+    if state.view == View::Watch {
+        draw(ui);
+    } else {
+        egui::ScrollArea::vertical()
+            .auto_shrink(false)
+            .show(ui, draw);
+    }
 }
 
 pub fn virtual_rows(
@@ -330,69 +467,82 @@ pub fn video_menu(
     video: &Video,
     actions: &mut Vec<Action>,
 ) {
-    let locale = state.settings.language;
-
     if !state.is_selecting() && response.middle_clicked() {
         actions.push(Action::OpenVideoTab(video.clone()));
     }
-    response.context_menu(|ui| {
-        if ui.button(tr(locale, "Open in new tab").as_ref()).clicked() {
-            actions.push(Action::OpenVideoTab(video.clone()));
-            ui.close();
-        }
-        if ui.button(tr(locale, "Play next").as_ref()).clicked() {
-            actions.push(Action::Enqueue {
-                video: video.clone(),
-                next: true,
-            });
-            ui.close();
-        }
-        if ui.button(tr(locale, "Add to queue").as_ref()).clicked() {
-            actions.push(Action::Enqueue {
-                video: video.clone(),
-                next: false,
-            });
-            ui.close();
-        }
-        let later = state.library.in_watch_later(&video.id);
-        let label = if later {
-            "Remove from Watch later"
-        } else {
-            "Watch later on this device"
-        };
-        if ui.button(tr(locale, label).as_ref()).clicked() {
-            actions.push(Action::ToggleWatchLater(video.clone()));
-            ui.close();
-        }
-        if state.settings.downloads.enabled && !video.live {
-            match state.download_button_state(&video.id) {
-                youtfast_app::DownloadButtonState::Deleting => {
-                    ui.add_enabled(false, egui::Button::new(tr(locale, "Deleting…").as_ref()));
-                }
-                youtfast_app::DownloadButtonState::Finished => {
-                    ui.add_enabled(
-                        false,
-                        egui::Button::new(tr(locale, "Downloaded ✓").as_ref()),
-                    );
-                }
-                youtfast_app::DownloadButtonState::None
-                | youtfast_app::DownloadButtonState::Failed => {
-                    if ui.button(tr(locale, "Download").as_ref()).clicked() {
-                        actions.push(Action::Download {
-                            video: video.clone(),
-                            quality: None,
-                        });
-                        ui.close();
-                    }
-                }
-                _ => {
-                    ui.add_enabled(false, egui::Button::new(tr(locale, "Queued").as_ref()));
+    response.context_menu(|ui| video_menu_items(ui, state, video, actions));
+}
+
+pub(crate) fn video_menu_items(
+    ui: &mut Ui,
+    state: &State,
+    video: &Video,
+    actions: &mut Vec<Action>,
+) {
+    let locale = state.settings.language;
+    if ui.button(tr(locale, "Open in new tab").as_ref()).clicked() {
+        actions.push(Action::OpenVideoTab(video.clone()));
+        ui.close();
+    }
+    if ui.button(tr(locale, "Play next").as_ref()).clicked() {
+        actions.push(Action::Enqueue {
+            video: video.clone(),
+            next: true,
+        });
+        ui.close();
+    }
+    if ui.button(tr(locale, "Add to queue").as_ref()).clicked() {
+        actions.push(Action::Enqueue {
+            video: video.clone(),
+            next: false,
+        });
+        ui.close();
+    }
+    let later = state.library.in_watch_later(&video.id);
+    let label = if later {
+        "Remove from Watch later"
+    } else {
+        "Watch later on this device"
+    };
+    if ui.button(tr(locale, label).as_ref()).clicked() {
+        actions.push(Action::ToggleWatchLater(video.clone()));
+        ui.close();
+    }
+    if state.settings.downloads.enabled && !video.live {
+        match state.download_button_state(&video.id) {
+            youtfast_app::DownloadButtonState::Deleting => {
+                ui.add_enabled(false, egui::Button::new(tr(locale, "Deleting…").as_ref()));
+            }
+            youtfast_app::DownloadButtonState::Finished => {
+                ui.add_enabled(
+                    false,
+                    egui::Button::new(tr(locale, "Downloaded ✓").as_ref()),
+                );
+            }
+            youtfast_app::DownloadButtonState::None | youtfast_app::DownloadButtonState::Failed => {
+                if ui.button(tr(locale, "Download").as_ref()).clicked() {
+                    actions.push(Action::Download {
+                        video: video.clone(),
+                        quality: None,
+                    });
+                    ui.close();
                 }
             }
+            _ => {
+                ui.add_enabled(false, egui::Button::new(tr(locale, "Queued").as_ref()));
+            }
         }
-        video_filter_menu_items(ui, state, video, actions);
-        widgets::save_to_playlist_menu(ui, state, video, actions);
-    });
+    }
+    video_filter_menu_items(ui, state, video, actions);
+    widgets::save_to_playlist_menu(ui, state, video, actions);
+    if ui.button(tr(locale, "Copy link")).clicked() {
+        actions.push(Action::CopyLink(video.url()));
+        ui.close();
+    }
+    if ui.button(tr(locale, "Open in browser")).clicked() {
+        actions.push(Action::OpenUrl(video.url()));
+        ui.close();
+    }
 }
 
 /// Feed-filtering items ("Not interested" and "Don't recommend channel") shared
@@ -627,6 +777,179 @@ pub fn centered(ui: &mut Ui, add_contents: impl FnOnce(&mut Ui)) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    use egui::Key;
+
+    #[test]
+    fn moving_across_dates_respects_partial_rows() {
+        let grid = Grid {
+            frame: 0,
+            view: View::Home,
+            columns: 3,
+            groups: vec![0, 5, 6],
+        };
+        for (from, key, to) in [
+            (2, Key::J, 4),
+            (4, Key::J, 5),
+            (5, Key::J, 6),
+            (8, Key::K, 5),
+            (5, Key::K, 3),
+            (4, Key::L, 4),
+            (6, Key::H, 6),
+            (6, Key::L, 7),
+            (7, Key::J, 7),
+            (0, Key::K, 0),
+        ] {
+            assert_eq!(grid.step(from, 9, key), to);
+        }
+    }
+
+    #[test]
+    fn grid_shortcuts_target_the_video_in_the_rendered_column() {
+        let videos: Vec<_> = (0..5).map(|i| Video::from_id(format!("{i:011}"))).collect();
+        let target = videos[4].clone();
+        let mut state = State {
+            view: View::Channel,
+            page_videos: Listing::Ready(videos),
+            cursor: 1,
+            cursor_active: true,
+            ..Default::default()
+        };
+        let ctx = egui::Context::default();
+        let mut actions = Vec::new();
+        ctx.run_ui(Default::default(), |ui| grid(ui, &state, 3, vec![]))
+            .textures_delta
+            .clear();
+        for key in [Key::J, Key::Q, Key::W, Key::X, Key::Enter] {
+            let modifiers = if key == Key::Enter {
+                egui::Modifiers::COMMAND
+            } else {
+                egui::Modifiers::NONE
+            };
+            ctx.run_ui(
+                egui::RawInput {
+                    events: vec![
+                        egui::Event::ModifiersChanged(modifiers),
+                        egui::Event::Key {
+                            key,
+                            physical_key: None,
+                            pressed: true,
+                            repeat: false,
+                            modifiers,
+                        },
+                    ],
+                    ..Default::default()
+                },
+                |ui| {
+                    crate::keys::handle(ui.ctx(), &mut state, None, &mut actions);
+                    grid(ui, &state, 3, vec![]);
+                },
+            )
+            .textures_delta
+            .clear();
+        }
+        assert!(state.is_cursor(4));
+        assert_eq!(
+            actions,
+            [
+                Action::Enqueue {
+                    video: target.clone(),
+                    next: false
+                },
+                Action::ToggleWatchLater(target.clone()),
+                Action::SelectVideo {
+                    id: target.id.clone(),
+                    index: 4,
+                    range: false
+                },
+                Action::OpenVideoTab(target)
+            ]
+        );
+    }
+
+    #[test]
+    fn fresh_grid_activates_first_card_consumes_keys_and_clamps_zero_columns() {
+        let videos: Vec<_> = (0..6).map(|i| Video::from_id(format!("{i:011}"))).collect();
+        let mut state = State {
+            view: View::Channel,
+            page_videos: Listing::Ready(videos),
+            ..Default::default()
+        };
+        let ctx = egui::Context::default();
+        let mut actions = Vec::new();
+        let step_key = |state: &mut State, actions: &mut Vec<Action>, cols: usize, key: Key| {
+            let mut still_pressed = false;
+            ctx.run_ui(
+                egui::RawInput {
+                    events: vec![egui::Event::Key {
+                        key,
+                        physical_key: None,
+                        pressed: true,
+                        repeat: false,
+                        modifiers: egui::Modifiers::NONE,
+                    }],
+                    ..Default::default()
+                },
+                |ui| {
+                    crate::keys::handle(ui.ctx(), state, None, actions);
+                    still_pressed = ui.input(|i| i.key_pressed(key));
+                    let _ = ui.button("focusable");
+                    grid(ui, state, cols, vec![]);
+                },
+            )
+            .textures_delta
+            .clear();
+            still_pressed
+        };
+
+        // Zero columns clamps to 1 instead of panicking on division.
+        ctx.run_ui(Default::default(), |ui| grid(ui, &state, 0, vec![]))
+            .textures_delta
+            .clear();
+        assert!(!step_key(&mut state, &mut actions, 3, Key::J));
+        assert!(state.is_cursor(0));
+
+        // Second J advances by one row (3 columns) to card 3.
+        assert!(!step_key(&mut state, &mut actions, 3, Key::J));
+        assert!(state.is_cursor(3));
+
+        // ArrowRight moves horizontally, consumes the key, and leaves focus unset.
+        assert!(!step_key(&mut state, &mut actions, 3, Key::ArrowRight));
+        assert!(state.is_cursor(4));
+        assert!(ctx.memory(|m| m.focused().is_none()));
+    }
+
+    #[test]
+    fn recommendations_contribute_their_full_virtual_height_to_watch() {
+        let ctx = egui::Context::default();
+        theme::install_fonts(&ctx);
+        let state = State {
+            view: View::Watch,
+            ..Default::default()
+        };
+        let videos: Vec<_> = (0..100)
+            .map(|i| Video::from_id(format!("{i:011}")))
+            .collect();
+        for large in [false, true] {
+            ctx.run_ui(
+                egui::RawInput {
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        vec2(640., 480.),
+                    )),
+                    ..Default::default()
+                },
+                |ui| {
+                    let page = egui::ScrollArea::vertical().show(ui, |ui| {
+                        rows(ui, &state, &videos, large, false, &mut Vec::new())
+                    });
+                    assert!(page.content_size.y >= 106. * videos.len() as f32);
+                },
+            )
+            .textures_delta
+            .clear();
+        }
+    }
 
     #[test]
     fn loading_placeholders_keep_stable_geometry_at_phone_and_desktop_widths() {

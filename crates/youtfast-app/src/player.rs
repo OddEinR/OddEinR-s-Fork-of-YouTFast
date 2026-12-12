@@ -31,6 +31,8 @@ pub fn pip_window_size(aspect: f64) -> [f32; 2] {
 /// The scalar playback fields used by the video picture and detached controls.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct PictureStatus {
+    pub volume: f64,
+    pub muted: bool,
     pub position: f64,
     pub duration: f64,
     pub video_aspect: f64,
@@ -43,6 +45,8 @@ pub struct PictureStatus {
 impl From<&mpv::Status> for PictureStatus {
     fn from(status: &mpv::Status) -> Self {
         Self {
+            volume: status.volume,
+            muted: status.muted,
             position: status.position,
             duration: status.duration,
             video_aspect: status.video_aspect,
@@ -151,6 +155,7 @@ impl PipBridge {
 
 #[derive(PartialEq)]
 struct StatusKey {
+    silent: bool,
     paused: bool,
     idle: bool,
     buffering: bool,
@@ -176,6 +181,7 @@ struct SnapshotKey<'a> {
 fn snapshot_key(snapshot: &PipSnapshot) -> SnapshotKey<'_> {
     SnapshotKey {
         status: snapshot.status.as_ref().map(|s| StatusKey {
+            silent: s.muted || s.volume <= 0.0,
             paused: s.paused,
             idle: s.idle,
             buffering: s.buffering,

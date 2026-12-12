@@ -17,11 +17,17 @@ use youtfast_mpv::Status;
 /// Maximum number of recent history entries included in the command palette.
 pub const RECENT_HISTORY_LIMIT: usize = 25;
 
+// Rank the entire library, but bound drawing and cloning even after large imports.
+const DISPLAY_LIMIT: usize = 200;
 const ROW_HEIGHT: f32 = 38.0;
 
 /// Widget ID for the command palette's search text field.
 pub fn input_id() -> egui::Id {
     egui::Id::new("command-palette-input")
+}
+
+fn clear_queue_id() -> egui::Id {
+    egui::Id::new("palette-clear-queue")
 }
 
 fn moved_id() -> egui::Id {
@@ -64,6 +70,7 @@ pub fn open(ctx: &egui::Context, state: &mut State) {
     egui::Popup::close_all(ctx);
     let previous_focus = ctx.memory(|memory| memory.focused());
     ctx.data_mut(|data| {
+        data.remove::<bool>(clear_queue_id());
         data.insert_temp(was_open_id(), true);
         data.insert_temp(focus_pending_id(), true);
         data.insert_temp(previous_focus_id(), previous_focus);
@@ -103,7 +110,13 @@ pub(super) fn restore_focus(ctx: &egui::Context, state: &State) {
     // egui still blocks the background layer while drawing the dismissal frame.
     // Restore focus only after those widgets have been registered.
     if let Some(id) = ctx
-        .data_mut(|data| data.remove_temp::<Option<egui::Id>>(previous_focus_id()))
+        .data_mut(|data| {
+            // Account changes may dismiss the palette without calling close().
+            // Drop private rows and pending actions on either dismissal path.
+            data.remove::<PaletteCacheHandle>(cache_id());
+            data.remove::<bool>(clear_queue_id());
+            data.remove_temp::<Option<egui::Id>>(previous_focus_id())
+        })
         .flatten()
         && ctx
             .read_response(id)
@@ -133,6 +146,21 @@ pub struct PaletteItem {
     pub icon: Icon,
     pub actions: Vec<Action>,
     pub search_query: Option<String>,
+}
+
+impl PaletteItem {
+    fn command(category: &str, label: &str, icon: Icon, action: Action) -> Self {
+        Self {
+            category: category.into(),
+            label: label.into(),
+            icon,
+            actions: vec![action],
+            detail: None,
+            keywords: None,
+            shortcut: None,
+            search_query: None,
+        }
+    }
 }
 
 /// Builds the full unfiltered list of command palette items in logical order:
@@ -279,13 +307,47 @@ pub fn candidate_items(state: &State, status: Option<&Status>) -> Vec<PaletteIte
         actions: vec![Action::ToggleSidebar],
         search_query: None,
     });
+    let mut help = PaletteItem::command(
+        &action_category,
+        &tr(locale, "Keyboard shortcuts"),
+        Icon::Info,
+        Action::ShowShortcuts,
+    );
+    help.shortcut = Some("? / F1".into());
+    items.push(help);
+    items.push(PaletteItem::command(
+        &action_category,
+        &tr(locale, "Cast to TV"),
+        Icon::Cast,
+        Action::Cast(youtfast_cast::Action::Open),
+    ));
+    if !state.queue.is_empty() {
+        items.push(PaletteItem::command(
+            &action_category,
+            &tr(locale, "Clear queue"),
+            Icon::Trash,
+            Action::ClearQueue,
+        ));
+    }
+    if state.supports_selection_view() {
+        items.push(PaletteItem::command(
+            &action_category,
+            &tr(locale, "Select"),
+            Icon::Check,
+            Action::ToggleSelectionMode,
+        ));
+    }
     if state.can_go_back {
         items.push(PaletteItem {
             category: action_category.clone(),
             label: tr(locale, "Back").into_owned(),
             detail: None,
             keywords: None,
-            shortcut: (!cfg!(target_os = "macos")).then(|| tr(locale, "Alt+←").into_owned()),
+            shortcut: Some(if cfg!(target_os = "macos") {
+                "Cmd+[".into()
+            } else {
+                tr(locale, "Alt+←").into_owned()
+            }),
             icon: Icon::Back,
             actions: vec![Action::Back],
             search_query: None,
@@ -297,7 +359,11 @@ pub fn candidate_items(state: &State, status: Option<&Status>) -> Vec<PaletteIte
             label: tr(locale, "Forward").into_owned(),
             detail: None,
             keywords: None,
-            shortcut: (!cfg!(target_os = "macos")).then(|| tr(locale, "Alt+→").into_owned()),
+            shortcut: Some(if cfg!(target_os = "macos") {
+                "Cmd+]".into()
+            } else {
+                tr(locale, "Alt+→").into_owned()
+            }),
             icon: Icon::Forward,
             actions: vec![Action::Forward],
             search_query: None,
@@ -309,7 +375,7 @@ pub fn candidate_items(state: &State, status: Option<&Status>) -> Vec<PaletteIte
             label: tr(locale, "New video tab").into_owned(),
             detail: None,
             keywords: Some(tr(locale, "New tab").into_owned()),
-            shortcut: None,
+            shortcut: Some("Ctrl/Cmd+T".into()),
             icon: Icon::Plus,
             actions: vec![Action::NewVideoTab],
             search_query: None,
@@ -328,8 +394,37 @@ pub fn candidate_items(state: &State, status: Option<&Status>) -> Vec<PaletteIte
         });
     }
 
-    if state.watching.is_some() {
+    if let Some(video) = &state.watching {
         let player_category = tr(locale, "Player").into_owned();
+        let mut pip = PaletteItem::command(
+            &player_category,
+            &tr(locale, "Picture-in-picture"),
+            Icon::MiniPlayer,
+            Action::TogglePip,
+        );
+        pip.shortcut = Some("p".into());
+        pip.keywords = Some("PiP".into());
+        items.push(pip);
+        items.push(PaletteItem::command(
+            &player_category,
+            &tr(locale, "Copy video URL"),
+            Icon::Copy,
+            Action::CopyLink(video.url()),
+        ));
+        if status.is_some() {
+            items.push(PaletteItem::command(
+                &player_category,
+                &tr(locale, "Copy video URL at current time"),
+                Icon::Clock,
+                Action::CopyLinkAtCurrentTime,
+            ));
+        }
+        items.push(PaletteItem::command(
+            &player_category,
+            &tr(locale, "Open in browser"),
+            Icon::ExternalLink,
+            Action::OpenUrl(video.url()),
+        ));
         let paused = status.is_none_or(|s| s.paused);
         items.push(PaletteItem {
             category: player_category.clone(),
@@ -558,7 +653,76 @@ pub fn candidate_items(state: &State, status: Option<&Status>) -> Vec<PaletteIte
         });
     }
 
+    let tabs = tr(locale, "Video tabs");
+    for (index, video) in state.video_tabs.videos().enumerate() {
+        let mut item = PaletteItem::command(
+            &tabs,
+            &video.title,
+            Icon::Play,
+            Action::SelectVideoTab(video.id.clone()),
+        );
+        if item.label.is_empty() {
+            item.label.clone_from(&video.id);
+        }
+        item.shortcut = (index < 9).then(|| format!("Ctrl/Cmd+{}", index + 1));
+        items.push(item);
+    }
+    let playlists = tr(locale, "Playlists");
+    items.extend(state.library.playlists().map(|playlist| {
+        PaletteItem::command(
+            &playlists,
+            &playlist.name,
+            Icon::Playlists,
+            Action::OpenPlaylist {
+                id: playlist.id.clone(),
+                name: playlist.name.clone(),
+            },
+        )
+    }));
+
+    let switch = tr(locale, "Switch account");
+    for (id, name) in switch_targets(state) {
+        let mut item = PaletteItem::command(&switch, &name, Icon::User, Action::SwitchAccount(id));
+        item.detail = Some(switch.to_string());
+        items.push(item);
+    }
+
+    let channels = tr(locale, "Subscriptions");
+    let mut seen = std::collections::HashSet::new();
+    for channel in subscribed_channels(state) {
+        if seen.insert(&channel.id) {
+            items.push(PaletteItem::command(
+                &channels,
+                &channel.name,
+                Icon::Subscriptions,
+                Action::OpenChannel(channel.clone()),
+            ));
+        }
+    }
     items
+}
+
+fn switch_targets(state: &State) -> impl Iterator<Item = (u32, String)> + '_ {
+    state
+        .library
+        .accounts
+        .iter()
+        .filter(|account| {
+            state.account != AccountState::SigningIn
+                && state.account != AccountState::SignedIn(account.id)
+                && !state.removing_accounts.contains(&account.id)
+        })
+        .map(|account| (account.id, account.name.clone()))
+}
+
+fn subscribed_channels(state: &State) -> impl Iterator<Item = &youtfast_core::model::Channel> {
+    state.library.subscriptions().iter().chain(
+        state
+            .account_subscriptions
+            .items()
+            .iter()
+            .filter(|_| state.signed_in()),
+    )
 }
 
 fn is_word_boundary(prev: char) -> bool {
@@ -823,9 +987,16 @@ struct CandidateKey {
     paused: bool,
     muted: bool,
     in_watch: bool,
+    has_player: bool,
+    selection_supported: bool,
+    has_queue: bool,
     fullscreen: bool,
     transcript_open: bool,
     recent_searches: Vec<String>,
+    tabs: Vec<(String, String)>,
+    accounts: Vec<(u32, String)>,
+    playlists_stamp: u64,
+    subscriptions: u64,
     history_stamp: u64,
     history_len: usize,
     history_first_id: Option<String>,
@@ -852,6 +1023,9 @@ impl CandidateKey {
             device_sync_enabled: state.settings.device_sync.enabled,
             paused: watching && paused,
             muted: watching && muted,
+            has_player: status.is_some(),
+            selection_supported: state.supports_selection_view(),
+            has_queue: !state.queue.is_empty(),
             in_watch: watching && state.view == View::Watch,
             fullscreen: watching && state.view == View::Watch && state.fullscreen,
             transcript_open: watching && state.transcript_open,
@@ -861,6 +1035,24 @@ impl CandidateKey {
                 .take(RECENT_SEARCHES_LIMIT)
                 .cloned()
                 .collect(),
+            tabs: state
+                .video_tabs
+                .videos()
+                .map(|v| (v.id.clone(), v.title.clone()))
+                .collect(),
+            accounts: switch_targets(state).collect(),
+            playlists_stamp: state.library.playlists_stamp(),
+            subscriptions: {
+                use std::hash::{Hash, Hasher};
+                let mut hash = std::hash::DefaultHasher::new();
+                state.library.subscriptions_stamp().hash(&mut hash);
+                if state.signed_in() {
+                    for channel in state.account_subscriptions.items() {
+                        (&channel.id, &channel.name, &channel.avatar).hash(&mut hash);
+                    }
+                }
+                hash.finish()
+            },
             history_stamp: state.library.history_stamp(),
             history_len: state.library.history().len(),
             history_first_id: state
@@ -883,6 +1075,10 @@ struct PaletteCache {
 #[derive(Clone, Default)]
 struct PaletteCacheHandle(std::sync::Arc<std::sync::Mutex<PaletteCache>>);
 
+fn cache_id() -> egui::Id {
+    egui::Id::new("command-palette-cache")
+}
+
 fn matching_items_cached(
     ctx: &egui::Context,
     state: &State,
@@ -893,9 +1089,7 @@ fn matching_items_cached(
     let cache_arc = ctx.data_mut(|data| {
         std::sync::Arc::clone(
             &data
-                .get_temp_mut_or_default::<PaletteCacheHandle>(egui::Id::new(
-                    "command-palette-cache",
-                ))
+                .get_temp_mut_or_default::<PaletteCacheHandle>(cache_id())
                 .0,
         )
     });
@@ -919,6 +1113,7 @@ fn matching_items_cached(
         cache
             .candidates
             .iter()
+            .take(DISPLAY_LIMIT)
             .map(|(item, _)| item.clone())
             .collect::<Vec<_>>()
             .into()
@@ -935,6 +1130,7 @@ fn matching_items_cached(
         scored.sort_by(|a, b| b.0.cmp(&a.0).then_with(|| a.1.cmp(&b.1)));
         scored
             .into_iter()
+            .take(DISPLAY_LIMIT)
             .map(|(_, index)| cache.candidates[index].0.clone())
             .collect::<Vec<_>>()
             .into()
@@ -980,6 +1176,7 @@ pub(super) struct Keys {
     down: usize,
     up: usize,
     enter: bool,
+    search: bool,
 }
 
 fn take_enter(input: &mut egui::InputState) -> bool {
@@ -988,11 +1185,12 @@ fn take_enter(input: &mut egui::InputState) -> bool {
         if let egui::Event::Key {
             key: Key::Enter,
             pressed: true,
+            repeat,
             modifiers,
             ..
         } = event
         {
-            activate |= modifiers.matches_logically(egui::Modifiers::NONE);
+            activate |= !*repeat && modifiers.matches_logically(egui::Modifiers::NONE);
             false
         } else {
             true
@@ -1032,8 +1230,18 @@ pub(super) fn take_keys(ctx: &egui::Context, state: &mut State) -> Keys {
             }
             false
         });
+        let search = input.consume_key(egui::Modifiers::COMMAND, Key::Enter);
         let enter = take_enter(input);
-        (escaped, tab, Keys { down, up, enter })
+        (
+            escaped,
+            tab,
+            Keys {
+                down,
+                up,
+                enter,
+                search,
+            },
+        )
     });
     if tab || keys.down != 0 || keys.up != 0 {
         // Egui schedules focus traversal from raw input before widgets run.
@@ -1088,6 +1296,18 @@ pub(super) fn show(
         )
         .show(ctx, |ui| {
             ui.set_width(width);
+            if ctx.data(|d| d.get_temp::<bool>(clear_queue_id()).unwrap_or(false)) {
+                ui.label(tr(locale, "Clear queue?"));
+                ui.horizontal(|ui| {
+                    if ui.button(tr(locale, "Clear")).clicked() || keys.enter {
+                        actions.push(Action::ClearQueue);
+                        close(ctx, state);
+                    } else if ui.button(tr(locale, "Cancel")).clicked() {
+                        cancel(ctx, state);
+                    }
+                });
+                return;
+            }
             let field = widgets::search_field(
                 ui,
                 &raised,
@@ -1113,6 +1333,24 @@ pub(super) fn show(
                             .font(theme::regular(14.0))
                             .color(palette.secondary),
                     );
+                    let query = state.palette_query.trim();
+                    if !query.is_empty()
+                        && (ui
+                            .button(format!("{} (Ctrl/Cmd+Enter)", tr(locale, "Search YouTube")))
+                            .clicked()
+                            || keys.search)
+                    {
+                        chosen = Some(PaletteItem {
+                            category: String::new(),
+                            label: query.to_owned(),
+                            detail: None,
+                            keywords: None,
+                            shortcut: None,
+                            icon: Icon::Search,
+                            actions: vec![Action::Search(query.to_owned())],
+                            search_query: Some(query.to_owned()),
+                        });
+                    }
                 });
                 ui.add_space(12.0);
                 return;
@@ -1169,7 +1407,12 @@ pub(super) fn show(
         });
 
     if let Some(item) = chosen {
-        execute_item(ctx, state, item, actions);
+        if item.actions == [Action::ClearQueue] {
+            ctx.data_mut(|d| d.insert_temp(clear_queue_id(), true));
+            ctx.request_repaint();
+        } else {
+            execute_item(ctx, state, item, actions);
+        }
     } else if state.palette_open && response.should_close() {
         cancel(ctx, state);
     }
@@ -1472,6 +1715,10 @@ mod tests {
             Action::Back,
             Action::Forward,
             Action::NewVideoTab,
+            Action::ShowShortcuts,
+            Action::Cast(youtfast_cast::Action::Open),
+            Action::TogglePip,
+            Action::CopyLinkAtCurrentTime,
             Action::TogglePause,
             Action::ToggleMute,
             Action::ToggleTheater,
@@ -1536,6 +1783,63 @@ mod tests {
                     .map(|item| item.label.as_str()),
                 expected
             );
+        }
+    }
+
+    #[test]
+    fn dismissing_the_palette_drops_private_channels_and_pending_clear() {
+        use youtfast_core::model::{Channel, Listing};
+        let ctx = egui::Context::default();
+        let mut state = State {
+            account: AccountState::SignedIn(1),
+            account_subscriptions: Listing::Ready(vec![Channel {
+                id: "UCtest".into(),
+                name: "Private".into(),
+                avatar: None,
+            }]),
+            ..Default::default()
+        };
+        open(&ctx, &mut state);
+        let has_channel = |state: &State| {
+            matching_items_cached(&ctx, state, None)
+                .iter()
+                .any(|item| item.label == "Private")
+        };
+        assert!(has_channel(&state));
+        ctx.data_mut(|d| d.insert_temp(clear_queue_id(), true));
+        state.palette_open = false;
+        state.account = AccountState::SignedOut;
+        restore_focus(&ctx, &state);
+        assert!(
+            ctx.data(|d| d.get_temp::<PaletteCacheHandle>(cache_id()).is_none()
+                && d.get_temp::<bool>(clear_queue_id()).is_none())
+        );
+        assert!(!has_channel(&state));
+    }
+
+    #[test]
+    fn cached_commands_follow_library_and_tab_changes() {
+        let ctx = egui::Context::default();
+        let mut state = State::default();
+        let _ = matching_items_cached(&ctx, &state, None);
+        state.video_tabs.add(Video::from_id("abc".into()));
+        let channel = youtfast_core::model::Channel {
+            id: "UCtest".into(),
+            name: "Channel".into(),
+            avatar: None,
+        };
+        state.library.toggle_subscription(channel.clone());
+        let id = state.library.create_playlist("Mix").unwrap();
+        let items = matching_items_cached(&ctx, &state, None);
+        for action in [
+            Action::SelectVideoTab("abc".into()),
+            Action::OpenChannel(channel),
+            Action::OpenPlaylist {
+                id,
+                name: "Mix".into(),
+            },
+        ] {
+            assert!(items.iter().any(|item| item.actions == [action.clone()]));
         }
     }
 
@@ -1691,6 +1995,41 @@ mod tests {
     }
 
     #[test]
+    fn clearing_the_queue_needs_a_fresh_confirmation() {
+        let ctx = egui::Context::default();
+        theme::install_fonts(&ctx);
+        let mut state = sample_state();
+        state.queue.push(Video::from_id("queued".into()));
+        open(&ctx, &mut state);
+        run_frame(&ctx, &mut state, vec![]);
+        let enter = key_press(Key::Enter, egui::Modifiers::NONE);
+        assert!(
+            run_frame(
+                &ctx,
+                &mut state,
+                vec![egui::Event::Text("Clear queue".into()), enter.clone()]
+            )
+            .is_empty()
+        );
+        let mut held = enter.clone();
+        if let egui::Event::Key { repeat, .. } = &mut held {
+            *repeat = true;
+        }
+        assert!(run_frame(&ctx, &mut state, vec![held]).is_empty());
+        let release = egui::Event::Key {
+            key: Key::Enter,
+            pressed: false,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+            physical_key: None,
+        };
+        assert_eq!(
+            run_frame(&ctx, &mut state, vec![release, enter]),
+            [Action::ClearQueue]
+        );
+    }
+
+    #[test]
     fn enter_with_no_matching_command_leaves_the_editor_focused() {
         let ctx = egui::Context::default();
         theme::install_fonts(&ctx);
@@ -1710,6 +2049,13 @@ mod tests {
         assert!(ctx.memory(|memory| memory.has_focus(input_id())));
         run_frame(&ctx, &mut state, vec![egui::Event::Text("z".into())]);
         assert_eq!(state.palette_query, "zzzzz");
+        let actions = run_frame(
+            &ctx,
+            &mut state,
+            vec![key_press(Key::Enter, egui::Modifiers::COMMAND)],
+        );
+        assert_eq!(actions, [Action::Search("zzzzz".into())]);
+        assert!(!state.palette_open);
     }
 
     #[test]

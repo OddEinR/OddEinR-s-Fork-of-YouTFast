@@ -59,6 +59,9 @@ pub fn frame(
 ) {
     show(ui, state, status, surface, actions);
     palette::restore_focus(ui.ctx(), state);
+    keys::remember_editor(ui.ctx());
+    ui.ctx()
+        .data_mut(|d| d.remove::<bool>(egui::Id::new("focus-filter")));
     release_speed_hold(ui.ctx(), state, actions);
 }
 
@@ -185,7 +188,15 @@ fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                             ui,
                             Icon::Back,
                             18.0,
-                            tr(locale, "Back (Alt+←)").as_ref(),
+                            tr(
+                                locale,
+                                if cfg!(target_os = "macos") {
+                                    "Back (Cmd+[)"
+                                } else {
+                                    "Back (Alt+←)"
+                                },
+                            )
+                            .as_ref(),
                         )
                         .clicked()
                         {
@@ -197,7 +208,15 @@ fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                             ui,
                             Icon::Forward,
                             18.0,
-                            tr(locale, "Forward (Alt+→)").as_ref(),
+                            tr(
+                                locale,
+                                if cfg!(target_os = "macos") {
+                                    "Forward (Cmd+])"
+                                } else {
+                                    "Forward (Alt+→)"
+                                },
+                            )
+                            .as_ref(),
                         )
                         .clicked()
                         {
@@ -208,7 +227,15 @@ fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                         ui,
                         Icon::Refresh,
                         18.0,
-                        tr(locale, "Refresh page").as_ref(),
+                        tr(
+                            locale,
+                            if cfg!(target_os = "macos") {
+                                "Refresh page (Cmd+R)"
+                            } else {
+                                "Refresh page (Ctrl+R)"
+                            },
+                        )
+                        .as_ref(),
                     )
                     .clicked()
                     {
@@ -287,7 +314,7 @@ fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                         ui,
                         Icon::Info,
                         20.0,
-                        tr(locale, "Keyboard shortcuts (?)").as_ref(),
+                        tr(locale, "Keyboard shortcuts (? / F1)").as_ref(),
                     )
                     .clicked()
                     {
@@ -327,10 +354,6 @@ fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                         locale,
                         search,
                     );
-                    if field.has_focus() && ui.input(|i| i.key_pressed(Key::Escape)) {
-                        field.surrender_focus();
-                        state.suggestions.clear();
-                    }
                     if field.changed() {
                         state.suggestions.clear();
                         state.suggestion_cursor = None;
@@ -826,11 +849,19 @@ fn notice_toast(ctx: &egui::Context, state: &State, actions: &mut Vec<Action>) {
     } else {
         (Icon::Info, palette.secondary, palette.outline)
     };
+    let lift = player::mini_rect(ctx).map_or(0.0, |rect| {
+        let screen = ctx.content_rect();
+        if rect.right() > screen.right() - 400.0 && rect.bottom() > screen.bottom() - 160.0 {
+            (screen.bottom() - rect.top() - 8.0).max(0.0)
+        } else {
+            0.0
+        }
+    });
     egui::Area::new(egui::Id::new("notice"))
         .order(egui::Order::Foreground)
         .anchor(
             egui::Align2::RIGHT_BOTTOM,
-            vec2(-20.0, -20.0 + 12.0 * (1.0 - reveal)),
+            vec2(-20.0, -20.0 - lift + 12.0 * (1.0 - reveal)),
         )
         .show(ctx, |ui| {
             Frame::new()
@@ -1044,12 +1075,21 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
         .show(ctx, |ui| {
             let shell: &[(&'static str, &'static str)] = &[
                 ("Ctrl/Cmd+K", "Command palette"),
-                ("/", "Focus search"),
+                ("/ · Ctrl/Cmd+L", "Focus search"),
+                ("Ctrl/Cmd+F", "Focus filter"),
+                ("Tab", "Fill suggestion"),
                 ("Enter", "Search or open link"),
                 ("1–9", "Views (outside the video)"),
-                ("?", "Show this list"),
+                ("? / F1", "Show this list"),
                 ("Esc", "Close or go back"),
-                ("Alt+← / →", "Back / forward"),
+                (
+                    if cfg!(target_os = "macos") {
+                        "Cmd+[ / ]"
+                    } else {
+                        "Alt+← / →"
+                    },
+                    "Back / forward",
+                ),
                 ("Ctrl+Tab / Ctrl+Shift+Tab", "Next / previous video tab"),
                 ("Ctrl/Cmd+W", "Close tab"),
                 ("Space", "Play/pause in miniplayer"),
@@ -1063,8 +1103,30 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
                 ("a", "Next account"),
                 ("b", "Sidebar"),
             ];
+            let gestures: &[(&str, &str)] = &[
+                ("Ctrl/Cmd+T", "New video tab"),
+                ("Ctrl/Cmd+Shift+T", "Reopen tab"),
+                ("Ctrl/Cmd+1–9", "Video tabs"),
+                ("Shift+Esc", "Close miniplayer"),
+                ("PageUp / PageDown", "Scroll page"),
+                ("Mouse 4 / 5", "Back / forward"),
+                ("Ctrl/Cmd+Enter", "Open in new tab"),
+                ("q", "Add to queue"),
+                ("w", "Watch later"),
+                ("x", "Select"),
+                ("← / →", "Grid columns"),
+                ("Ctrl/Cmd+A", "Select all"),
+                ("Shift+click", "Select range"),
+                ("Ctrl/Cmd+click", "Open in new tab"),
+                ("Middle click", "Open or close tab"),
+            ];
             let player: &[(&'static str, &'static str)] = &[
                 ("Space / k", "Play or pause"),
+                ("Hold Space / click", "Temporary 2×"),
+                ("Double click", "Full screen"),
+                ("s", "Skip segment"),
+                ("Enter", "Play now"),
+                ("=", "1×"),
                 ("← / →", "Back / forward 5 s"),
                 ("j / l", "Back / forward 10 s"),
                 ("0–9", "Seek to 0–90%"),
@@ -1113,7 +1175,7 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
                     .fold(0.0, f32::max);
                 key + 12.0 + label
             };
-            let shell_width = measured(shell);
+            let shell_width = measured(shell).max(measured(gestures));
             let player_width = measured(player);
             let gap = 48.0;
             let natural = shell_width + gap + player_width;
@@ -1150,7 +1212,7 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
                 ui.add_space(6.0);
                 egui::Grid::new(id)
                     .num_columns(2)
-                    .spacing([12.0, 8.0])
+                    .spacing([12.0, 3.0])
                     .show(ui, |ui| {
                         for (key, label) in bindings {
                             key_pill(ui, &palette, tr(locale, key).as_ref());
@@ -1158,6 +1220,11 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
                             ui.end_row();
                         }
                     });
+            };
+            let general = |ui: &mut egui::Ui| {
+                column(ui, "keys-shell", "General", shell);
+                ui.add_space(20.);
+                column(ui, "keys-gestures", "Tabs and lists", gestures);
             };
             egui::ScrollArea::vertical()
                 // The floating scrollbar sits on this margin instead of
@@ -1173,7 +1240,7 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
                             ui.allocate_ui_with_layout(
                                 vec2(shell_width, 0.0),
                                 Layout::top_down(Align::Min),
-                                |ui| column(ui, "keys-shell", "General", shell),
+                                |ui| general(ui),
                             );
                             ui.add_space((gap - ui.spacing().item_spacing.x).max(0.0));
                             ui.allocate_ui_with_layout(
@@ -1184,11 +1251,11 @@ fn keys_overlay(ctx: &egui::Context, state: &mut State) {
                         });
                     } else if width > 740.0 {
                         ui.columns(2, |columns| {
-                            column(&mut columns[0], "keys-shell", "General", shell);
+                            general(&mut columns[0]);
                             column(&mut columns[1], "keys-player", "Player", player);
                         });
                     } else {
-                        column(ui, "keys-shell", "General", shell);
+                        general(ui);
                         ui.add_space(20.0);
                         column(ui, "keys-player", "Player", player);
                     }
@@ -1784,6 +1851,48 @@ mod tests {
     }
 
     #[test]
+    fn slash_selects_unicode_query_and_tab_completes_without_submission() {
+        let ctx = egui::Context::default();
+        theme::install_fonts(&ctx);
+        let mut state = State {
+            query: "café 🦀".into(),
+            ..Default::default()
+        };
+        let mut actions = Vec::new();
+        let key = |key| {
+            vec![egui::Event::Key {
+                key,
+                physical_key: None,
+                repeat: false,
+                pressed: true,
+                modifiers: egui::Modifiers::NONE,
+            }]
+        };
+        sidebar_label_x(&ctx, &mut state, 0, vec![], &mut actions);
+        sidebar_label_x(&ctx, &mut state, 1, key(Key::Slash), &mut actions);
+        sidebar_label_x(
+            &ctx,
+            &mut state,
+            2,
+            vec![egui::Event::Text("rust".into())],
+            &mut actions,
+        );
+        assert_eq!(state.query, "rust");
+        state.suggestions = vec!["rust egui".into()];
+        state.suggestion_cursor = Some(0);
+        sidebar_label_x(&ctx, &mut state, 3, key(Key::Tab), &mut actions);
+        sidebar_label_x(
+            &ctx,
+            &mut state,
+            4,
+            vec![egui::Event::Text("!".into())],
+            &mut actions,
+        );
+        assert_eq!(state.query, "rust egui!");
+        assert!(!actions.iter().any(|a| matches!(a, Action::Search(_))));
+    }
+
+    #[test]
     fn editing_search_clears_stale_suggestions_before_the_next_response() {
         let ctx = egui::Context::default();
         youtfast_appearance::theme::install_fonts(&ctx);
@@ -1811,6 +1920,64 @@ mod tests {
                 .iter()
                 .any(|action| matches!(action, Action::Search(_)))
         );
+    }
+
+    #[test]
+    fn notice_toast_lifts_above_watch_scroll_miniplayer_and_returns_when_hidden() {
+        let ctx = egui::Context::default();
+        youtfast_appearance::theme::install_fonts(&ctx);
+        let screen = egui::Rect::from_min_size(egui::Pos2::ZERO, vec2(1280.0, 800.0));
+        let state = State {
+            view: View::Watch,
+            watching: Some(youtfast_core::model::Video::from_id("abcdefghijk".into())),
+            notice: Some("Link copied".into()),
+            ..Default::default()
+        };
+        let status = Status {
+            idle: false,
+            ..Status::default()
+        };
+        let mut actions = Vec::new();
+        for _ in 0..2 {
+            ctx.run_ui(
+                egui::RawInput {
+                    screen_rect: Some(screen),
+                    ..Default::default()
+                },
+                |ui| {
+                    player::mini(ui.ctx(), &state, Some(&status), None, &mut actions);
+                    notice_toast(ui.ctx(), &state, &mut actions);
+                },
+            )
+            .textures_delta
+            .clear();
+        }
+        let mini = ctx
+            .memory(|m| m.area_rect(egui::Id::new("mini-player")))
+            .expect("miniplayer area");
+        let lifted = ctx
+            .memory(|m| m.area_rect(egui::Id::new("notice")))
+            .expect("notice area");
+        assert!(
+            lifted.bottom() <= mini.top(),
+            "notice {lifted:?} overlapped miniplayer {mini:?}"
+        );
+        // Without miniplayer drawn on this frame, the notice sits back at the bottom-right.
+        for _ in 0..2 {
+            ctx.run_ui(
+                egui::RawInput {
+                    screen_rect: Some(screen),
+                    ..Default::default()
+                },
+                |ui| notice_toast(ui.ctx(), &state, &mut actions),
+            )
+            .textures_delta
+            .clear();
+        }
+        let resting = ctx
+            .memory(|m| m.area_rect(egui::Id::new("notice")))
+            .expect("resting notice area");
+        assert!(resting.bottom() > mini.top());
     }
 
     #[test]

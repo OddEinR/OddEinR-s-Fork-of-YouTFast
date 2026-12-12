@@ -4,6 +4,53 @@ use super::*;
 /// Points a single `ArrowUp` or `ArrowDown` press scrolls the page.
 pub(super) const KEY_SCROLL_STEP: f32 = fastframe_scroll::WHEEL_STEP;
 
+const DIGITS: [Key; 9] = [
+    Key::Num1,
+    Key::Num2,
+    Key::Num3,
+    Key::Num4,
+    Key::Num5,
+    Key::Num6,
+    Key::Num7,
+    Key::Num8,
+    Key::Num9,
+];
+
+// Escape releases an egui editor before shortcut dispatch. Remember who
+// owned the keystroke so it cannot also close playback or navigate away.
+pub(super) fn remember_editor(ctx: &egui::Context) {
+    let editing = ctx.text_edit_focused();
+    ctx.data_mut(|d| d.insert_temp(egui::Id::new("editing-last-frame"), editing));
+}
+
+fn search_cursor(ctx: &egui::Context, query: &str, select: bool) {
+    use egui::text::{CCursor, CCursorRange};
+    let id = command_line_id();
+    ctx.memory_mut(|m| {
+        m.move_focus(egui::FocusDirection::None);
+        m.request_focus(id);
+    });
+    let mut edit = egui::text_edit::TextEditState::load(ctx, id).unwrap_or_default();
+    let end = CCursor::new(query.chars().count());
+    edit.cursor.set_char_range(Some(if select {
+        CCursorRange::two(CCursor::default(), end)
+    } else {
+        CCursorRange::one(end)
+    }));
+    edit.store(ctx, id);
+}
+
+pub(super) fn focus_filter(ui: &egui::Ui, field: &egui::Response) {
+    if ui
+        .ctx()
+        .data_mut(|d| d.remove_temp::<bool>(egui::Id::new("focus-filter")))
+        .unwrap_or(false)
+    {
+        field.request_focus();
+        field.scroll_to_me(None);
+    }
+}
+
 pub(super) fn handle(
     ctx: &egui::Context,
     state: &mut State,
@@ -30,11 +77,70 @@ pub(super) fn handle(
     if ctx.input(|i| i.pointer.button_clicked(egui::PointerButton::Extra2)) {
         actions.push(Action::Forward);
     }
-    if ctx.text_edit_focused() || state.notifications_popup_open || egui::Popup::is_any_open(ctx) {
+    if state.notifications_popup_open || egui::Popup::is_any_open(ctx) {
+        return;
+    }
+    if !state.keys_open && state.player_menu == youtfast_app::PlayerMenu::Closed {
+        if ctx
+            .data(|d| d.get_temp::<bool>(egui::Id::new("editing-last-frame")))
+            .unwrap_or(false)
+            && ctx.input_mut(|i| i.consume_key(egui::Modifiers::NONE, Key::Escape))
+        {
+            state.suggestions.clear();
+            state.suggestion_cursor = None;
+            return;
+        }
+        if !state.fullscreen && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::L)) {
+            search_cursor(ctx, &state.query, true);
+            return;
+        }
+        if !state.fullscreen && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, Key::F)) {
+            ctx.data_mut(|d| d.insert_temp(egui::Id::new("focus-filter"), true));
+            return;
+        }
+        if ctx.memory(|m| m.had_focus_last_frame(command_line_id()))
+            && let Some(text) = state
+                .suggestion_cursor
+                .and_then(|n| state.suggestions.get(n))
+            && ctx.input_mut(|i| {
+                i.modifiers.is_none() && i.consume_key(egui::Modifiers::NONE, Key::Tab)
+            })
+        {
+            state.query = text.clone();
+            state.suggestions.clear();
+            state.suggestion_cursor = None;
+            search_cursor(ctx, &state.query, false);
+            return;
+        }
+    }
+    if ctx.text_edit_focused() {
         return;
     }
     if !state.keys_open && state.player_menu == youtfast_app::PlayerMenu::Closed {
         let handled = ctx.input_mut(|input| {
+            let command = egui::Modifiers::COMMAND;
+            if let Some(first) = consume_once(input, command | egui::Modifiers::SHIFT, Key::T) {
+                if first {
+                    actions.push(Action::ReopenVideoTab);
+                }
+                return true;
+            }
+            if let Some(first) = consume_once(input, command, Key::T) {
+                if first {
+                    actions.push(Action::NewVideoTab);
+                }
+                return true;
+            }
+            if input.modifiers.command {
+                for (n, digit) in DIGITS.iter().enumerate() {
+                    if let Some(first) = consume_once(input, command, *digit) {
+                        if first && let Some(video) = state.video_tabs.videos().nth(n) {
+                            actions.push(Action::SelectVideoTab(video.id.clone()));
+                        }
+                        return true;
+                    }
+                }
+            }
             if let Some(first) = consume_once(input, egui::Modifiers::COMMAND, Key::W) {
                 if first && let Some(id) = state.video_tabs.active() {
                     actions.push(Action::CloseVideoTab(id.to_owned()));
@@ -81,7 +187,8 @@ pub(super) fn handle(
                 == Some(id)
     });
     let controls_focused = focused && !player_focused;
-    let search_shortcut = !state.keys_open
+    let search_shortcut = !state.fullscreen
+        && !state.keys_open
         && state.player_menu == youtfast_app::PlayerMenu::Closed
         && ctx.input(|input| {
             input.key_pressed(Key::Slash)
@@ -96,11 +203,20 @@ pub(super) fn handle(
                 .events
                 .retain(|e| !matches!(e,egui::Event::Text(text) if text=="/"));
         });
-        ctx.memory_mut(|memory| memory.request_focus(command_line_id()));
+        search_cursor(ctx, &state.query, true);
         return;
     }
+    if !focused && state.view != View::Watch && results::listing_keys(ctx, state, actions) {
+        return;
+    }
+    if !state.keys_open && state.player_menu != youtfast_app::PlayerMenu::Closed {
+        player::menu_keys(ctx, state);
+        return;
+    }
+    let mut space = false;
+    let page = ctx.content_rect().height() * 0.8;
     ctx.input_mut(|input| {
-        if input.key_pressed(Key::Questionmark) {
+        if input.key_pressed(Key::Questionmark) || input.key_pressed(Key::F1) {
             state.keys_open = !state.keys_open;
             return;
         }
@@ -110,18 +226,23 @@ pub(super) fn handle(
             }
             return;
         }
-        if input.modifiers.alt && input.key_pressed(Key::ArrowLeft) && !cfg!(target_os = "macos") {
+        let (back, forward) = if cfg!(target_os = "macos") {
+            (
+                (egui::Modifiers::COMMAND, Key::OpenBracket),
+                (egui::Modifiers::COMMAND, Key::CloseBracket),
+            )
+        } else {
+            (
+                (egui::Modifiers::ALT, Key::ArrowLeft),
+                (egui::Modifiers::ALT, Key::ArrowRight),
+            )
+        };
+        if input.consume_key(back.0, back.1) {
             actions.push(Action::Back);
             return;
         }
-        if input.modifiers.alt && input.key_pressed(Key::ArrowRight) && !cfg!(target_os = "macos") {
+        if input.consume_key(forward.0, forward.1) {
             actions.push(Action::Forward);
-            return;
-        }
-        if state.player_menu != youtfast_app::PlayerMenu::Closed {
-            if input.consume_key(egui::Modifiers::NONE, Key::Escape) {
-                state.player_menu = youtfast_app::PlayerMenu::Closed;
-            }
             return;
         }
         if let Some(first) = consume_once(input, egui::Modifiers::COMMAND, Key::R) {
@@ -159,7 +280,25 @@ pub(super) fn handle(
         {
             return;
         }
-        if input.key_pressed(Key::B) {
+        if !controls_focused && !state.fullscreen {
+            let up = input.count_and_consume_key(egui::Modifiers::NONE, Key::PageUp);
+            let down = input.count_and_consume_key(egui::Modifiers::NONE, Key::PageDown);
+            state.page_scroll += page * (up as f32 - down as f32);
+            if state.view != View::Watch
+                && (input.key_pressed(Key::Home) || input.key_pressed(Key::End))
+                && cursor_count(state) == 0
+            {
+                // Finite so the scroll animation can clamp to the content bounds.
+                state.page_scroll = if input.key_pressed(Key::Home) {
+                    1e7
+                } else {
+                    -1e7
+                };
+            }
+        }
+        if input.key_pressed(Key::B)
+            && !(state.view == View::Watch && (state.settings.theater || state.fullscreen))
+        {
             actions.push(Action::ToggleSidebar);
         }
         let playing = state.watching.is_some() && (!state.mini_closed || state.pip_open);
@@ -179,9 +318,8 @@ pub(super) fn handle(
             if input.key_pressed(Key::C) {
                 actions.push(Action::ToggleCaptions);
             }
-            if (!focused || player_focused) && input.consume_key(egui::Modifiers::NONE, Key::Space)
-            {
-                actions.push(Action::TogglePause);
+            if !controls_focused {
+                space = consume_once(input, egui::Modifiers::NONE, Key::Space) == Some(true);
             }
             if input.modifiers.shift && input.key_pressed(Key::N) {
                 actions.push(Action::PlayNext);
@@ -196,18 +334,7 @@ pub(super) fn handle(
         if state.view != View::Watch {
             // The number keys follow the buttons as the sidebar shows them.
             let views = sidebar_views(state);
-            let digits = [
-                Key::Num1,
-                Key::Num2,
-                Key::Num3,
-                Key::Num4,
-                Key::Num5,
-                Key::Num6,
-                Key::Num7,
-                Key::Num8,
-                Key::Num9,
-            ];
-            if let Some(index) = digits.iter().position(|key| input.key_pressed(*key))
+            if let Some(index) = DIGITS.iter().position(|key| input.key_pressed(*key))
                 && let Some(view) = views.get(index)
             {
                 actions.push(Action::Navigate(*view));
@@ -289,13 +416,19 @@ pub(super) fn handle(
                     Action::ExitSelectionMode
                 } else if state.pip_open {
                     Action::ClosePip
-                } else if playing {
+                } else if playing && input.modifiers.shift {
                     Action::CloseMiniPlayer
                 } else {
                     Action::Back
                 });
             }
             return;
+        }
+        if !controls_focused {
+            player::overlay_keys(state, status, input, actions);
+        }
+        if input.key_pressed(Key::Equals) && !input.modifiers.shift {
+            actions.push(Action::SetSpeed(1.0));
         }
         if input.key_pressed(Key::K) {
             actions.push(Action::TogglePause);
@@ -389,6 +522,9 @@ pub(super) fn handle(
             });
         }
     });
+    if space {
+        player::space_pressed(ctx, state, status, actions);
+    }
 }
 
 /// Consumes a shortcut that must act once: `Some(true)` on its first press,
@@ -507,6 +643,17 @@ mod tests {
     #[test]
     fn video_tab_shortcuts_cycle_and_close_without_player_actions() {
         for (key, modifiers, expected) in [
+            (Key::T, egui::Modifiers::COMMAND, Action::NewVideoTab),
+            (
+                Key::T,
+                egui::Modifiers::COMMAND | egui::Modifiers::SHIFT,
+                Action::ReopenVideoTab,
+            ),
+            (
+                Key::Num2,
+                egui::Modifiers::COMMAND,
+                Action::SelectVideoTab("b".into()),
+            ),
             (
                 Key::Tab,
                 egui::Modifiers::CTRL,
@@ -635,6 +782,68 @@ mod tests {
         assert!(ctx.memory(|m| m.has_focus(command_line_id())));
         assert!(actions.is_empty());
     }
+    #[test]
+    fn escape_in_filter_only_releases_the_editor() {
+        let ctx = egui::Context::default();
+        let mut state = State::default();
+        let mut actions = Vec::new();
+        let mut query = String::from("local");
+        for escape in [false, true] {
+            let events = if escape {
+                vec![egui::Event::Key {
+                    key: Key::Escape,
+                    physical_key: None,
+                    pressed: true,
+                    repeat: false,
+                    modifiers: egui::Modifiers::NONE,
+                }]
+            } else {
+                vec![]
+            };
+            ctx.run_ui(
+                egui::RawInput {
+                    events,
+                    ..Default::default()
+                },
+                |ui| {
+                    handle(ui.ctx(), &mut state, None, &mut actions);
+                    let field = ui.text_edit_singleline(&mut query);
+                    if !escape {
+                        field.request_focus();
+                    }
+                    remember_editor(ui.ctx());
+                },
+            )
+            .textures_delta
+            .clear();
+            assert_eq!(ctx.text_edit_focused(), !escape);
+        }
+        assert_eq!(query, "local");
+        assert!(actions.is_empty());
+    }
+
+    #[test]
+    fn paging_and_browsing_leave_playback_alone() {
+        let mut state = State {
+            view: View::Watch,
+            watching: Some(youtfast_core::model::Video::from_id("abcdefghijk".into())),
+            ..Default::default()
+        };
+        assert!(press(&mut state, Key::PageDown, egui::Modifiers::NONE).is_empty());
+        assert!(state.page_scroll < 0.);
+        state.view = View::Settings;
+        assert_eq!(
+            press(&mut state, Key::Escape, egui::Modifiers::NONE),
+            vec![Action::Back]
+        );
+        assert_eq!(
+            press(&mut state, Key::Escape, egui::Modifiers::SHIFT),
+            vec![Action::CloseMiniPlayer]
+        );
+        assert!(press(&mut state, Key::Home, egui::Modifiers::NONE).is_empty());
+        assert!(state.page_scroll > 0.);
+    }
+
     fn press(state: &mut State, key: Key, modifiers: egui::Modifiers) -> Vec<Action> {
         let ctx = egui::Context::default();
         let mut actions = Vec::new();

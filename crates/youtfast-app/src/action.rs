@@ -54,6 +54,11 @@ pub enum Action {
     OpenVideoTab(Video),
     SelectVideoTab(String),
     CloseVideoTab(String),
+    ReopenVideoTab,
+    MoveVideoTab {
+        id: String,
+        target: String,
+    },
     /// The "+" button: go Home and open the next video in a new tab.
     NewVideoTab,
     /// Goes back to where the current page was opened from.
@@ -198,6 +203,8 @@ pub enum Action {
     SetRecommendations(youtfast_storage::settings::Recommendations),
     /// The watch page's `[ share ]`: the link to the clipboard.
     CopyLink(String),
+    CopyLinkAtCurrentTime,
+    ShowShortcuts,
     /// A link in a description or comment: opens in the browser. Only
     /// http/https are honoured.
     OpenUrl(String),

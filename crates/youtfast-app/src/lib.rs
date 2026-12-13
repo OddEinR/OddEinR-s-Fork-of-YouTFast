@@ -1,6 +1,7 @@
 //! The application: its state, and the actions the views ask for.
 
 use std::collections::{HashMap, HashSet};
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use anyhow::Context as _;
@@ -281,7 +282,7 @@ struct PlaylistsKey {
 
 struct CachedPlaylists {
     key: PlaylistsKey,
-    items: Vec<PlaylistSummary>,
+    items: Arc<[PlaylistSummary]>,
 }
 
 #[doc(hidden)]
@@ -1345,7 +1346,7 @@ impl State {
     }
 
     /// Device playlists followed by account playlists, matching `playlists_query`.
-    pub fn visible_playlists(&self) -> Vec<PlaylistSummary> {
+    pub fn visible_playlists(&self) -> Arc<[PlaylistSummary]> {
         let account_items = self.playlists.items();
         let key = PlaylistsKey {
             playlists_stamp: self.library.playlists_stamp(),
@@ -1377,7 +1378,7 @@ impl State {
             channel: Some(on_device.clone().into_owned()),
             videos: Some(playlist.videos.len() as u64),
         });
-        let items: Vec<PlaylistSummary> = local
+        let items: Arc<[PlaylistSummary]> = local
             .chain(account_items.iter().cloned())
             .filter(matches)
             .collect();
@@ -1791,6 +1792,7 @@ pub struct App {
     playing_generation: u64,
     playback_report: history_sync::PlaybackReport,
     playback_tick: Instant,
+    buffer_policy: watch::BufferPolicy,
     /// The watch pages seen lately, so going back to one asks YouTube
     /// again only for its comments.
     details_cache: util::Recent<Details>,
@@ -1869,13 +1871,14 @@ impl App {
         guard.set_context(ctx);
         let fonts = (!fonts.install(ctx)).then_some(fonts);
         egui_extras::install_image_loaders(ctx);
+        images::install_static_loader(ctx);
         images::install_animation_loader(ctx);
-        fastframe_icons::install::<youtfast_appearance::icons::Icon>(ctx);
+        youtfast_appearance::icon_loader::install(ctx);
         youtfast_appearance::coverage::install_colour_emoji(ctx);
         let dirs = Dirs::new().context("could not make the data folders")?;
         images::init(dirs.cache.join("thumbnails"));
-        let backend =
-            Backend::start(ctx.clone(), dirs.clone()).context("could not start the backend")?;
+        let backend = Backend::start(ctx.clone(), dirs.clone(), mpv::memory_pressure)
+            .context("could not start the backend")?;
 
         let mut settings =
             Settings::load(&dirs.settings()).context("could not safely load the settings")?;
@@ -1946,6 +1949,7 @@ impl App {
             bot_checked_videos: HashSet::new(),
             playback_report: history_sync::PlaybackReport::default(),
             playback_tick: Instant::now(),
+            buffer_policy: Default::default(),
             details_cache: util::Recent::new(DETAILS_KEPT),
             ratings: util::Recent::new(RATINGS_KEPT),
             more_comments_token: None,
@@ -2186,6 +2190,7 @@ impl App {
             }
             Event::SignedOut => self.on_signed_out(),
             Event::CheckAlerts => self.check_alerts(),
+            Event::ThumbnailCancelled(url) => images::cancelled(&url),
             Event::Thumbnail { url, result } => {
                 images::completed(self.backend.context(), &url, result);
             }
@@ -3291,7 +3296,7 @@ impl eframe::App for App {
             ctx.request_repaint_of(player::pip_viewport_id());
         }
         self.poll_cast(ctx);
-        images::forget_unseen(ctx);
+        images::sweep(ctx, self.backend.memory_pressure());
         for (url, manual) in images::drain_expired() {
             self.refresh_comment_image(url, manual);
         }

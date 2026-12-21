@@ -1,26 +1,24 @@
 <p align="center">
-  <img src="packaging/icons/youtfast.svg" width="96" height="96" alt="OER-YT icon">
+  <img src="packaging/icons/oddeinr-brand.png" width="96" height="96" alt="OER-YT icon">
 </p>
 <h1 align="center">OER-YT</h1>
 <p align="center"><strong>A fast, native desktop client for YouTube.</strong></p>
 <p align="center">
-  <a href="https://github.com/bcosta19/youtfast/actions/workflows/ci.yml"><img src="https://github.com/bcosta19/youtfast/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/bcosta19/youtfast/releases/latest"><img src="https://img.shields.io/github/v/release/bcosta19/youtfast?sort=semver" alt="Latest release"></a>
-  <a href="https://github.com/bcosta19/youtfast/releases"><img src="https://img.shields.io/github/downloads/bcosta19/youtfast/total" alt="Downloads"></a>
+  <a href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/actions/workflows/ci.yml"><img src="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest"><img src="https://img.shields.io/github/v/release/OddEinR/OddEinR-s-Fork-of-YouTFast?sort=semver" alt="Latest release"></a>
+  <a href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases"><img src="https://img.shields.io/github/downloads/OddEinR/OddEinR-s-Fork-of-YouTFast/total" alt="Downloads"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-blue" alt="License: GPL-3.0-only"></a>
   <img src="https://img.shields.io/badge/rust-1.98%2B-orange?logo=rust" alt="Rust 1.98+">
   <img src="https://img.shields.io/badge/platforms-Linux%20%7C%20Windows%20%7C%20macOS-lightgrey" alt="Platforms: Linux, Windows, macOS">
 </p>
 <p align="center">
-  <a href="https://github.com/bcosta19/youtfast/releases">Releases</a> ·
-  <a href="https://youtfast.pages.dev/">Website</a> ·
+  <a href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases">Releases</a> ·
   <a href="docs/user-guide.md">User guide</a> ·
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 <p align="center">
   <strong>English</strong> ·
-  <a href="docs/i18n/pt-BR/README.md">Português (Brasil)</a> ·
   <a href="docs/i18n/es/README.md">Español</a> ·
   <a href="docs/i18n/fr/README.md">Français</a> ·
   <a href="docs/i18n/de/README.md">Deutsch</a> ·
@@ -54,19 +52,16 @@ Studio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
 Linux (x86_64): the Flatpak bundle, or the pacman package on Arch-based systems:
 
 ```sh
-curl -fsSL https://youtfast.pages.dev/install.sh | sh
 ```
 
 Windows 10/11, in PowerShell:
 
 ```powershell
-irm https://youtfast.pages.dev/install.ps1 | iex
 ```
 
 macOS 15+ on Apple Silicon, with Homebrew:
 
 ```sh
-brew install --cask bcosta19/tap/youtfast
 ```
 
 Each one checks the download's SHA-256. The setup `.exe`, ZIP archives and
@@ -117,13 +112,12 @@ Numbers from other machines are welcome.
 
 **[Step-by-step install guide](docs/install.md)**, for each system:
 Flatpak, Arch, Ubuntu/Debian, Fedora, Windows and macOS, with updating and
-removing. Also on the website: <https://youtfast.pages.dev/install>.
 
 Published versions are listed on GitHub Releases. A version bump in the
 repository does not mean its packages have been published.
 Packages are built and tested headlessly on GitHub-hosted runners; interactive
 checks on clean Windows and macOS machines are still in progress. Download from
-[GitHub Releases](https://github.com/bcosta19/youtfast/releases).
+[GitHub Releases](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases).
 
 | Platform | Package | Requirements |
 |---|---|---|
@@ -176,8 +170,8 @@ do not need to know Rust to help:
 - **Try it and tell us what breaks.** Especially on Windows and macOS, which
   have only been tested by CI so far. Steps to reproduce help the most.
 - **Pick an issue.** Look for
-  [good first issues](https://github.com/bcosta19/youtfast/labels/good%20first%20issue)
-  and [help wanted](https://github.com/bcosta19/youtfast/labels/help%20wanted).
+  [good first issues](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/labels/good%20first%20issue)
+  and [help wanted](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/labels/help%20wanted).
 - **Translate.** English, Brazilian Portuguese, Spanish, French, German, and Italian exist; more languages are welcome.
 - **Package it.** Winget, Homebrew tap and distribution packaging help is welcome.
 - **Measure it.** Run the [benchmarks](docs/benchmarks.md) on your machine.

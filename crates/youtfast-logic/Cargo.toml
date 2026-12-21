@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-logic"
-description = "YouTFast's pure decisions over video lists: new-upload alerts, history, recommendations, tabs"
+description = "OER-YT's pure decisions over video lists: new-upload alerts, history, recommendations, tabs"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

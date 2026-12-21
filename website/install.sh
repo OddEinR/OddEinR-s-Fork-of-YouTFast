@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-command verified installer for YouTFast on Linux (x86_64).
+# One-command verified installer for OER-YT on Linux (x86_64).
 # Usage:
 #   curl -fsSL https://youtfast.pages.dev/install.sh | sh
 #   curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method flatpak
@@ -8,7 +8,7 @@
 set -eu
 
 REPO="bcosta19/youtfast"
-APP_ID="io.github.bcosta19.YouTFast"
+APP_ID="io.github.bcosta19.OER-YT"
 FLATHUB_REPO_URL="https://dl.flathub.org/repo/flathub.flatpakrepo"
 
 METHOD="auto"
@@ -18,7 +18,7 @@ ASSUME_YES=0
 
 usage() {
   cat <<'EOF'
-YouTFast Linux installer
+OER-YT Linux installer
 
 Usage:
   install.sh [options]
@@ -263,9 +263,9 @@ do_uninstall() {
   fi
 
   if [ "$removed" -eq 0 ]; then
-    say "No YouTFast installation was removed."
+    say "No OER-YT installation was removed."
   else
-    say "YouTFast uninstall complete."
+    say "OER-YT uninstall complete."
   fi
 }
 
@@ -283,7 +283,7 @@ if [ "$METHOD" = "auto" ]; then
 fi
 
 if [ -z "$VERSION" ]; then
-  say "Checking latest YouTFast release..."
+  say "Checking latest OER-YT release..."
   release_json="$(fetch_text "https://api.github.com/repos/${REPO}/releases/latest")"
   tag="$(printf '%s' "$release_json" | sed -n 's/.*"tag_name"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)"
   VERSION="${tag#v}"
@@ -295,7 +295,7 @@ BASE_URL="https://github.com/${REPO}/releases/download/v${VERSION}"
 WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/youtfast-install.XXXXXX")"
 trap 'rm -rf "$WORKDIR"' EXIT INT TERM
 
-say "Installing YouTFast ${VERSION} using method '${METHOD}'..."
+say "Installing OER-YT ${VERSION} using method '${METHOD}'..."
 download_file "${BASE_URL}/checksums.txt" "${WORKDIR}/checksums.txt"
 
 case "$METHOD" in
@@ -309,7 +309,7 @@ case "$METHOD" in
     else
       run_root_prompting pacman -U "${WORKDIR}/${ASSET}"
     fi
-    say "Done. Run 'youtfast' or launch YouTFast from your application menu."
+    say "Done. Run 'youtfast' or launch OER-YT from your application menu."
     ;;
 
   flatpak)
@@ -320,7 +320,7 @@ case "$METHOD" in
     # The app itself installs from the verified GitHub bundle; flathub provides only the shared Freedesktop runtime.
     flatpak remote-add --user --if-not-exists flathub "$FLATHUB_REPO_URL"
     flatpak install --user -y "${WORKDIR}/${ASSET}"
-    say "Done. Run 'flatpak run ${APP_ID}' or launch YouTFast from your application menu."
+    say "Done. Run 'flatpak run ${APP_ID}' or launch OER-YT from your application menu."
     ;;
 
   native)

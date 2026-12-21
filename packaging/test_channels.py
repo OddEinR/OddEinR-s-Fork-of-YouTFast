@@ -43,16 +43,16 @@ class ChannelsTests(unittest.TestCase):
         self.assertEqual(
             set(manifests),
             {
-                "bcosta19.YouTFast.yaml",
-                "bcosta19.YouTFast.installer.yaml",
-                "bcosta19.YouTFast.locale.en-US.yaml",
+                "bcosta19.OER-YT.yaml",
+                "bcosta19.OER-YT.installer.yaml",
+                "bcosta19.OER-YT.locale.en-US.yaml",
             },
         )
-        version_yaml = manifests["bcosta19.YouTFast.yaml"]
-        installer_yaml = manifests["bcosta19.YouTFast.installer.yaml"]
-        locale_yaml = manifests["bcosta19.YouTFast.locale.en-US.yaml"]
+        version_yaml = manifests["bcosta19.OER-YT.yaml"]
+        installer_yaml = manifests["bcosta19.OER-YT.installer.yaml"]
+        locale_yaml = manifests["bcosta19.OER-YT.locale.en-US.yaml"]
         self.assertIn("ManifestType: version", version_yaml)
-        self.assertIn("PackageIdentifier: bcosta19.YouTFast", installer_yaml)
+        self.assertIn("PackageIdentifier: bcosta19.OER-YT", installer_yaml)
         self.assertIn("InstallerType: nullsoft", installer_yaml)
         self.assertIn("Scope: user", installer_yaml)
         self.assertIn("PackageIdentifier: yt-dlp.yt-dlp", installer_yaml)
@@ -70,8 +70,8 @@ class ChannelsTests(unittest.TestCase):
         self.assertIn("depends_on macos: :sequoia", cask)
         self.assertIn('depends_on formula: "deno"', cask)
         self.assertIn('depends_on formula: "yt-dlp"', cask)
-        self.assertIn('app "youtfast-v#{version}-aarch64-apple-darwin/YouTFast.app"', cask)
-        self.assertIn('binary "#{appdir}/YouTFast.app/Contents/MacOS/youtfast"', cask)
+        self.assertIn('app "youtfast-v#{version}-aarch64-apple-darwin/OER-YT.app"', cask)
+        self.assertIn('binary "#{appdir}/OER-YT.app/Contents/MacOS/youtfast"', cask)
 
     def test_build_channels_writes_all_three_manifests(self):
         current = channels.check()
@@ -85,9 +85,9 @@ class ChannelsTests(unittest.TestCase):
                 (dist / name).write_bytes(name.encode())
             out = channels.build_channels(dist, dist / "channels")
             self.assertTrue((out / f"flathub/{channels.APP_ID}.json").is_file())
-            self.assertTrue((out / "winget/bcosta19.YouTFast.yaml").is_file())
-            self.assertTrue((out / "winget/bcosta19.YouTFast.installer.yaml").is_file())
-            self.assertTrue((out / "winget/bcosta19.YouTFast.locale.en-US.yaml").is_file())
+            self.assertTrue((out / "winget/bcosta19.OER-YT.yaml").is_file())
+            self.assertTrue((out / "winget/bcosta19.OER-YT.installer.yaml").is_file())
+            self.assertTrue((out / "winget/bcosta19.OER-YT.locale.en-US.yaml").is_file())
             self.assertTrue((out / "homebrew/Casks/youtfast.rb").is_file())
 
 

@@ -141,7 +141,7 @@ class I18nCheckTests(unittest.TestCase):
             '    ui.label("·");\n'
             '    ui.label("4K");\n'
             '    ui.hyperlink_to(tr(locale, "Hello"), "https://example.org/install");\n'
-            '    window.set_title("YouTFast");\n'
+            '    window.set_title("OER-YT");\n'
             '    ui.label(title);\n'
             '    ui.checkbox(&mut "on", tr(locale, "Hello"));\n'
             '    if node.label() == Some("Close tab") {}\n'

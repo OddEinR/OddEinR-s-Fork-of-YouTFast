@@ -1,10 +1,10 @@
 # YouTube response formats
 
-YouTFast reads YouTube through InnerTube, the internal JSON API that
+OER-YT reads YouTube through InnerTube, the internal JSON API that
 youtube.com itself calls, implemented in `crates/youtfast-youtube/src/innertube/`.
 InnerTube has no public contract: YouTube changes request parameters and
 response layouts without notice. This file records every such change that broke
-YouTFast, so the next one is recognised quickly and none of them comes back.
+OER-YT, so the next one is recognised quickly and none of them comes back.
 
 Regression tests are named after their entry (`yt<n>_…`) in
 the modules of

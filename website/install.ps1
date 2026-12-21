@@ -1,4 +1,4 @@
-# One-command verified installer for YouTFast on Windows (x86_64).
+# One-command verified installer for OER-YT on Windows (x86_64).
 # Usage:
 #   irm https://youtfast.pages.dev/install.ps1 | iex
 # Optional environment variables:
@@ -8,7 +8,7 @@
 $ErrorActionPreference = 'Stop'
 
 if (-not [Environment]::Is64BitOperatingSystem) {
-    throw 'YouTFast requires 64-bit Windows (x86_64).'
+    throw 'OER-YT requires 64-bit Windows (x86_64).'
 }
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
@@ -17,13 +17,13 @@ $Repo = 'bcosta19/youtfast'
 $Version = if ($env:YOUTFAST_VERSION) { $env:YOUTFAST_VERSION.Trim().TrimStart('v') } else { '' }
 
 if (-not $Version) {
-    Write-Host 'Checking latest YouTFast release...'
+    Write-Host 'Checking latest OER-YT release...'
     $Release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ 'User-Agent' = 'youtfast-installer' }
     $Version = ($Release.tag_name -replace '^v', '').Trim()
 }
 
 if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
-    throw "Invalid YouTFast version '$Version' (expected MAJOR.MINOR.PATCH)."
+    throw "Invalid OER-YT version '$Version' (expected MAJOR.MINOR.PATCH)."
 }
 
 $BaseUrl = "https://github.com/$Repo/releases/download/v$Version"

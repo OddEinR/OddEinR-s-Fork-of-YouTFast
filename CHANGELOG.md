@@ -70,7 +70,7 @@ are the distribution record.
 
 - Updated `serde_json` to 1.0.157 for [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649)
   and [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650).
-  YouTFast does not enable the `raw_value` feature the affected code needs.
+  OER-YT does not enable the `raw_value` feature the affected code needs.
 
 ## [0.13.0] - 2026-12-06
 
@@ -86,7 +86,7 @@ are the distribution record.
 
 ### Security
 
-- Updated `rustix` to 1.1.6 for [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486). YouTFast does not call the affected extended-attribute functions.
+- Updated `rustix` to 1.1.6 for [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486). OER-YT does not call the affected extended-attribute functions.
 
 ## [0.12.0] - 2026-12-01
 
@@ -97,7 +97,7 @@ are the distribution record.
 
 ### Changed
 
-- The top bar shows YouTFast's own purple fast-forward emblem instead of a red play badge, and the app, website, README and package descriptions now name YouTFast as an independent, unofficial client for YouTube that is not affiliated with YouTube or Google. The website recommends using YouTFast signed out.
+- The top bar shows OER-YT's own purple fast-forward emblem instead of a red play badge, and the app, website, README and package descriptions now name OER-YT as an independent, unofficial client for YouTube that is not affiliated with YouTube or Google. The website recommends using OER-YT signed out.
 - **Local recommendations** space out YouTube lookups and reuse recent candidates in memory, so changing local ranking preferences uses cached candidates only. Retry and manual refresh can fetch missing candidates, including a previously failed date fallback. Slow sources no longer discard usable recommendations that have already loaded. Signed-in users can adjust the device fallback without reloading their account feed.
 
 ### Fixed
@@ -112,7 +112,7 @@ are the distribution record.
 
 ### Added
 
-- **Device sync** finds your other computers by itself: with **Other device address** empty, YouTFast asks the local network which devices share the pairing key, asks the `tailscale` and `netbird` clients for their peers, and devices that synced share the other computers they know, so meeting any one computer is enough to meet them all. It syncs with every computer answering on the same **Listen port** with the same key, searching again every 10 minutes, when known devices stop answering, and on **Sync now**. Sync also starts at launch and a few seconds after its settings change, so a newly installed computer pulls the others' library as soon as the key is pasted. Local-network discovery needs incoming UDP on the listen port as well as TCP; the Flatpak cannot run the clients but still finds devices on the local network and through shared peers.
+- **Device sync** finds your other computers by itself: with **Other device address** empty, OER-YT asks the local network which devices share the pairing key, asks the `tailscale` and `netbird` clients for their peers, and devices that synced share the other computers they know, so meeting any one computer is enough to meet them all. It syncs with every computer answering on the same **Listen port** with the same key, searching again every 10 minutes, when known devices stop answering, and on **Sync now**. Sync also starts at launch and a few seconds after its settings change, so a newly installed computer pulls the others' library as soon as the key is pasted. Local-network discovery needs incoming UDP on the listen port as well as TCP; the Flatpak cannot run the clients but still finds devices on the local network and through shared peers.
 
 ### Fixed
 
@@ -163,7 +163,7 @@ are the distribution record.
 - Unmuting or changing volume overrides SponsorBlock auto-mute for all overlapping segments.
 - SponsorBlock mutes the full duration of a mute segment, including segments shorter than 300 ms.
 - Changing a SponsorBlock category invalidates pending TV skip checks so they cannot seek using the old settings.
-- On Windows, Google Cast now finds a `catt` installed with `pip install --user catt` or `pipx install catt`, even though those folders are not on the `PATH` a desktop application inherits; a running YouTFast picks it up at the next search.
+- On Windows, Google Cast now finds a `catt` installed with `pip install --user catt` or `pipx install catt`, even though those folders are not on the `PATH` a desktop application inherits; a running OER-YT picks it up at the next search.
 - The TV picker no longer reports a missing `catt` as the search's error, which masked why no YouTube TVs were found: it is now guidance beside the results, and the IP-address and TV-code routes stay available without it.
 - The **Cast to TV** picker no longer clips its TV-code section behind a too-short dialog: it now sizes to its full content in every language, and only scrolls when the screen is too short for it.
 
@@ -180,8 +180,8 @@ are the distribution record.
 ### Fixed
 
 - Playback now says when yt-dlp could not be started or could not get a video's streams, instead of "mpv could not recognize the stream format.", which mpv reported after opening the watch page itself.
-- On Windows, the setup installer launches YouTFast with the `PATH` that includes the yt-dlp and Deno it just installed through winget, and tells the desktop to reload `PATH` for programs started afterwards.
-- Videos play with libmpv older than 0.42 (Omarchy's stable mirror, Ubuntu, Debian, Fedora) instead of failing with "Could not play this video. The player did not identify the cause.": YouTube refuses a stream for a few seconds after handing it out, and YouTFast now retries it until it is available, so a video may start a few seconds late. libmpv 0.42+ still waits without retrying.
+- On Windows, the setup installer launches OER-YT with the `PATH` that includes the yt-dlp and Deno it just installed through winget, and tells the desktop to reload `PATH` for programs started afterwards.
+- Videos play with libmpv older than 0.42 (Omarchy's stable mirror, Ubuntu, Debian, Fedora) instead of failing with "Could not play this video. The player did not identify the cause.": YouTube refuses a stream for a few seconds after handing it out, and OER-YT now retries it until it is available, so a video may start a few seconds late. libmpv 0.42+ still waits without retrying.
 
 ### Security
 
@@ -371,7 +371,7 @@ are the distribution record.
   desktop, backend, application and views), with the architecture described
   in `docs/ARCHITECTURE.md`. The application's behaviour, files and settings
   are unchanged.
-- rustypipe is taken from YouTFast's published fork
+- rustypipe is taken from OER-YT's published fork
   ([bcosta19/rustypipe](https://github.com/bcosta19/rustypipe), pinned by
   commit) instead of a copy in `vendor/rustypipe`, which removes about 37,000
   lines from the repository and the source archive.
@@ -388,7 +388,7 @@ are the distribution record.
   video plays; switching back resumes it where it was left, with the playlist or
   list it was playing from. Closing the last tab stops playback.
 - Opt-in SponsorBlock remote skips for the video sent to a YouTube DIAL TV or
-  Google Cast receiver. YouTFast checks TV telemetry independently of local
+  Google Cast receiver. OER-YT checks TV telemetry independently of local
   playback and stops monitoring on disconnect; keep the app running. Subsequent
   TV autoplay videos and YouTube ads are not covered. Physical-device and native
   platform qualification remain pending.
@@ -396,7 +396,7 @@ are the distribution record.
   Discovery combines SSDP and AirPlay announcements (used only to locate and
   verify a YouTube DIAL endpoint), with manual local-IP lookup for compatible
   Samsung TVs when multicast discovery is blocked. TV control identifiers
-  remain in memory and do not use the YouTFast account session.
+  remain in memory and do not use the OER-YT account session.
 - Linking a TV with the code under YouTube's **Link with TV code**, for Apple TV,
   consoles and TVs on another network or behind guest-network isolation.
 - TV sends join a YouTube app that is already open instead of closing it, work
@@ -429,12 +429,12 @@ are the distribution record.
 
 ### Added
 
-- Settings → Appearance → Interface font: YouTFast now draws with your
+- Settings → Appearance → Interface font: OER-YT now draws with your
   desktop's own interface font by default (System), or with Inter as before.
   The choice applies at once and older settings start on System. When the
   system's font cannot be loaded, Inter draws instead, Settings says so and
   Report this opens a prefilled GitHub issue in your browser (nothing is sent
-  by YouTFast). The player's time keeps fixed-width digits with either font.
+  by OER-YT). The player's time keeps fixed-width digits with either font.
 
 - Settings → Sidebar lets you hide sidebar buttons and move them up or down,
   with Restore default. Account and Settings cannot be hidden. The number keys
@@ -493,9 +493,9 @@ are the distribution record.
   certificate that still cannot be verified is reported as such instead of a
   generic request failure.
 - Without OpenGL 2.0 (an outdated graphics driver, or a virtual machine without
-  3D acceleration) YouTFast now explains why its window cannot open instead of
+  3D acceleration) OER-YT now explains why its window cannot open instead of
   closing silently.
-- The Windows executable carries the YouTFast icon, so Explorer, shortcuts, the
+- The Windows executable carries the OER-YT icon, so Explorer, shortcuts, the
   Start menu and the taskbar no longer show a generic one. The macOS bundle has
   its icon too, for Finder, Launchpad and the Dock before launch.
 - In Settings, the Video buffer and History sync descriptions no longer run
@@ -513,8 +513,8 @@ are the distribution record.
   changed, and requires manual confirmation via the in-app Update button for major
   (`x.0.0`) releases.
 - Distribution channel manifest generator (`packaging/channels.py`): produces a
-  Flathub source-build manifest (`io.github.bcosta19.YouTFast.json`), a Windows
-  Winget singleton manifest (`bcosta19.YouTFast.yaml`), and a macOS Homebrew
+  Flathub source-build manifest (`io.github.bcosta19.OER-YT.json`), a Windows
+  Winget singleton manifest (`bcosta19.OER-YT.yaml`), and a macOS Homebrew
   Cask (`youtfast.rb`) with exact release asset SHA-256 digests.
 - Configurable video buffer in Settings → Playback (`PlaybackBuffer`): defaults
   to mpv's standard 150 MiB ahead / 50 MiB behind for smoother playback on
@@ -525,7 +525,7 @@ are the distribution record.
   listening. Accessible via the player Quality menu or `Shift+A`. Resets to
   standard video when opening another video or restarting the app.
 - History sync settings: keep account and device history separate, merge them
-  in YouTFast with local resume positions, or also send started playback to the
+  in OER-YT with local resume positions, or also send started playback to the
   signed-in account's YouTube history. Merged history has All, Account and This
   device filters; removing an entry only changes this device.
 
@@ -570,7 +570,7 @@ are the distribution record.
 - Thumbnails already on disk show at once instead of waiting behind the
   page's downloads, and downloads keep their connections open.
 - The player no longer loads mpv's own interface scripts (statistics,
-  console, menus, command palette), which YouTFast never shows: six fewer
+  console, menus, command palette), which OER-YT never shows: six fewer
   threads and a little less memory from the start.
 
 ### Fixed

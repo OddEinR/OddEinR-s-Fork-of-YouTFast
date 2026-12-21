@@ -27,7 +27,7 @@ from fontTools.varLib import instancer
 ROOT = Path(__file__).resolve().parent.parent
 OUTPUT = ROOT / "assets/fonts/NotoFallback.ttf"
 COMMIT = "29b4ec6df2522a8aee279414b78a07910b065874"
-FAMILY = "YouTFast Noto Fallback"
+FAMILY = "OER-YT Noto Fallback"
 
 # (path in google/fonts, SHA-256, code point ranges taken from it)
 SOURCES = [

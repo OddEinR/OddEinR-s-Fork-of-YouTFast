@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-appearance"
-description = "YouTFast's palette, icons and fonts, and the desktop's theme and font settings"
+description = "OER-YT's palette, icons and fonts, and the desktop's theme and font settings"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

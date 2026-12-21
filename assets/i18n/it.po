@@ -1,9 +1,9 @@
-# YouTFast Italian translations. GPL-3.0-only.
+# OER-YT Italian translations. GPL-3.0-only.
 msgid ""
 msgstr ""
-"Project-Id-Version: YouTFast\n"
+"Project-Id-Version: OER-YT\n"
 "PO-Revision-Date: 2026-10-20 00:00+0000\n"
-"Last-Translator: YouTFast contributors\n"
+"Last-Translator: OER-YT contributors\n"
 "Language-Team: Italian\n"
 "Language: it\n"
 "MIME-Version: 1.0\n"
@@ -107,8 +107,8 @@ msgstr "Automatico"
 msgid "Automatic follows your Omarchy theme."
 msgstr "La modalità automatica segue il tema Omarchy."
 
-msgid "Automatic uses YouTFast's dark theme."
-msgstr "La modalità automatica usa il tema scuro di YouTFast."
+msgid "Automatic uses OER-YT's dark theme."
+msgstr "La modalità automatica usa il tema scuro di OER-YT."
 
 msgid "Autoplay"
 msgstr "Riproduzione automatica"
@@ -911,8 +911,8 @@ msgstr "Accedi per valutare i video"
 msgid "Sign in to save to the account's playlists"
 msgstr "Accedi per salvare nelle playlist dell'account"
 
-msgid "Sign in to youtube.com in your browser, then select its profile here. YouTFast reads that profile's YouTube session through yt-dlp and reads it again when it expires."
-msgstr "Accedi a youtube.com nel tuo browser, quindi seleziona qui il relativo profilo. YouTFast legge la sessione di YouTube del profilo tramite yt-dlp e la rinnova alla scadenza."
+msgid "Sign in to youtube.com in your browser, then select its profile here. OER-YT reads that profile's YouTube session through yt-dlp and reads it again when it expires."
+msgstr "Accedi a youtube.com nel tuo browser, quindi seleziona qui il relativo profilo. OER-YT legge la sessione di YouTube del profilo tramite yt-dlp e la rinnova alla scadenza."
 
 msgid "Sign in with cookies.txt"
 msgstr "Accedi con cookies.txt"
@@ -1196,14 +1196,14 @@ msgstr "Senza un account"
 msgid "Yesterday"
 msgstr "Ieri"
 
-msgid "YouTFast could not start yt-dlp, which it needs to play videos. Install yt-dlp and Deno, then restart YouTFast (sign out and back in first if you just installed them)."
-msgstr "YouTFast non è riuscito ad avviare yt-dlp, che gli serve per riprodurre i video. Installa yt-dlp e Deno, poi riavvia YouTFast (se li hai appena installati, esci dalla sessione e rientra prima)."
+msgid "OER-YT could not start yt-dlp, which it needs to play videos. Install yt-dlp and Deno, then restart OER-YT (sign out and back in first if you just installed them)."
+msgstr "OER-YT non è riuscito ad avviare yt-dlp, che gli serve per riprodurre i video. Installa yt-dlp e Deno, poi riavvia OER-YT (se li hai appena installati, esci dalla sessione e rientra prima)."
 
-msgid "YouTFast — demo"
-msgstr "YouTFast — demo"
+msgid "OER-YT — demo"
+msgstr "OER-YT — demo"
 
-msgid "YouTFast needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration."
-msgstr "YouTFast richiede OpenGL 2.0 o successivo per disegnare la finestra. Aggiorna il driver grafico; in una macchina virtuale, attiva l'accelerazione 3D."
+msgid "OER-YT needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration."
+msgstr "OER-YT richiede OpenGL 2.0 o successivo per disegnare la finestra. Aggiorna il driver grafico; in una macchina virtuale, attiva l'accelerazione 3D."
 
 msgid "YouTube did not accept this session. Sign in again on youtube.com and retry."
 msgstr "YouTube non ha accettato questa sessione. Accedi nuovamente su youtube.com e riprova."
@@ -1220,8 +1220,8 @@ msgstr "YouTube sta limitando le richieste. Riprova più tardi."
 msgid "YouTube needs a valid session. Sign in again."
 msgstr "YouTube richiede una sessione valida. Accedi di nuovo."
 
-msgid "YouTube offers no sign-in for apps like this, so YouTFast uses your browser session, as yt-dlp does. Google may treat this as automated access and ask for verification, end the session or, in rare cases, suspend the account. A secondary account reduces this risk."
-msgstr "YouTube non offre l'accesso per app come questa, quindi YouTFast usa la sessione del browser, come yt-dlp. Google potrebbe interpretarlo come accesso automatizzato e richiedere una verifica, terminare la sessione o, in rari casi, sospendere l'account. Un account secondario riduce questo rischio."
+msgid "YouTube offers no sign-in for apps like this, so OER-YT uses your browser session, as yt-dlp does. Google may treat this as automated access and ask for verification, end the session or, in rare cases, suspend the account. A secondary account reduces this risk."
+msgstr "YouTube non offre l'accesso per app come questa, quindi OER-YT usa la sessione del browser, come yt-dlp. Google potrebbe interpretarlo come accesso automatizzato e richiedere una verifica, terminare la sessione o, in rari casi, sospendere l'account. Un account secondario riduce questo rischio."
 
 msgid "YouTube refused access to the stream (HTTP 403). The stream link may have expired or access may be restricted. Try reopening the video."
 msgstr "YouTube ha rifiutato l'accesso allo stream (HTTP 403). Il link dello stream potrebbe essere scaduto o l'accesso limitato. Prova a riaprire il video."
@@ -1244,8 +1244,8 @@ msgstr "Il tuo feed è vuoto"
 msgid "Your rating could not be read"
 msgstr "Impossibile leggere la tua valutazione"
 
-msgid "Your system's interface font couldn't be loaded, so YouTFast uses Inter."
-msgstr "Non è stato possibile caricare il carattere di interfaccia del sistema, quindi YouTFast usa Inter."
+msgid "Your system's interface font couldn't be loaded, so OER-YT uses Inter."
+msgstr "Non è stato possibile caricare il carattere di interfaccia del sistema, quindi OER-YT usa Inter."
 
 msgid "a cookies.txt file"
 msgstr "un file cookies.txt"
@@ -1472,8 +1472,8 @@ msgstr "Sincronizzazione della cronologia"
 msgid "Separate"
 msgstr "Cronologie separate"
 
-msgid "Merged in YouTFast"
-msgstr "Unificata in YouTFast"
+msgid "Merged in OER-YT"
+msgstr "Unificata in OER-YT"
 
 msgid "Merged and sent to YouTube"
 msgstr "Unificata e inviata a YouTube"
@@ -1481,8 +1481,8 @@ msgstr "Unificata e inviata a YouTube"
 msgid "Keep account and device history separate. Nothing is sent to YouTube."
 msgstr "Mantieni separate le cronologie dell’account e del dispositivo. Non viene inviato nulla a YouTube."
 
-msgid "Combine account and device history in YouTFast. Nothing is sent to YouTube."
-msgstr "Unisci le cronologie dell’account e del dispositivo in YouTFast. Non viene inviato nulla a YouTube."
+msgid "Combine account and device history in OER-YT. Nothing is sent to YouTube."
+msgstr "Unisci le cronologie dell’account e del dispositivo in OER-YT. Non viene inviato nulla a YouTube."
 
 msgid "Combine history and send playback reports to Google from your account. Google may treat this as automated access."
 msgstr "Unisci le cronologie e invia a Google i rapporti di riproduzione dal tuo account. Google potrebbe considerarlo un accesso automatizzato."
@@ -1520,8 +1520,8 @@ msgstr "Grande precarica fino a 60 s in avanti (limite di 150 MiB avanti, 50 MiB
 msgid "Small buffers up to 30s ahead (capped at 50 MiB ahead, 20 MiB back) to keep RAM and data usage low when skipping videos, re-downloading sooner on longer seeks. Large buffers up to 60s ahead (150 / 50 MiB)."
 msgstr "Piccolo precarica fino a 30 s in avanti (limite di 50 MiB avanti, 20 MiB indietro) per contenere l'uso di RAM e dati cambiando video, riscaricando prima sui salti lunghi. Grande precarica fino a 60 s (150 / 50 MiB)."
 
-msgid "YouTFast {version}"
-msgstr "YouTFast {version}"
+msgid "OER-YT {version}"
+msgstr "OER-YT {version}"
 
 msgid "Small, unofficial native desktop client for YouTube built with Rust, egui, and libmpv (GPL-3.0-only). Not affiliated with YouTube or Google."
 msgstr "Client desktop nativo, leggero e non ufficiale per YouTube realizzato con Rust, egui e libmpv (GPL-3.0-only). Non affiliato a YouTube o Google."
@@ -1529,8 +1529,8 @@ msgstr "Client desktop nativo, leggero e non ufficiale per YouTube realizzato co
 msgid "Checking for updates…"
 msgstr "Controllo aggiornamenti…"
 
-msgid "YouTFast is up to date."
-msgstr "YouTFast è aggiornato."
+msgid "OER-YT is up to date."
+msgstr "OER-YT è aggiornato."
 
 msgid "Major version v{version} is available. Major updates require manual installation."
 msgstr "È disponibile la versione major v{version}. Gli aggiornamenti major richiedono l'installazione manuale."
@@ -1538,14 +1538,14 @@ msgstr "È disponibile la versione major v{version}. Gli aggiornamenti major ric
 msgid "Version v{version} is available."
 msgstr "È disponibile la versione v{version}."
 
-msgid "Downloading and installing YouTFast v{version}…"
-msgstr "Download e installazione di YouTFast v{version}…"
+msgid "Downloading and installing OER-YT v{version}…"
+msgstr "Download e installazione di OER-YT v{version}…"
 
-msgid "Automatically updated to v{version}. Restart YouTFast to use the new version."
-msgstr "Aggiornato automaticamente alla v{version}. Riavvia YouTFast per usare la nuova versione."
+msgid "Automatically updated to v{version}. Restart OER-YT to use the new version."
+msgstr "Aggiornato automaticamente alla v{version}. Riavvia OER-YT per usare la nuova versione."
 
-msgid "Updated to v{version}. Restart YouTFast to use the new version."
-msgstr "Aggiornato alla v{version}. Riavvia YouTFast per usare la nuova versione."
+msgid "Updated to v{version}. Restart OER-YT to use the new version."
+msgstr "Aggiornato alla v{version}. Riavvia OER-YT per usare la nuova versione."
 
 msgid "Update to v{version}"
 msgstr "Aggiorna alla v{version}"
@@ -1583,32 +1583,32 @@ msgstr "Mostra changelog"
 msgid "Releases on GitHub"
 msgstr "Versioni su GitHub"
 
-msgid "YouTFast updated to v{version}"
-msgstr "YouTFast aggiornato alla v{version}"
+msgid "OER-YT updated to v{version}"
+msgstr "OER-YT aggiornato alla v{version}"
 
 msgid "A minor or patch update was installed automatically. See what changed in Settings → About."
 msgstr "Un aggiornamento minor o patch è stato installato automaticamente. Scopri le novità in Impostazioni → Informazioni."
 
-msgid "New major version: YouTFast v{version}"
-msgstr "Nuova versione major: YouTFast v{version}"
+msgid "New major version: OER-YT v{version}"
+msgstr "Nuova versione major: OER-YT v{version}"
 
 msgid "Major updates require manual confirmation. Open Settings → About to review the changelog and install."
 msgstr "Gli aggiornamenti major richiedono conferma manuale. Apri Impostazioni → Informazioni per leggere il changelog e installare."
 
-msgid "YouTFast v{version} is available"
-msgstr "YouTFast v{version} è disponibile"
+msgid "OER-YT v{version} is available"
+msgstr "OER-YT v{version} è disponibile"
 
 msgid "A new version is ready to install. Open Settings → About to see what changed and update."
 msgstr "Una nuova versione è pronta per l'installazione. Apri Impostazioni → Informazioni per vedere le novità e aggiornare."
 
-msgid "A new major version of YouTFast is available."
-msgstr "È disponibile una nuova versione major di YouTFast."
+msgid "A new major version of OER-YT is available."
+msgstr "È disponibile una nuova versione major di OER-YT."
 
-msgid "A new version of YouTFast is available."
-msgstr "È disponibile una nuova versione di YouTFast."
+msgid "A new version of OER-YT is available."
+msgstr "È disponibile una nuova versione di OER-YT."
 
-msgid "Update installed. Restart YouTFast to use the new version."
-msgstr "Aggiornamento installato. Riavvia YouTFast per usare la nuova versione."
+msgid "Update installed. Restart OER-YT to use the new version."
+msgstr "Aggiornamento installato. Riavvia OER-YT per usare la nuova versione."
 
 msgid "Could not check for updates. Retry later."
 msgstr "Impossibile controllare gli aggiornamenti. Riprova più tardi."
@@ -1765,8 +1765,8 @@ msgstr "Sposta {name} giù"
 msgid "Restore default"
 msgstr "Ripristina predefiniti"
 
-msgid "{font} couldn't be loaded, so YouTFast uses Inter."
-msgstr "Impossibile caricare {font}, quindi YouTFast usa Inter."
+msgid "{font} couldn't be loaded, so OER-YT uses Inter."
+msgstr "Impossibile caricare {font}, quindi OER-YT usa Inter."
 
 msgid "Search fonts"
 msgstr "Cerca caratteri"
@@ -1865,8 +1865,8 @@ msgstr "La cartella di installazione non è scrivibile."
 msgid "Update command copied"
 msgstr "Comando di aggiornamento copiato"
 
-msgid "Update ready. Restart YouTFast to finish installing."
-msgstr "Aggiornamento pronto. Riavvia YouTFast per completare l'installazione."
+msgid "Update ready. Restart OER-YT to finish installing."
+msgstr "Aggiornamento pronto. Riavvia OER-YT per completare l'installazione."
 
 msgid "Restart now"
 msgstr "Riavvia ora"
@@ -1877,8 +1877,8 @@ msgstr "È disponibile la versione v{version}. Gli aggiornamenti Flatpak non pos
 msgid "Version v{version} is available. In-app updates are not available for this installation method; update from GitHub Releases."
 msgstr "È disponibile la versione v{version}. Gli aggiornamenti in-app non sono disponibili per questo metodo di installazione; aggiorna da GitHub Releases."
 
-msgid "Update to v{version} is ready. Restart YouTFast to finish installing."
-msgstr "L'aggiornamento alla v{version} è pronto. Riavvia YouTFast per completare l'installazione."
+msgid "Update to v{version} is ready. Restart OER-YT to finish installing."
+msgstr "L'aggiornamento alla v{version} è pronto. Riavvia OER-YT per completare l'installazione."
 
 msgid "Copy update command"
 msgstr "Copia comando di aggiornamento"
@@ -1910,8 +1910,8 @@ msgstr "Esporta OPML"
 msgid "Export library"
 msgstr "Esporta raccolta"
 
-msgid "YouTFast library backup"
-msgstr "Backup raccolta YouTFast"
+msgid "OER-YT library backup"
+msgstr "Backup raccolta OER-YT"
 
 msgid "OPML subscriptions"
 msgstr "Iscrizioni OPML"
@@ -1943,8 +1943,8 @@ msgstr "Questo file di backup supera il limite di 64 MiB."
 msgid "The backup file has invalid or oversized trailing data."
 msgstr "Il file di backup contiene dati finali non validi o troppo grandi."
 
-msgid "This backup version is not supported. Update YouTFast to import it."
-msgstr "Questa versione di backup non è supportata. Aggiorna YouTFast per importarla."
+msgid "This backup version is not supported. Update OER-YT to import it."
+msgstr "Questa versione di backup non è supportata. Aggiorna OER-YT per importarla."
 
 msgid "This backup file exceeds 20,000 subscriptions."
 msgstr "Questo file di backup supera le 20.000 iscrizioni."
@@ -2232,14 +2232,14 @@ msgstr "Inserisci l'indirizzo Tailscale, NetBird o di rete locale dell'altro dis
 msgid "Device sync only connects to private network, Tailscale, or NetBird addresses."
 msgstr "La sincronizzazione dispositivi si connette solo a indirizzi di rete privata, Tailscale o NetBird."
 
-msgid "Could not reach the other device. Check that YouTFast is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network."
-msgstr "Impossibile raggiungere l'altro dispositivo. Verifica che YouTFast sia aperto con la sincronizzazione dispositivi attiva e che entrambi i dispositivi siano sulla stessa rete Tailscale, NetBird o locale."
+msgid "Could not reach the other device. Check that OER-YT is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network."
+msgstr "Impossibile raggiungere l'altro dispositivo. Verifica che OER-YT sia aperto con la sincronizzazione dispositivi attiva e che entrambi i dispositivi siano sulla stessa rete Tailscale, NetBird o locale."
 
 msgid "The other device rejected the pairing key. Check that both devices use the same key."
 msgstr "L'altro dispositivo ha rifiutato la chiave di abbinamento. Verifica che entrambi i dispositivi utilizzino la stessa chiave."
 
-msgid "The other device uses an incompatible sync version. Update YouTFast on both devices."
-msgstr "L'altro dispositivo utilizza una versione di sincronizzazione incompatibile. Aggiorna YouTFast su entrambi i dispositivi."
+msgid "The other device uses an incompatible sync version. Update OER-YT on both devices."
+msgstr "L'altro dispositivo utilizza una versione di sincronizzazione incompatibile. Aggiorna OER-YT su entrambi i dispositivi."
 
 msgid "The library exceeds the 64 MiB sync limit."
 msgstr "La raccolta supera il limite di sincronizzazione di 64 MiB."
@@ -2250,8 +2250,8 @@ msgstr "Impossibile leggere la risposta di sincronizzazione dall'altro dispositi
 msgid "Could not start the device sync listener on the selected port."
 msgstr "Impossibile avviare l'ascolto della sincronizzazione dispositivi sulla porta selezionata."
 
-msgid "No other device with this pairing key was found. Check that YouTFast is open with Device sync and the same key on your other computer, or enter its address."
-msgstr "Nessun altro dispositivo con questa chiave di abbinamento è stato trovato. Verifica che YouTFast sia aperto con la sincronizzazione dispositivi e la stessa chiave sull'altro computer, oppure inserisci il suo indirizzo."
+msgid "No other device with this pairing key was found. Check that OER-YT is open with Device sync and the same key on your other computer, or enter its address."
+msgstr "Nessun altro dispositivo con questa chiave di abbinamento è stato trovato. Verifica che OER-YT sia aperto con la sincronizzazione dispositivi e la stessa chiave sull'altro computer, oppure inserisci il suo indirizzo."
 
 msgid "Local recommendation settings"
 msgstr "Impostazioni dei consigli locali"
@@ -2367,8 +2367,8 @@ msgstr "Cornice compatta, angoli netti e transizioni rapide e fluide che lascian
 msgid "Warm graphite and alabaster tones with generous spacing, softer corners, and tactile feedback."
 msgstr "Toni caldi grafite e alabastro con spaziature ampie, angoli morbidi e risposta tattile."
 
-msgid "The original YouTFast appearance and timing."
-msgstr "L'aspetto e i tempi originali di YouTFast."
+msgid "The original OER-YT appearance and timing."
+msgstr "L'aspetto e i tempi originali di OER-YT."
 
 msgid "Clean Linux desktop look with boxed cards, balanced contrast, and soft corners."
 msgstr "Aspetto desktop Linux pulito con schede delimitate, contrasto bilanciato e angoli morbidi."

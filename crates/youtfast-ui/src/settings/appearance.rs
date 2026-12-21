@@ -21,7 +21,7 @@ pub(super) fn appearance(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) 
             let description = if state.follows_omarchy {
                 tr(locale, "Automatic follows your Omarchy theme.")
             } else {
-                tr(locale, "Automatic uses YouTFast's dark theme.")
+                tr(locale, "Automatic uses OER-YT's dark theme.")
             };
             setting_row(
                 ui,
@@ -55,7 +55,7 @@ pub(super) fn appearance(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) 
                     InterfaceFont::System => Some((
                         tr(
                             locale,
-                            "Your system's interface font couldn't be loaded, so YouTFast uses Inter.",
+                            "Your system's interface font couldn't be loaded, so OER-YT uses Inter.",
                         )
                         .into_owned(),
                         true,
@@ -63,7 +63,7 @@ pub(super) fn appearance(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) 
                     InterfaceFont::Family(family) => Some((
                         trf(
                             locale,
-                            "{font} couldn't be loaded, so YouTFast uses Inter.",
+                            "{font} couldn't be loaded, so OER-YT uses Inter.",
                             &[("font", family)],
                         ),
                         false,
@@ -368,7 +368,7 @@ mod tests {
             .1
     }
 
-    const NOTICE: &str = "Your system's interface font couldn't be loaded, so YouTFast uses Inter.";
+    const NOTICE: &str = "Your system's interface font couldn't be loaded, so OER-YT uses Inter.";
 
     #[test]
     fn the_font_notice_shows_only_when_the_systems_face_fell_back_to_inter() {
@@ -398,7 +398,7 @@ mod tests {
         youtfast_appearance::theme::install_fonts(&ctx);
         let mut state = State::default();
         state.settings.interface_font = InterfaceFont::Family("Fira Sans".into());
-        let gone = "Fira Sans couldn't be loaded, so YouTFast uses Inter.";
+        let gone = "Fira Sans couldn't be loaded, so OER-YT uses Inter.";
         for missing in [false, true] {
             state.interface_font_missing = missing;
             let labels = draw_appearance(&ctx, &state, Vec::new(), &mut Vec::new());

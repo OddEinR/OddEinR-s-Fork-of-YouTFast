@@ -1,6 +1,6 @@
-# YouTFast user guide
+# OER-YT user guide
 
-[Back to the overview](../README.md) · [Install YouTFast](install.md) · [Platform details](distribution.md)
+[Back to the overview](../README.md) · [Install OER-YT](install.md) · [Platform details](distribution.md)
 
 **English** · [Português (Brasil)](i18n/pt-BR/user-guide.md) · [Español](i18n/es/user-guide.md) ·
 [Français](i18n/fr/user-guide.md) · [Deutsch](i18n/de/user-guide.md) · [Italiano](i18n/it/user-guide.md)
@@ -207,15 +207,15 @@ code instead. Google Cast support is optional and uses
 [`catt`](https://github.com/skorokithakis/catt) installed separately on `PATH`.
 For example, if you already use pipx, install it with `pipx install catt`.
 Follow catt's installation instructions for your operating system, check
-`catt --version` in the environment that launches YouTFast, then restart
-YouTFast if you changed `PATH`. On Windows, YouTFast also finds catt where
+`catt --version` in the environment that launches OER-YT, then restart
+OER-YT if you changed `PATH`. On Windows, OER-YT also finds catt where
 pip (`pip install --user catt`) and pipx (`pipx install catt`) put it —
 `%APPDATA%\Python\Python3*\Scripts` and `%USERPROFILE%\.local\bin`, folders
 that are not on the `PATH` a desktop application inherits — so either
-command is enough, and a running YouTFast finds it at the next search.
+command is enough, and a running OER-YT finds it at the next search.
 While catt is missing, the picker shows that as guidance beside the results
 instead of a failed search; the IP-address and TV-code routes need no helper.
-YouTFast never installs the helper automatically.
+OER-YT never installs the helper automatically.
 The helper and its Python dependencies are not bundled in release archives.
 Flatpak cannot use an arbitrary host helper; this integration is not yet
 qualified for the Flatpak package.
@@ -224,11 +224,11 @@ qualified for the Flatpak package.
    Guest-network isolation and blocked multicast can prevent discovery; the
    search is sent on every private network interface, so VPNs and container
    bridges do not hide the TV's network. On Windows, the firewall can drop the
-   TVs' replies to a network-wide search: allow YouTFast when Windows asks, or
+   TVs' replies to a network-wide search: allow OER-YT when Windows asks, or
    use the IP or TV-code options below. This version accepts private/link-local
    IP addresses. Google Cast uses port 8009; YouTube DIAL uses the endpoint
    advertised by the TV.
-2. Open a YouTube video in YouTFast and click **Cast to TV** beside **Audio only**
+2. Open a YouTube video in OER-YT and click **Cast to TV** beside **Audio only**
    in the player controls, or use the button in the top bar.
    Discovery runs only when you open the picker for the first time or press
    **Search for TVs**; there is no background network scan.
@@ -241,15 +241,15 @@ qualified for the Flatpak package.
    To link with a code, open YouTube on the TV, then **Settings → Link with TV
    code**, type the 12-digit code under **Link a TV with a code** and press
    **Link TV**. The code is used once and not kept; the linked TV is reached
-   through YouTube's servers and stays in the list until YouTFast exits.
-3. Choose the device. YouTFast sends the canonical video link and the local
+   through YouTube's servers and stays in the list until OER-YT exits.
+3. Choose the device. OER-YT sends the canonical video link and the local
    position rounded down to whole seconds. Live videos request the live edge.
    The local player keeps playing until the TV reports the requested video
    in the playing state, waiting up to a minute for ads and the TV's account
    picker. For DIAL, choosing the TV joins its YouTube app when it is already
    open, or opens it, and establishes an in-memory Lounge connection; an idle
    connection is renewed automatically. If the TV asks you to sign in, pick an
-   account or watch as a guest, choose on the TV; YouTFast never handles that
+   account or watch as a guest, choose on the TV; OER-YT never handles that
    login.
    A late confirmation never pauses another local
    video, including a newly opened playback of the same video.
@@ -257,7 +257,7 @@ qualified for the Flatpak package.
    volume down/up ten percentage points, and **Stop on TV**. Commands are sent
    one at a time; the panel does not continuously synchronize TV status.
 5. Closing the panel just hides it. Reopen it from the top bar to control the
-   same target. **Disconnect; keep TV playing**, or exiting YouTFast, leaves
+   same target. **Disconnect; keep TV playing**, or exiting OER-YT, leaves
    playback on the TV and discards the in-memory control session. **Stop on
    TV** asks a Cast receiver to stop, or closes the DIAL YouTube app; a TV that
    does not allow closing it, or one linked with a code, stops the video. Neither action
@@ -281,14 +281,14 @@ DIAL targets need a working YouTube app exposing a screen identifier and
 access to YouTube Lounge. AirPlay is only a discovery hint; media is not sent
 through AirPlay, Miracast or DLNA. Native Windows/macOS and Flatpak qualification
 are pending. The Lounge API is undocumented and may change independently of
-YouTFast; its protocol references are the ytcast and casttube projects.
+OER-YT; its protocol references are the ytcast and casttube projects.
 
 The TV's YouTube application and account handle playback, including ads and
-access restrictions. YouTFast does not transfer its account session, browser
-cookies or local library. With **Skip sponsors (SponsorBlock)** enabled, YouTFast
+access restrictions. OER-YT does not transfer its account session, browser
+cookies or local library. With **Skip sponsors (SponsorBlock)** enabled, OER-YT
 also checks the sent video's TV position and sends remote seeks over DIAL/Lounge
 or Google Cast (`catt`). It automatically skips skip-action segments for categories
-configured as **Skip automatically** (mute segments are not muted on the TV). Keep YouTFast running and
+configured as **Skip automatically** (mute segments are not muted on the TV). Keep OER-YT running and
 connected; disconnecting or disabling SponsorBlock stops further automatic seeks.
 This applies to the video explicitly sent, not subsequent videos chosen by the
 TV's autoplay. Live streams, paused playback and missing seek telemetry are not
@@ -322,7 +322,7 @@ Search results and a channel's own page are never filtered. Review or undo
 hidden videos (**Clear**) and blocked channels (**Unblock**) under **Settings →
 History**.
 
-**Without an account**, YouTFast keeps subscriptions, watch history (with
+**Without an account**, OER-YT keeps subscriptions, watch history (with
 where each video was left, to resume it), Watch later, and local playlists on
 this computer, in `~/.local/share/youtfast/library.json`, and its settings
 (video quality, volume, playback speed) in `~/.config/youtfast/settings.json`.
@@ -354,7 +354,7 @@ subscriptions, watch history (including resume positions), Watch later, device
 playlists, hidden videos, and blocked channels. On one computer, select
 **New key**, then **Copy key**, and paste it into **Pairing key** on the other.
 The devices verify that they share the key and encrypt the connection before
-sending any library data. Leave **Other device address** empty and YouTFast
+sending any library data. Leave **Other device address** empty and OER-YT
 finds your other computers on its own, three ways: it asks the local network
 which devices have the same key, it asks the `tailscale` and `netbird`
 command-line clients for their peers, and devices that synced tell each other
@@ -381,7 +381,7 @@ update both computers and generate a new key.
 **History sync** in Settings → History applies while signed in:
 
 - **Separate** (the default) keeps the Account and This device lists separate.
-- **Merged in YouTFast** opens History on **All**, combining both lists without
+- **Merged in OER-YT** opens History on **All**, combining both lists without
   duplicate videos. **Account** and **This device** remain available as filters.
   Search filters the combined list; local resume positions and watched notes
   take precedence. Nothing is sent to YouTube.
@@ -409,9 +409,9 @@ keyring under its own entry: add several, switch from the account page
 or with `a`, and point a browser sign-in at a profile (`Profile 1`,
 `Default`, …). The feed, subscriptions, history, Watch later,
 liked videos and playlists come from the account. YouTube has no sign-in for
-apps like this one, so YouTFast uses the session a browser already has:
+apps like this one, so OER-YT uses the session a browser already has:
 
-- **Your browser's login**: YouTFast reads the browser's YouTube cookies
+- **Your browser's login**: OER-YT reads the browser's YouTube cookies
   through yt-dlp, and reads them again whenever they expire.
 - **A cookies.txt file**: exported from a private window, which keeps the
   browser's own session out of it.
@@ -466,7 +466,7 @@ tail -F "${XDG_STATE_HOME:-$HOME/.local/state}/youtfast/logs/youtfast.log"
 ```
 
 On platforms without an XDG state directory, logs use the `logs` subdirectory
-of the platform's local application data directory for YouTFast. If opening or writing the
+of the platform's local application data directory for OER-YT. If opening or writing the
 file fails, diagnostics continue on stderr.
 
 Comment GIF/WebP playback uses one decoder worker and one reused texture per
@@ -512,7 +512,7 @@ device.
 
 ## New-upload alerts
 
-YouTube's own notifications have no API, so YouTFast checks your
+YouTube's own notifications have no API, so OER-YT checks your
 subscriptions on a timer instead (every 15 minutes by default; 5, 15, 30
 or 60 in Settings). The top-bar bell opens a scrollable list without leaving
 the current page; you can check again or clear it there. Opening the bell
@@ -527,11 +527,11 @@ fresh install doesn't flood you.
 ## Interface font
 
 Settings → Appearance → Interface font. **System** (the default) draws
-YouTFast with your desktop's own interface font: San Francisco on macOS,
+OER-YT with your desktop's own interface font: San Francisco on macOS,
 Segoe UI on Windows and, on Linux, the font your desktop is set to use
 (GNOME's interface font, GTK's or KDE's setting), else what fontconfig's
 `system-ui` names.
-**Inter** is the font YouTFast ships with, the same on every computer. The
+**Inter** is the font OER-YT ships with, the same on every computer. The
 change applies at once. Other scripts (Arabic, Chinese, Devanagari, ...) are
 drawn with the fonts installed on the computer either way.
 
@@ -539,15 +539,15 @@ On Linux the menu then lists the fonts installed on the computer (the ones
 fontconfig says can draw English text): type in the menu's field to narrow
 the list, and pick one to draw the interface with it. Bold and medium text
 use the family's own weights where it has them. If a chosen font is later
-removed, YouTFast draws with Inter and says which font is missing; pick
+removed, OER-YT draws with Inter and says which font is missing; pick
 another in the same menu. Windows and macOS offer System and Inter only.
 
-If the system's font cannot be found or read, YouTFast draws with Inter and
+If the system's font cannot be found or read, OER-YT draws with Inter and
 the Appearance group says so. **Report this** opens your browser at a new
-GitHub issue with the YouTFast version, your operating system, the desktop
+GitHub issue with the OER-YT version, your operating system, the desktop
 session, the font your desktop is set to use and what `fc-match system-ui`
 prints already written in; you read it,
-add the font your desktop uses, and decide whether to submit. YouTFast sends
+add the font your desktop uses, and decide whether to submit. OER-YT sends
 nothing by itself. The player's time keeps Inter's fixed-width digits with
 either choice, so it does not jiggle while it counts.
 
@@ -563,7 +563,7 @@ Omarchy themes keep their own colours and adopt the style's surfaces, tonal
 elevation, corners, borders, floating player dock, and transitions.
 
 **Automatic** follows the Omarchy desktop's theme
-live on Linux, and is dark elsewhere. **Dark** and **Light** are YouTFast's
+live on Linux, and is dark elsewhere. **Dark** and **Light** are OER-YT's
 own colours. The eight shared palettes (Catppuccin, Nord, Rosé Pine, Tokyo
 Night, and more) are installed into `~/.config/youtfast/themes` on the
 first run as plain JSON files you can edit, copy or delete; add your own
@@ -576,7 +576,7 @@ the hook where theme files are accessible.
 
 ## About and updates
 
-Settings → About shows the installed YouTFast version, license, and bundled
+Settings → About shows the installed OER-YT version, license, and bundled
 changelog, and checks GitHub Releases for newer stable versions on startup and
 every 12 hours while open:
 
@@ -600,7 +600,7 @@ every 12 hours while open:
 ## Downloads
 
 Downloads are off by default. Open **Settings → Downloads** and turn on
-**Enable downloads**; the first time you enable it, YouTFast shows a one-time
+**Enable downloads**; the first time you enable it, OER-YT shows a one-time
 notice reminding you to download only content you have the right to keep (your
 own uploads, Creative Commons, or public-domain videos) and that YouTube's
 terms do not allow downloading other content. Clicking **I understand** turns
@@ -629,17 +629,17 @@ account cookies and external `yt-dlp` configuration files are never used.
   confirmation dialog), **Add to queue**, **Watch later**, and **Clear**.
 - **ffmpeg**: merging separate video and audio streams (480p, 720p, and 1080p,
   saved as MP4 when the streams allow it or MKV otherwise) requires `ffmpeg` on
-  `PATH`. YouTFast checks for `yt-dlp` and `ffmpeg` under **Settings →
+  `PATH`. OER-YT checks for `yt-dlp` and `ffmpeg` under **Settings →
   Downloads → Required tools**. When `ffmpeg` is missing, only **360p (single
   file)** and **Audio only** are offered.
-- **Subtitles and chapters**: when `ffmpeg` is available, YouTFast embeds video
+- **Subtitles and chapters**: when `ffmpeg` is available, OER-YT embeds video
   chapters automatically. Turning on **Save subtitles** (off by default under
   **Settings → Downloads**) also downloads captions in your player caption
   languages and the original track: with `ffmpeg` they are embedded into the
   video file; without `ffmpeg` they are saved beside the video as `.vtt` files,
   loaded automatically during offline playback, and deleted with the video when
   you choose **Delete file**.
-- **Queue and limits**: YouTFast runs **Simultaneous downloads** (default 1,
+- **Queue and limits**: OER-YT runs **Simultaneous downloads** (default 1,
   configurable 1–3), spaces consecutive starts by 2–6 seconds, and shares the
   app's YouTube request pause. **Speed limit** (**Off** by default, or **1 MB/s**,
   **2 MB/s**, **5 MB/s**, **10 MB/s** under **Settings → Downloads**) caps total
@@ -673,18 +673,18 @@ account cookies and external `yt-dlp` configuration files are never used.
   views) with an **Offline: showing saved details** note, and thumbnails fall
   back to the saved local copy.
 - **Where files go**: media files are saved to your platform Videos folder
-  under `YouTFast` by default (changeable under **Settings → Downloads →
+  under `OER-YT` by default (changeable under **Settings → Downloads →
   Download folder**). Queue records (up to 500 entries) are stored in
   `downloads.json`, saved thumbnails in `<data>/downloads/thumbnails/`, and
   in-progress partial files in `<cache>/downloads/partial/<id>/`.
 - **Flatpak**: the Flatpak sandbox grants write access only to
-  `xdg-videos/YouTFast` (`--filesystem=xdg-videos/YouTFast:create`) and does
+  `xdg-videos/OER-YT` (`--filesystem=xdg-videos/OER-YT:create`) and does
   not bundle the `ffmpeg` CLI, so Flatpak installs offer **360p (single file)**
   and **Audio only** downloads.
 
 ## Help
 
-If YouTube limits requests or asks you to prove you are not a bot, YouTFast
+If YouTube limits requests or asks you to prove you are not a bot, OER-YT
 pauses new YouTube requests to avoid a longer block. The notice shows how much
 time is left. **Retry** and **Load more** are disabled where they would
 contact YouTube, but you can still reveal rows already loaded. When the
@@ -699,7 +699,7 @@ shared public IP address. Changing networks does not skip the app's countdown.
 
 YouTube refuses a video's streams for a few seconds after handing them out
 (until their `available_at` time). libmpv 0.42+ (with Lua) waits for that time;
-with older libmpv, YouTFast retries a refused stream after 0, 1, 3 and 7
+with older libmpv, OER-YT retries a refused stream after 0, 1, 3 and 7
 seconds instead, so a video can start a few seconds later than on 0.42.
 Upgrading libmpv to 0.42+, or using the Flatpak, waits for the stream directly
 instead of retrying.

@@ -1,4 +1,4 @@
-YouTFast: Linux x86_64 package
+OER-YT: Linux x86_64 package
 
 Built on Ubuntu 24.04. Requires glibc 2.39 or newer and system libmpv.so.2
 from mpv 0.42 or newer with Lua support, libxkbcommon, libwayland, OpenGL and

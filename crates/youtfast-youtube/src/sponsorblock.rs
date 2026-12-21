@@ -12,7 +12,7 @@ use youtfast_core::model::{Segment, SegmentAction};
 const DEFAULT_API_BASE: &str = "https://sponsor.ajay.app";
 const MAX_RESPONSE_BYTES: u64 = 2 * 1024 * 1024;
 
-/// What the request asks for: every category YouTFast names, skip and mute
+/// What the request asks for: every category OER-YT names, skip and mute
 /// segments (not the "full video is a sponsor" labels), pre-encoded for query strings.
 const CATEGORIES_PARAM: &str = "%5B%22sponsor%22%2C%22selfpromo%22%2C%22interaction%22%2C%22intro%22%2C%22outro%22%2C%22preview%22%2C%22music_offtopic%22%2C%22filler%22%5D";
 const ACTION_TYPES_PARAM: &str = "%5B%22skip%22%2C%22mute%22%5D";

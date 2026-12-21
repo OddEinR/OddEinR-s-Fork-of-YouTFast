@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-i18n"
-description = "YouTFast's interface languages, with catalogs compiled in at build time"
+description = "OER-YT's interface languages, with catalogs compiled in at build time"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

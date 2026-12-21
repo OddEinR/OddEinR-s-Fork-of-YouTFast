@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-app"
-description = "YouTFast's application: its state, the actions the views push, and how they are carried out"
+description = "OER-YT's application: its state, the actions the views push, and how they are carried out"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

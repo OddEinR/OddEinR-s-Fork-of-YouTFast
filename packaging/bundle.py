@@ -82,7 +82,7 @@ def windows(binary, prefix, dist):
     shutil.copytree(licenses, directory / "native-licenses")
     copy_public_files(directory)
     (directory / "INSTALL.txt").write_text(
-        "YouTFast Windows x86_64 release candidate. Extract the entire ZIP, then run youtfast.exe.\n"
+        "OER-YT Windows x86_64 release candidate. Extract the entire ZIP, then run youtfast.exe.\n"
         "libmpv 0.42+ and its imported DLLs are included; keep them beside the executable.\n"
         "Install current yt-dlp and Deno separately and make them available on PATH.\n"
         "Browser-session import additionally needs Python with the yt_dlp module.\n"
@@ -169,7 +169,7 @@ def macos(binary, dist):
     if run("uname", "-m").strip() != "arm64":
         raise ValueError("The macOS candidate currently targets Apple Silicon only")
     directory = dist / f"youtfast-v{current}-aarch64-apple-darwin"
-    app = directory / "YouTFast.app/Contents"
+    app = directory / "OER-YT.app/Contents"
     executable_dir = app / "MacOS"
     executable_dir.mkdir(parents=True, exist_ok=False)
     executable = executable_dir / "youtfast"
@@ -178,8 +178,8 @@ def macos(binary, dist):
         raise ValueError("The executable architecture does not match the macOS asset")
     with (app / "Info.plist").open("wb") as output:
         plistlib.dump({
-            "CFBundleName": "YouTFast", "CFBundleDisplayName": "YouTFast",
-            "CFBundleIdentifier": "io.github.bcosta19.YouTFast",
+            "CFBundleName": "OER-YT", "CFBundleDisplayName": "OER-YT",
+            "CFBundleIdentifier": "io.github.bcosta19.OER-YT",
             "CFBundleExecutable": "youtfast", "CFBundlePackageType": "APPL",
             "CFBundleShortVersionString": current, "CFBundleVersion": current,
             "LSMinimumSystemVersion": "15.0", "NSHighResolutionCapable": True,
@@ -224,8 +224,8 @@ def macos(binary, dist):
     copy_public_files(resources / "youtfast")
     copy_public_files(directory)
     (directory / "INSTALL.txt").write_text(
-        "YouTFast macOS 15+ Apple Silicon release candidate.\n"
-        "Copy YouTFast.app to Applications. libmpv 0.42+ and linked dylibs are bundled.\n"
+        "OER-YT macOS 15+ Apple Silicon release candidate.\n"
+        "Copy OER-YT.app to Applications. libmpv 0.42+ and linked dylibs are bundled.\n"
         "Install current yt-dlp and Deno separately, for example through Homebrew.\n"
         "Finder launches include /opt/homebrew/bin and /usr/local/bin on PATH.\n"
         "Browser-session import also needs Python with the yt_dlp module.\n"
@@ -246,7 +246,7 @@ def macos(binary, dist):
 def archive(directory):
     output = directory.parent / f"{directory.name}.zip"
     # macOS uses ditto so executable modes, bundle metadata and symlinks survive.
-    if (directory / "YouTFast.app").is_dir():
+    if (directory / "OER-YT.app").is_dir():
         subprocess.run(["ditto", "-c", "-k", "--sequesterRsrc", "--keepParent",
                         str(directory), str(output)], check=True)
     else:

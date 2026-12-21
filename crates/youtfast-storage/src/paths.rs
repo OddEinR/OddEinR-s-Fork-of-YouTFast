@@ -1,4 +1,4 @@
-//! Where YouTFast keeps its files, and how it writes them.
+//! Where OER-YT keeps its files, and how it writes them.
 
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -73,7 +73,7 @@ impl Dirs {
     pub fn export_path(&self, selected: &Path) -> Result<PathBuf, &'static str> {
         const UNRESOLVED: &str = "Could not resolve the export destination.";
         const MANAGED: &str =
-            "Choose an export destination other than YouTFast’s library or settings file.";
+            "Choose an export destination other than OER-YT’s library or settings file.";
 
         fn canonical_entry(path: &Path) -> Result<PathBuf, &'static str> {
             let name = path.file_name().ok_or(UNRESOLVED)?;
@@ -152,7 +152,7 @@ fn write_atomic_inner(path: &Path, contents: &[u8], sync: bool) -> std::io::Resu
     let written = (|| {
         let mut options = std::fs::OpenOptions::new();
         options.write(true).create_new(true);
-        // What YouTFast writes is its user's alone: the file is born
+        // What OER-YT writes is its user's alone: the file is born
         // readable only to them, never open to the umask's default
         // between creation and a later chmod.
         #[cfg(unix)]

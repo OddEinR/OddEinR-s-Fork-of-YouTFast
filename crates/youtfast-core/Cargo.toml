@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-core"
-description = "YouTFast's shared types, formatting helpers, link parsing and error messages"
+description = "OER-YT's shared types, formatting helpers, link parsing and error messages"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-youtube"
-description = "YouTFast's network: InnerTube, yt-dlp, SponsorBlock, captions, thumbnails"
+description = "OER-YT's network: InnerTube, yt-dlp, SponsorBlock, captions, thumbnails"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

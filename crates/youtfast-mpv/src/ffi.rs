@@ -1,4 +1,4 @@
-//! The few libmpv declarations YouTFast uses, from `mpv/client.h`,
+//! The few libmpv declarations OER-YT uses, from `mpv/client.h`,
 //! `mpv/render.h` and `mpv/render_gl.h` (client API 2.x, mpv 0.35 and
 //! later). Kept by hand instead of a bindings crate: the surface is small,
 //! and the render API is the part the published crates lag behind on.

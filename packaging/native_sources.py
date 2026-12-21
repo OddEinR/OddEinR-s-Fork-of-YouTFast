@@ -339,7 +339,7 @@ def collect_macos(candidate, output):
         source["fetched_by"] = "upstream-url"
     if not any(path.is_file() for path in (output / "downloads").rglob("*")):
         raise ValueError("Homebrew did not collect source downloads")
-    licenses = candidate / "YouTFast.app/Contents/Resources/licenses"
+    licenses = candidate / "OER-YT.app/Contents/Resources/licenses"
     for source in sources:
         name = source["formula"]
         required = MACOS_SOURCE_NOTICES.get(name)

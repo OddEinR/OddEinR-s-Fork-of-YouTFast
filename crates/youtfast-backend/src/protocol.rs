@@ -388,7 +388,7 @@ pub enum Command {
     },
     /// Scan installed browsers and their profile lists off the interface thread.
     LoadBrowserProfiles,
-    /// Check GitHub Releases for a newer version of YouTFast.
+    /// Check GitHub Releases for a newer version of OER-YT.
     CheckForUpdates {
         manual: bool,
     },

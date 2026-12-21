@@ -32,7 +32,7 @@ class WindowsInstallerTests(unittest.TestCase):
 
         nsi = windows_installer.render_nsi("0.6.2", bundle, out_file)
 
-        self.assertIn('InstallDir "$LOCALAPPDATA\\Programs\\YouTFast"', nsi)
+        self.assertIn('InstallDir "$LOCALAPPDATA\\Programs\\OER-YT"', nsi)
         self.assertIn("RequestExecutionLevel user", nsi)
         self.assertIn('VIProductVersion "0.6.2.0"', nsi)
         self.assertIn('File "/oname=youtfast.exe"', nsi)

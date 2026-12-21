@@ -9,10 +9,10 @@ scenario; treat them as an indication, rerun them on yours and send results.
 - **Machine:** Intel Core i5-12500 (12 threads), Intel UHD Graphics 770 (Mesa
   `iris` `26.2.5`, `intel-media-driver` `26.3.5` VA-API), 16 GiB RAM, Arch
   Linux (kernel `7.2.15-1-omarchy`), Hyprland `0.56.2`.
-- **YouTFast `0.13.0`:** the official Linux x86_64 release binary
+- **OER-YT `0.13.0`:** the official Linux x86_64 release binary
   (`34,466,536` bytes; `.tar.gz` `15,970,639` bytes; verified against
   `checksums.txt`), system `mpv 0.41.0`, `yt-dlp 2026.10.26` and `deno 2.9.8`.
-- **YouTFast `0.7.0` (same-machine baseline):** the official Linux x86_64
+- **OER-YT `0.7.0` (same-machine baseline):** the official Linux x86_64
   release binary (`28,691,240` bytes; `.tar.gz` `13,086,988` bytes; verified
   against `checksums.txt`), re-run alternately on the same machine and software
   stack so version-to-version changes are isolated from hardware and GPU driver
@@ -27,7 +27,7 @@ scenario; treat them as an indication, rerun them on yours and send results.
 - **Isolation:** all contenders ran signed out, each run with a fresh empty
   XDG profile (`config`, `data`, `cache`, `state`) and an isolated
   `XDG_RUNTIME_DIR` (exposing only PipeWire/Pulse/D-Bus and Wayland sockets,
-  so YouTFast's single-instance lock could not hand off to another copy), full
+  so OER-YT's single-instance lock could not hand off to another copy), full
   screen at 1920×1080@60 (scale 1) on a headless output (`YTSHOT`), so nothing
   else drew on top of them.
 - **Search scenario:** search results for `"blender open movie"`. After the
@@ -65,9 +65,9 @@ scenario; treat them as an indication, rerun them on yours and send results.
 
 ### Search results page
 
-Median of five alternating runs (`YouTFast 0.13.0`, `YouTFast 0.7.0`, `Electron 44`):
+Median of five alternating runs (`OER-YT 0.13.0`, `OER-YT 0.7.0`, `Electron 44`):
 
-| Search results page | YouTFast 0.13.0 | YouTFast 0.7.0 | Electron 44 + youtube.com |
+| Search results page | OER-YT 0.13.0 | OER-YT 0.7.0 | Electron 44 + youtube.com |
 |---|---:|---:|---:|
 | Memory (PSS, all processes) | **87 MiB** | 98 MiB | 650 MiB |
 | CPU while idle on the page | **0.0%** | **0.0%** | 2.0% |
@@ -87,9 +87,9 @@ All runs:
 
 ### Video playback (1080p, *Spring*)
 
-Median of five alternating runs (`YouTFast 0.13.0`, `YouTFast 0.7.0`, `Electron 44`):
+Median of five alternating runs (`OER-YT 0.13.0`, `OER-YT 0.7.0`, `Electron 44`):
 
-| Playback (1080p, *Spring*) | YouTFast 0.13.0 | YouTFast 0.7.0 | Electron 44 + youtube.com |
+| Playback (1080p, *Spring*) | OER-YT 0.13.0 | OER-YT 0.7.0 | Electron 44 + youtube.com |
 |---|---:|---:|---:|
 | Memory (PSS, all processes) | **143 MiB** | 163 MiB | 651 MiB |
 | CPU during playback | 5.2% | **5.0%** | 15.2% |
@@ -138,10 +138,10 @@ numbers are not directly comparable with the Intel desktop session above.
 
 ### `0.7.0` (2026-11-12)
 
-Median of three alternating runs (YouTFast `0.7.0` release binary, `mpv 0.41.0`,
+Median of three alternating runs (OER-YT `0.7.0` release binary, `mpv 0.41.0`,
 `yt-dlp 2026.08.19`, Electron `44.10.2` / `301.24 MiB`):
 
-| Metric | YouTFast 0.7.0 | Electron 44 + youtube.com |
+| Metric | OER-YT 0.7.0 | Electron 44 + youtube.com |
 |---|---:|---:|
 | Search: memory (PSS, all processes) | **136 MiB** | 662 MiB |
 | Search: CPU while idle | **0.0%** | 5.6% |
@@ -156,10 +156,10 @@ UI frame cost on the laptop (`0.7.0`): `results` 0.074 ms (388 allocs), `home`
 
 ### `0.1.0` (2026-10-17)
 
-Same laptop, YouTFast `0.1.0` release binary (`31 MB`), Electron `44.8`
+Same laptop, OER-YT `0.1.0` release binary (`31 MB`), Electron `44.8`
 (`296 MB`), median of three alternating runs on the search results page:
 
-| Search results page | YouTFast 0.1.0 | Electron 44 + youtube.com |
+| Search results page | OER-YT 0.1.0 | Electron 44 + youtube.com |
 |---|---:|---:|
 | Memory (PSS, all processes) | **161 MiB** | 658 MiB |
 | CPU while idle on the page | **0%** | 18% |
@@ -176,19 +176,19 @@ Same laptop, YouTFast `0.1.0` release binary (`31 MB`), Electron `44.8`
   arenas in `0.11.0`) and workspace memory/allocation work (`0.13.0`), even as
   new features (downloads, device sync, warm video tabs, command palette) grew
   the stripped binary from `29 MB` to `34 MB`.
-- Against Electron `44.9.3` on the same desktop, YouTFast `0.13.0` uses roughly
+- Against Electron `44.9.3` on the same desktop, OER-YT `0.13.0` uses roughly
   **7.4× less memory** on search results (`87` vs `650 MiB`) and **4.6× less
   memory** during 1080p playback (`143` vs `651 MiB`), with **2.9× less CPU**
   during playback (`5.2%` vs `15.2%`).
 - Electron's idle CPU on search results stays around `1.9%–2.0%` on clean
   pages and spikes when YouTube serves an auto-playing top-slot sponsored ad
-  (run 5, `10.0%`, confirmed in its screenshot). YouTFast stays at `0.0%` once
+  (run 5, `10.0%`, confirmed in its screenshot). OER-YT stays at `0.0%` once
   idle.
 - UI frame allocations fell by **13%–65%** across every view shared with
   `0.7.0` (`history` `1440 → 523`, `history_search` `1414 → 490`,
   `notifications` `697 → 385`), keeping even large-library views below
   `0.19 ms` per frame.
-- YouTFast's disk figure excludes the system libmpv/FFmpeg, yt-dlp and Deno it
+- OER-YT's disk figure excludes the system libmpv/FFmpeg, yt-dlp and Deno it
   uses; the Flatpak bundles them. Most Electron apps ship their own copy of the
   runtime instead of sharing the system one.
 
@@ -218,7 +218,7 @@ hyprctl output remove YTSHOT
 ```
 
 For playback, pass `25 20` and `https://www.youtube.com/watch?v=WhWc3b3KhnY`.
-If another YouTFast window is already open on the desktop, also give the child
+If another OER-YT window is already open on the desktop, also give the child
 an isolated `XDG_RUNTIME_DIR` (with symlinks to `pipewire-0`, `pulse`, `bus`
 and an absolute `WAYLAND_DISPLAY`) so the single-instance lock does not hand
 the launch over to the running copy.
@@ -228,7 +228,7 @@ versions use `hyprctl keyword monitor` and `windowrule` instead.
 
 ## Startup
 
-How long YouTFast takes from launch to a filled page, measured in the
+How long OER-YT takes from launch to a filled page, measured in the
 unchanged binary: [`tools/benchmark/startup/probe.c`](../tools/benchmark/startup/probe.c)
 is an `LD_PRELOAD` library that timestamps frames (`eglSwapBuffers`), texture
 uploads (`glTexImage2D`: icons, the font atlas, thumbnails), files opened,

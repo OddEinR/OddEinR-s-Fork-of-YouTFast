@@ -332,7 +332,7 @@ pub struct State {
     pub playing_waiting: Option<PlaylistAdvance>,
     /// The wheel step, touchpad scale and glide, and axis lock for scrolling.
     pub scrolling: fastframe_scroll::Scrolling,
-    /// Status of checking for or installing a YouTFast release update.
+    /// Status of checking for or installing a OER-YT release update.
     pub update: youtfast_desktop::updater::UpdateState,
     /// Whether the full installed changelog is expanded in Settings → About.
     pub full_changelog_open: bool,

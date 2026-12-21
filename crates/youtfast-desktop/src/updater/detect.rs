@@ -342,7 +342,7 @@ mod tests {
         let win_setup = InstallProbe {
             os: "windows".into(),
             arch: "x86_64".into(),
-            exe: PathBuf::from(r"C:\Users\u\AppData\Local\Programs\YouTFast\oddeinr.exe"),
+            exe: PathBuf::from(r"C:\Users\u\AppData\Local\Programs\OER-YT\oddeinr.exe"),
             windows_uninstaller_present: true,
             target_writable: true,
             ..base.clone()
@@ -374,7 +374,7 @@ mod tests {
         let macos = InstallProbe {
             os: "macos".into(),
             arch: "aarch64".into(),
-            exe: PathBuf::from("/Applications/YouTFast.app/Contents/MacOS/oddeinr"),
+            exe: PathBuf::from("/Applications/OER-YT.app/Contents/MacOS/oddeinr"),
             target_writable: true,
             ..base
         };

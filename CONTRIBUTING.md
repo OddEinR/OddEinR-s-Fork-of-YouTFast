@@ -1,6 +1,6 @@
-# Contributing to YouTFast
+# Contributing to OER-YT
 
-YouTFast is a small native YouTube client built with Rust, egui and libmpv.
+OER-YT is a small native YouTube client built with Rust, egui and libmpv.
 Contributions should improve complete desktop workflows without introducing a
 browser engine, telemetry, a hosted backend or alternate video sources.
 

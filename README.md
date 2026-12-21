@@ -1,7 +1,7 @@
 <p align="center">
-  <img src="packaging/icons/youtfast.svg" width="96" height="96" alt="YouTFast icon">
+  <img src="packaging/icons/youtfast.svg" width="96" height="96" alt="OER-YT icon">
 </p>
-<h1 align="center">YouTFast</h1>
+<h1 align="center">OER-YT</h1>
 <p align="center"><strong>A fast, native desktop client for YouTube.</strong></p>
 <p align="center">
   <a href="https://github.com/bcosta19/youtfast/actions/workflows/ci.yml"><img src="https://github.com/bcosta19/youtfast/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -31,10 +31,10 @@ Watch, search and keep your YouTube library in a native desktop app instead of
 a browser tab. It uses a fraction of the memory and CPU of the website in an
 Electron window ([measured below](#lighter-than-a-website-in-a-window)), with
 hardware video decoding where supported. No browser engine, telemetry or
-YouTFast-operated backend. Start signed out; accounts are optional. Built with
+OER-YT-operated backend. Start signed out; accounts are optional. Built with
 **Rust, egui and libmpv**.
 
-<img src="assets/screenshots/watch.webp" alt="YouTFast playing Sprite Fright by Blender Studio, paused with chapters on the seek bar and Up next beside it">
+<img src="assets/screenshots/watch.webp" alt="OER-YT playing Sprite Fright by Blender Studio, paused with chapters on the seek bar and Up next beside it">
 
 <table>
   <tr>
@@ -44,7 +44,7 @@ YouTFast-operated backend. Start signed out; accounts are optional. Built with
   </tr>
 </table>
 
-*Screenshots of YouTFast on Linux, signed out. The films are
+*Screenshots of OER-YT on Linux, signed out. The films are
 [Spring](https://studio.blender.org/films/spring/) and
 [Sprite Fright](https://studio.blender.org/films/sprite-fright/) by Blender
 Studio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
@@ -73,7 +73,7 @@ Each one checks the download's SHA-256. The setup `.exe`, ZIP archives and
 every other route are under [Installation](#installation).
 
 > [!NOTE]
-> **YouTFast is young and still needs work.** It has a single maintainer and
+> **OER-YT is young and still needs work.** It has a single maintainer and
 > is in active `0.x` development: it already plays, searches and keeps a library,
 > but expect rough edges and missing pieces. If something
 > breaks or feels less polished than YouTube in the browser, that is a great
@@ -81,7 +81,7 @@ every other route are under [Installation](#installation).
 
 ## What you can do
 
-| Feature | In YouTFast |
+| Feature | In OER-YT |
 |---|---|
 | Watch | In-window video, full screen, theater mode, audio-only mode and a compact mini player |
 | Discover | Search filters, channel tabs, playlists, Shorts and paginated feeds |
@@ -101,7 +101,7 @@ Linux desktop (median of 5 alternating runs) with the same search results
 (`"blender open movie"`) and 1080p playback of *Spring*, full screen, signed out
 ([method, all runs, 0.7.0 comparison and caveats](docs/benchmarks.md)):
 
-| | YouTFast 0.13.0 | Electron 44 + youtube.com |
+| | OER-YT 0.13.0 | Electron 44 + youtube.com |
 |---|---:|---:|
 | Search: memory (PSS, all processes) | **87 MiB** | 650 MiB |
 | Search: CPU while idle | **0.0%** | 2.0% of a core |
@@ -170,7 +170,7 @@ bar, opens the TV picker and remote. A TV can also be found by its local IP. See
 
 ## Help wanted
 
-YouTFast gets better with every bug report, test run and pull request, and you
+OER-YT gets better with every bug report, test run and pull request, and you
 do not need to know Rust to help:
 
 - **Try it and tell us what breaks.** Especially on Windows and macOS, which
@@ -189,7 +189,7 @@ Start with [CONTRIBUTING.md](CONTRIBUTING.md); questions in issues are welcome.
 | You want to… | Read |
 |---|---|
 | Learn controls, library, accounts and themes | [User guide](docs/user-guide.md) |
-| Install, update or remove YouTFast | [Install guide](docs/install.md) |
+| Install, update or remove OER-YT | [Install guide](docs/install.md) |
 | Choose a package or check platform coverage | [Distribution](docs/distribution.md) |
 | See release contents and exclusions | [Changelog](CHANGELOG.md) |
 | See work that is not implemented yet | [Roadmap](ROADMAP.md) |
@@ -211,11 +211,11 @@ Use the app signed out unless you deliberately choose that integration.
 - [fastframe](https://github.com/crmne/fastframe) — shared foundations for native
   egui desktop applications.
 
-YouTFast follows native desktop conventions from these projects and uses shared
+OER-YT follows native desktop conventions from these projects and uses shared
 egui/winit forks. Thanks also to [mpv](https://mpv.io),
 [yt-dlp](https://github.com/yt-dlp/yt-dlp),
 [egui](https://github.com/emilk/egui) and [Lucide](https://lucide.dev).
-YouTFast's InnerTube client is developed in this repository; earlier releases
+OER-YT's InnerTube client is developed in this repository; earlier releases
 used [RustyPipe](https://codeberg.org/ThetaDev/rustypipe).
 
 ## License and disclaimer
@@ -223,6 +223,6 @@ used [RustyPipe](https://codeberg.org/ThetaDev/rustypipe).
 [GPL-3.0-only](LICENSE). Dependencies retain their own licenses and notices;
 see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-YouTFast is an unofficial client, unaffiliated with YouTube or Google. Using an
+OER-YT is an unofficial client, unaffiliated with YouTube or Google. Using an
 unofficial client may conflict with YouTube's terms of service. Use it at your
 own risk.

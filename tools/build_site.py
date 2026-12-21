@@ -139,10 +139,10 @@ def build():
         "404.html": ('<!doctype html><html lang="en"><meta charset="utf-8">'
                      '<meta name="viewport" content="width=device-width,initial-scale=1">'
                      '<meta name="robots" content="noindex">'
-                     '<title>Page not found — YouTFast</title>'
+                     '<title>Page not found — OER-YT</title>'
                      '<body><main><h1>Page not found / Página não encontrada</h1>'
-                     '<p><a href="/">YouTFast in English</a> · '
-                     '<a href="/pt/">YouTFast em português</a></p></main></body></html>'),
+                     '<p><a href="/">OER-YT in English</a> · '
+                     '<a href="/pt/">OER-YT em português</a></p></main></body></html>'),
         "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: {ORIGIN}/sitemap.xml\n",
         "sitemap.xml": sitemap(),
     }

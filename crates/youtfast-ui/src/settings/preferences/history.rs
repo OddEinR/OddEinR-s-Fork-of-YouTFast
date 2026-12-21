@@ -19,7 +19,7 @@ pub(crate) fn history(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
         widgets::card(ui, palette, |ui| {
             let choices = [
                 (HistorySync::Separate, "Separate"),
-                (HistorySync::Merged, "Merged in YouTFast"),
+                (HistorySync::Merged, "Merged in OER-YT"),
                 (HistorySync::SendToYoutube, "Merged and sent to YouTube"),
             ];
             let current = state.settings.history_sync;
@@ -28,7 +28,7 @@ pub(crate) fn history(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     "Keep account and device history separate. Nothing is sent to YouTube."
                 }
                 HistorySync::Merged => {
-                    "Combine account and device history in YouTFast. Nothing is sent to YouTube."
+                    "Combine account and device history in OER-YT. Nothing is sent to YouTube."
                 }
                 HistorySync::SendToYoutube => {
                     "Combine history and send playback reports to Google from your account. Google may treat this as automated access."

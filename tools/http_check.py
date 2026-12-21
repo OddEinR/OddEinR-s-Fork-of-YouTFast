@@ -1,6 +1,6 @@
 """HTTP transport guardrails for the workspace's production Rust.
 
-docs/ARCHITECTURE.md ("Network" invariants) and AGENTS.md fix how YouTFast
+docs/ARCHITECTURE.md ("Network" invariants) and AGENTS.md fix how OER-YT
 reaches the network: reqwest clients are built in three places only (the
 public pool in youtfast-http, InnerTube's OS-verified builder, the plain DIAL
 LAN client); the session's headers go out from the InnerTube client alone;

@@ -10,8 +10,8 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.oddeinr.YouTFast"   
-REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
+APP_ID = "io.github.oddeinr.OER-YT"   
+REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-OER-YT"
 SEMVER = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
 PUBLIC_FILES = [
     "README.md", "CHANGELOG.md", "ROADMAP.md", "CONTRIBUTING.md", "RELEASING.md",
@@ -217,7 +217,7 @@ def render_release_notes(previous, entries, old, new, summary):
     for section in ["## Not included", "## Known limitations"]:
         if section not in carried:
             raise ValueError(f"Previous release notes lack {section}")
-    return (f"# YouTFast {new}\n\n{summary}\n\n## Included\n\n{included}\n\n{carried}\n\n"
+    return (f"# OER-YT {new}\n\n{summary}\n\n## Included\n\n{included}\n\n{carried}\n\n"
             f"[Changes since {old}]({REPO_URL}/compare/v{old}...v{new})\n"
             f"· [Distribution guide]({REPO_URL}/blob/v{new}/docs/distribution.md)\n")
 

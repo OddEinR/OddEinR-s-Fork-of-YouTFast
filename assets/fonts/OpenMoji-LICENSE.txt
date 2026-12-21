@@ -1,7 +1,7 @@
 EmojiSupplement.ttf is a modified subset of OpenMoji 17.0.0 by the OpenMoji
 contributors, designed at HfG Schwaebisch Gmuend (https://openmoji.org/).
 Source: https://github.com/hfg-gmuend/openmoji/tree/f9fc506a3f913be9897ab0181d611d4c910a4104
-Changes by YouTFast: retained 14 Unicode 16/17 emoji outlines, removed hinting,
+Changes by OER-YT: retained 14 Unicode 16/17 emoji outlines, removed hinting,
 and renamed the font. Rebuild with tools/emoji_supplement.py.
 This subset remains licensed under CC BY-SA 4.0:
 https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-storage"
-description = "What YouTFast keeps on this computer: library, settings, sessions, Takeout imports, file paths"
+description = "What OER-YT keeps on this computer: library, settings, sessions, Takeout imports, file paths"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

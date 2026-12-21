@@ -7,20 +7,20 @@ from urllib.parse import urlsplit
 # Each page: its public path (Cloudflare Pages serves `install.html` as
 # `/install`), and its Portuguese title and description.
 PAGES = {
-    'index.html': ('', 'YouTFast — Cliente desktop não oficial e nativo para YouTube',
-                   'YouTFast é um cliente desktop gratuito, de código aberto e não oficial para YouTube '
+    'index.html': ('', 'OER-YT — Cliente desktop não oficial e nativo para YouTube',
+                   'OER-YT é um cliente desktop gratuito, de código aberto e não oficial para YouTube '
                    'no Linux, Windows e macOS. Reprodução nativa, biblioteca local e sem telemetria.'),
-    'install.html': ('install', 'Instalar o YouTFast — Linux, Windows e macOS',
-                     'Passo a passo para instalar, atualizar e remover o YouTFast no Linux '
+    'install.html': ('install', 'Instalar o OER-YT — Linux, Windows e macOS',
+                     'Passo a passo para instalar, atualizar e remover o OER-YT no Linux '
                      '(Flatpak, Arch, Ubuntu, Debian, Fedora), no Windows e no macOS.'),
 }
 LABELS = {
     'Skip to content': 'Pular para o conteúdo',
-    'YouTFast desktop application playing a video with its local library and recommendations.':
-        'Aplicativo YouTFast reproduzindo um vídeo com biblioteca local e recomendações.',
+    'OER-YT desktop application playing a video with its local library and recommendations.':
+        'Aplicativo OER-YT reproduzindo um vídeo com biblioteca local e recomendações.',
     'Main navigation': 'Navegação principal',
     'Project links': 'Links do projeto',
-    'See YouTFast screenshots': 'Ver capturas de tela do YouTFast',
+    'See OER-YT screenshots': 'Ver capturas de tela do OER-YT',
 }
 VOID = {'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta',
         'param', 'source', 'track', 'wbr'}

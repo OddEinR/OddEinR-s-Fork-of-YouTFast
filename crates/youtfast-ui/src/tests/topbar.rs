@@ -365,7 +365,7 @@ fn update_notice_toast_shows_restart_now_and_hides_update_now_for_flatpak() {
     // Sandboxed Flatpak hides "Update now" and leaves "About" in the toast.
     let flatpak_state = State {
         view: View::Home,
-        notice: Some("A new version of YouTFast is available.".into()),
+        notice: Some("A new version of OER-YT is available.".into()),
         update: UpdateState::Available(ReleaseInfo {
             version: "0.9.0".into(),
             kind: UpdateKind::Minor,
@@ -386,7 +386,7 @@ fn update_notice_toast_shows_restart_now_and_hides_update_now_for_flatpak() {
     // Installed/staged update offers a direct "Restart now" button in the toast.
     let installed_state = State {
         view: View::Home,
-        notice: Some("Update ready. Restart YouTFast to finish installing.".into()),
+        notice: Some("Update ready. Restart OER-YT to finish installing.".into()),
         update: UpdateState::Installed {
             version: "0.9.0".into(),
             kind: UpdateKind::Minor,

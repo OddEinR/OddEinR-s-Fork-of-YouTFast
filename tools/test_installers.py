@@ -33,7 +33,7 @@ class InstallerScriptTests(unittest.TestCase):
         self.write_executable(bundle / "youtfast", f"#!/bin/sh\necho youtfast {version}\n")
         (bundle / "packaging/icons/youtfast.svg").write_text("<svg/>", encoding="utf-8")
         (bundle / "packaging/applications/youtfast.desktop").write_text(
-            "[Desktop Entry]\nName=YouTFast\nExec=youtfast %u\n",
+            "[Desktop Entry]\nName=OER-YT\nExec=youtfast %u\n",
             encoding="utf-8",
         )
         archive = self.tmp / "server" / f"{stem}.tar.gz"
@@ -102,7 +102,7 @@ esac
 
         subprocess.run(["sh", str(INSTALL_SH), "--method", "native", "--yes"], env=env, capture_output=True, check=True)
         binary = home / ".local/bin/youtfast"
-        desktop = home / ".local/share/applications/io.github.bcosta19.YouTFast.desktop"
+        desktop = home / ".local/share/applications/io.github.bcosta19.OER-YT.desktop"
         icon = home / ".local/share/icons/hicolor/scalable/apps/youtfast.svg"
         self.assertTrue(binary.is_file())
         self.assertIn(f"Exec={binary} %u", desktop.read_text(encoding="utf-8"))

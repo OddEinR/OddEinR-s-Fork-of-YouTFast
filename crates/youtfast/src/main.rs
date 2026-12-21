@@ -1,4 +1,4 @@
-//! YouTFast: YouTube, native and fast.
+//! OER-YT: YouTube, native and fast.
 // Release builds open no console window on Windows, like Spotifast and ZapFast.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -59,7 +59,7 @@ struct Cli {
 #[cfg_attr(feature = "demo", derive(clap::Subcommand))]
 enum Command {
     /// Asks the running copy to list its palettes again (the Omarchy hook
-    /// calls this). Does nothing when YouTFast is not running.
+    /// calls this). Does nothing when OER-YT is not running.
     ReloadThemes,
 }
 

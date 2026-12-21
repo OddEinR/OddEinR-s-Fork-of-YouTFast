@@ -429,7 +429,7 @@ fn install_arch_package(pkg_path: &Path, expected_version: &str) -> Result<(), S
     }
 }
 
-/// Relaunches YouTFast cleanly after the running instance finishes exiting and
+/// Relaunches OER-YT cleanly after the running instance finishes exiting and
 /// releases the single-instance lock.
 pub fn spawn_relaunch_after_exit() {
     let Ok(raw_exe) = std::env::current_exe() else {

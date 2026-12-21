@@ -52,8 +52,8 @@ class WebsiteTests(unittest.TestCase):
         self.assertIn('src="../assets/screenshots/theater.webp"', html)
         self.assertIn('alt="Modo cinema reproduzindo Spring, do Blender Studio, pausado, com os controles do player."', html)
         install = portuguese_page(INSTALL, ORIGIN, 'install.html')
-        self.assertIn('>Instale o YouTFast.</h1>', install)
-        self.assertIn('<title>Instalar o YouTFast — Linux, Windows e macOS</title>', install)
+        self.assertIn('>Instale o OER-YT.</h1>', install)
+        self.assertIn('<title>Instalar o OER-YT — Linux, Windows e macOS</title>', install)
         self.assertIn('href="../styles.css"', install)
         # Links between pages stay in Portuguese; the language switch leads
         # to the same page in English.
@@ -107,7 +107,7 @@ class WebsiteTests(unittest.TestCase):
         for html in [SOURCE, portuguese_page(SOURCE, ORIGIN)]:
             meta = Metadata(html)
             app = next(x for x in meta.schema if x['@type'] == 'SoftwareApplication')
-            self.assertEqual(app['name'], 'YouTFast')
+            self.assertEqual(app['name'], 'OER-YT')
             self.assertEqual(app['description'], meta.meta('description'))
             self.assertEqual(app['offers']['price'], '0')
             self.assertEqual(app['applicationCategory'], 'MultimediaApplication')

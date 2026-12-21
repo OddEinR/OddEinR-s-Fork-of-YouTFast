@@ -1,4 +1,4 @@
-# Releasing YouTFast
+# Releasing OER-YT
 
 ## Release policy
 
@@ -76,7 +76,7 @@ never treat automated tests as interactive qualification.
 For a future authorized tag operation, with the validated commit selected:
 
 ```sh
-git tag -a vX.Y.Z -m 'YouTFast X.Y.Z'
+git tag -a vX.Y.Z -m 'OER-YT X.Y.Z'
 git push origin vX.Y.Z
 ```
 
@@ -169,7 +169,7 @@ package (`youtfast-X.Y.Z-1-x86_64.pkg.tar.zst`) and `checksums.txt`.
 | Arch `.pkg.tar.zst` | Candidate built/installed in a clean Arch container; install locally with `pacman -U` |
 | `windows-native-sources.tar.gz` | Matching full MSYS2 source packages, metadata/notices and manifest |
 | `macos-native-sources.tar.gz` | Matching Homebrew recipes, source/resource/patch downloads, notices and manifest |
-| `channels.tar.gz` | Rendered Flathub source manifest, multi-file Winget manifests (`bcosta19.YouTFast`) and Homebrew Cask (`Casks/youtfast.rb`) with exact asset SHA-256 digests |
+| `channels.tar.gz` | Rendered Flathub source manifest, multi-file Winget manifests (`bcosta19.OER-YT`) and Homebrew Cask (`Casks/youtfast.rb`) with exact asset SHA-256 digests |
 | `linux.png` | Fresh signed-out profile preview from CI |
 
 `checksums.txt` covers assembled candidates. Final publication must also contain

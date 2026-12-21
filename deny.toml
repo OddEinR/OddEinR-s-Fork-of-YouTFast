@@ -18,7 +18,7 @@ ignore = [
 ]
 
 [licenses]
-# Licences compatible with distributing YouTFast under GPL-3.0-only.
+# Licences compatible with distributing OER-YT under GPL-3.0-only.
 # A dual-licensed crate passes when one of its alternatives is listed
 # (self_cell's GPL-2.0-only and r-efi's LGPL-2.1-or-later are such alternatives).
 allow = [

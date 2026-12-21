@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-backend"
-description = "YouTFast's runtime thread: the Commands the interface sends and the Events it gets back"
+description = "OER-YT's runtime thread: the Commands the interface sends and the Events it gets back"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

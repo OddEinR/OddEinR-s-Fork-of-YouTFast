@@ -1,6 +1,6 @@
 # Code of conduct
 
-YouTFast welcomes respectful contributions regardless of background, experience
+OER-YT welcomes respectful contributions regardless of background, experience
 or identity. Be considerate, focus criticism on code and ideas, and accept
 constructive feedback. Disagreement is welcome; harassment is not.
 

@@ -725,7 +725,7 @@ mod tests {
             }
             for (sync, label) in [
                 (HistorySync::Separate, "Separate"),
-                (HistorySync::Merged, "Merged in YouTFast"),
+                (HistorySync::Merged, "Merged in OER-YT"),
                 (HistorySync::SendToYoutube, "Merged and sent to YouTube"),
             ] {
                 state.settings.history_sync = sync;

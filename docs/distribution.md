@@ -23,7 +23,7 @@ checksums. Review them before publication. The Rust source archive alone does
 not contain the MSYS2/Homebrew native sources.
 
 Windows ships an unsigned per-user NSIS setup installer (`*-windows-setup.exe`,
-installing under `%LOCALAPPDATA%\Programs\YouTFast` so the in-app updater remains
+installing under `%LOCALAPPDATA%\Programs\OER-YT` so the in-app updater remains
 writable) and portable ZIP (`*-pc-windows-gnu.zip`), without a publisher
 signature (Authenticode) or MSIX store package. macOS uses ad-hoc
 signing for internal bundle consistency; it is not a Developer ID signature,
@@ -34,7 +34,7 @@ and Linux ARM64 are not built.
 The supported YouTube playback baseline is **libmpv 0.42+ with Lua**, distinct
 from the older client ABI needed to link the executable. Its yt-dlp hook waits
 for formats' `available_at` time instead of opening streams early and getting
-HTTP 403. With older libmpv, YouTFast has ffmpeg retry a refused stream for up
+HTTP 403. With older libmpv, OER-YT has ffmpeg retry a refused stream for up
 to about 11 seconds instead ([YT-9](youtube-api-format.md#yt-9-streams-refused-until-available_at-2026-11-17)),
 so playback starts a few seconds late rather than failing. Flatpak pins mpv
 0.42.0 and compatible libplacebo; Windows/macOS bundlers reject older mpv
@@ -52,7 +52,7 @@ optional integration is a separate platform QA gate. Cookies.txt selection and
 signed-out use do not need browser-profile access.
 
 Step-by-step installation, update and removal for each platform is in
-[Installing YouTFast](install.md). This page covers what the packages are and
+[Installing OER-YT](install.md). This page covers what the packages are and
 what still needs checking.
 
 ## Linux and Flatpak
@@ -73,8 +73,8 @@ system or sandboxed installs never drop a duplicate binary into `~/.local/bin`.
 
 A bundle is not a Flathub listing or automatic-update channel. A repository is
 the preferred Flatpak distribution channel for updates; see [single-file bundles](https://docs.flatpak.org/en/latest/single-file-bundles.html).
-The bundle manifest (`packaging/flatpak/io.github.bcosta19.YouTFast.json`) installs
-a prebuilt YouTFast binary, while `packaging/channels.py` renders the corresponding
+The bundle manifest (`packaging/flatpak/io.github.bcosta19.OER-YT.json`) installs
+a prebuilt OER-YT binary, while `packaging/channels.py` renders the corresponding
 Flathub source-build manifest into `channels.tar.gz`. Flathub submission still needs
 metadata/screenshots, lint, runtime tests and submission review. Follow
 [Flathub's submission procedure](https://docs.flathub.org/docs/for-app-authors/submission)
@@ -82,7 +82,7 @@ and its linked requirements/policies at submission time.
 
 The `.Sources` bundle contains the build manifest and its pinned inputs,
 including the upstream Deno and EJS binaries and their matching source
-archives. It does not replace the separate YouTFast source archive or the
+archives. It does not replace the separate OER-YT source archive or the
 Freedesktop runtime's source distribution. See
 [third-party notices](../THIRD_PARTY_NOTICES.md) for what's included.
 

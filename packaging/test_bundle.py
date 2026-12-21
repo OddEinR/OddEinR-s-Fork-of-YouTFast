@@ -70,7 +70,7 @@ class BundleTests(unittest.TestCase):
                                 lambda _: "DLL Name: missing.dll")
 
     def test_macos_accepts_bundled_and_system_dependencies_but_rejects_build_machine_paths(self):
-        executable_dir = self.root / "YouTFast.app/Contents/MacOS"
+        executable_dir = self.root / "OER-YT.app/Contents/MacOS"
         executable_dir.mkdir(parents=True)
         library = executable_dir.parent / "Frameworks/libmpv.dylib"
         library.parent.mkdir()
@@ -185,7 +185,7 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual(sorted(state), sorted([prefix, "/usr/lib/extra"]))
                 self.assertIn(("install_name_tool", "-add_rpath"), calls)
 
-        executable_dir = self.root / "YouTFast.app/Contents/MacOS"
+        executable_dir = self.root / "OER-YT.app/Contents/MacOS"
         executable_dir.mkdir(parents=True)
         listing = "lib:\n/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 2.0.0)\n"
         with self.assertRaisesRegex(ValueError, "duplicate LC_RPATH"):

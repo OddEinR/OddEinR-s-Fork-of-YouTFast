@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-ui"
-description = "YouTFast's views, drawn with egui from the application's state"
+description = "OER-YT's views, drawn with egui from the application's state"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

@@ -1,7 +1,7 @@
-# YouTFast architecture
+# OER-YT architecture
 
 A native Rust + egui YouTube client. No browser engine, telemetry, hosted
-backend or YouTFast-operated account system.
+backend or OER-YT-operated account system.
 
 [AGENTS.md](../AGENTS.md) defines engineering constraints;
 [CONTRIBUTING.md](../CONTRIBUTING.md#checks) defines checks;
@@ -9,7 +9,7 @@ backend or YouTFast-operated account system.
 
 ## System boundaries
 
-![YouTFast architecture overview](architecture-overview.svg)
+![OER-YT architecture overview](architecture-overview.svg)
 
 Solid arrows show runtime request, event, and command dispatch. Dashed arrows
 show background extraction hooks and encrypted keyring access. The application

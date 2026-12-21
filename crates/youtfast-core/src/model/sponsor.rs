@@ -57,7 +57,7 @@ impl SponsorCategory {
         }
     }
 
-    /// Default behavior matching YouTFast's original SponsorBlock behavior.
+    /// Default behavior matching OER-YT's original SponsorBlock behavior.
     pub fn default_behavior(self) -> SponsorBehavior {
         match self {
             Self::Sponsor | Self::Selfpromo | Self::Interaction => SponsorBehavior::AutoSkip,
@@ -110,7 +110,7 @@ impl SponsorCategory {
     }
 }
 
-/// How YouTFast handles segments in a SponsorBlock category.
+/// How OER-YT handles segments in a SponsorBlock category.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum SponsorBehavior {

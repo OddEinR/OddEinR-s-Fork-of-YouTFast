@@ -66,8 +66,8 @@ pub(super) fn notice_toast(ctx: &egui::Context, state: &State, actions: &mut Vec
                             youtfast_desktop::updater::UpdateState::Available(release)
                                 if matches!(
                                     notice.as_str(),
-                                    "A new version of YouTFast is available."
-                                        | "A new major version of YouTFast is available."
+                                    "A new version of OER-YT is available."
+                                        | "A new major version of OER-YT is available."
                                 ) =>
                             {
                                 let raised = widgets::on_card(palette);
@@ -101,8 +101,8 @@ pub(super) fn notice_toast(ctx: &egui::Context, state: &State, actions: &mut Vec
                             youtfast_desktop::updater::UpdateState::Installed { .. }
                                 if matches!(
                                     notice.as_str(),
-                                    "Update installed. Restart YouTFast to use the new version."
-                                        | "Update ready. Restart YouTFast to finish installing."
+                                    "Update installed. Restart OER-YT to use the new version."
+                                        | "Update ready. Restart OER-YT to finish installing."
                                 ) =>
                             {
                                 let raised = widgets::on_card(palette);

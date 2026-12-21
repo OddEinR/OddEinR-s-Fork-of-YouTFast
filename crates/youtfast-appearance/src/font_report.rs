@@ -8,7 +8,7 @@
 
 use std::process::Command;
 
-const NEW_ISSUE: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/new";
+const NEW_ISSUE: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-OER-YT/issues/new";
 const TITLE: &str = "System interface font could not be loaded";
 /// No field is longer than this, whatever a tool printed.
 const FIELD_LIMIT: usize = 200;
@@ -43,10 +43,10 @@ impl Report {
 
     fn body(&self) -> String {
         let mut lines = vec![
-            "YouTFast could not load the system's interface font, so it draws with Inter."
+            "OER-YT could not load the system's interface font, so it draws with Inter."
                 .to_owned(),
             String::new(),
-            format!("- YouTFast: {}", field(&self.version)),
+            format!("- OER-YT: {}", field(&self.version)),
             format!("- OS: {}", field(&self.os)),
         ];
         if let Some(desktop) = &self.desktop {
@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn the_url_opens_the_new_issue_form_of_this_project() {
         let url = report().issue_url();
-        assert!(url.starts_with("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/new?"));
+        assert!(url.starts_with("https://github.com/OddEinR/OddEinR-s-Fork-of-OER-YT/issues/new?"));
         let pairs = query(&url);
         assert_eq!(pairs["title"], TITLE);
         assert_eq!(pairs.len(), 2);
@@ -189,7 +189,7 @@ mod tests {
         assert!(!query_part.contains([' ', '\n', '"']));
         assert_eq!(query_part.matches('&').count(), 1);
         let body = &query(&url)["body"];
-        assert!(body.contains("- YouTFast: 0.4.0\n"));
+        assert!(body.contains("- OER-YT: 0.4.0\n"));
         assert!(body.contains("- OS: Linux, Arch Linux\n"));
         assert!(body.contains("- Desktop session: Hyprland\n"));
         assert!(body.contains("- Desktop's configured interface font: Adwaita Sans\n"));

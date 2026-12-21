@@ -5,7 +5,7 @@ use super::{
     Stroke, View, results, theme, tr, widgets,
 };
 
-/// The sidebar: the `YouTFast` wordmark and the collapse toggle, the
+/// The sidebar: the `OER-YT` wordmark and the collapse toggle, the
 /// views as nav items (icon and label), then the channels subscribed to.
 /// Collapsed (`b`), it is a rail of the views' icons and the channels'
 /// avatars, each named on hover.

@@ -168,7 +168,7 @@ pub struct Settings {
     /// server; off by default.
     #[serde(default)]
     pub dearrow_thumbnails: bool,
-    /// Check for new YouTFast releases and show a system notification when
+    /// Check for new OER-YT releases and show a system notification when
     /// an update is available.
     #[serde(default = "on")]
     pub update_notifications: bool,

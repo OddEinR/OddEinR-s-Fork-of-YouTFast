@@ -62,7 +62,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     upper_sha = windows_sha256.upper()
     version_yaml = (
         "# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json\n"
-        "PackageIdentifier: bcosta19.YouTFast\n"
+        "PackageIdentifier: bcosta19.OER-YT\n"
         f"PackageVersion: {version}\n"
         "DefaultLocale: en-US\n"
         "ManifestType: version\n"
@@ -70,7 +70,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     )
     installer_yaml = (
         "# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json\n"
-        "PackageIdentifier: bcosta19.YouTFast\n"
+        "PackageIdentifier: bcosta19.OER-YT\n"
         f"PackageVersion: {version}\n"
         "InstallerType: nullsoft\n"
         "Scope: user\n"
@@ -91,18 +91,18 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     )
     locale_yaml = (
         "# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json\n"
-        "PackageIdentifier: bcosta19.YouTFast\n"
+        "PackageIdentifier: bcosta19.OER-YT\n"
         f"PackageVersion: {version}\n"
         "PackageLocale: en-US\n"
         "Publisher: bcosta19\n"
         "PublisherUrl: https://github.com/bcosta19\n"
         "PublisherSupportUrl: https://github.com/bcosta19/youtfast/issues\n"
-        "PackageName: YouTFast\n"
+        "PackageName: OER-YT\n"
         "PackageUrl: https://github.com/bcosta19/youtfast\n"
         "License: GPL-3.0-only\n"
         f"LicenseUrl: https://github.com/bcosta19/youtfast/blob/v{version}/LICENSE\n"
         "ShortDescription: Unofficial native desktop client for YouTube built with Rust, egui, and libmpv\n"
-        "Description: YouTFast is an independent, unofficial desktop client for YouTube built with Rust, egui, and libmpv with local library persistence and privacy guards. Not affiliated with YouTube or Google.\n"
+        "Description: OER-YT is an independent, unofficial desktop client for YouTube built with Rust, egui, and libmpv with local library persistence and privacy guards. Not affiliated with YouTube or Google.\n"
         "Moniker: youtfast\n"
         "Tags:\n"
         "  - youtube\n"
@@ -115,9 +115,9 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
         "ManifestVersion: 1.6.0\n"
     )
     return {
-        "bcosta19.YouTFast.yaml": version_yaml,
-        "bcosta19.YouTFast.installer.yaml": installer_yaml,
-        "bcosta19.YouTFast.locale.en-US.yaml": locale_yaml,
+        "bcosta19.OER-YT.yaml": version_yaml,
+        "bcosta19.OER-YT.installer.yaml": installer_yaml,
+        "bcosta19.OER-YT.locale.en-US.yaml": locale_yaml,
     }
 
 
@@ -134,7 +134,7 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
         f'  sha256 "{macos_sha256.lower()}"\n'
         "\n"
         f'  url "{url}"\n'
-        '  name "YouTFast"\n'
+        '  name "OER-YT"\n'
         '  desc "Unofficial native desktop client for YouTube built with Rust, egui, and libmpv"\n'
         '  homepage "https://github.com/bcosta19/youtfast"\n'
         "\n"
@@ -143,12 +143,12 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
         '  depends_on formula: "deno"\n'
         '  depends_on formula: "yt-dlp"\n'
         "\n"
-        '  app "youtfast-v#{version}-aarch64-apple-darwin/YouTFast.app"\n'
-        '  binary "#{appdir}/YouTFast.app/Contents/MacOS/youtfast"\n'
+        '  app "youtfast-v#{version}-aarch64-apple-darwin/OER-YT.app"\n'
+        '  binary "#{appdir}/OER-YT.app/Contents/MacOS/youtfast"\n'
         "\n"
         "  postflight do\n"
         '    system_command "/usr/bin/xattr",\n'
-        '                   args: ["-dr", "com.apple.quarantine", "#{appdir}/YouTFast.app"]\n'
+        '                   args: ["-dr", "com.apple.quarantine", "#{appdir}/OER-YT.app"]\n'
         "  end\n"
         "\n"
         "  zap trash: [\n"

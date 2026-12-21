@@ -125,7 +125,7 @@ CHANGELOG = """# Changelog
 [0.1.0]: https://github.com/bcosta19/youtfast/releases/tag/v0.1.0
 """
 
-NOTES = """# YouTFast 0.1.0
+NOTES = """# OER-YT 0.1.0
 
 First.
 

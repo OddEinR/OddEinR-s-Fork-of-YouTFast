@@ -1,4 +1,4 @@
-// LD_PRELOAD probe for timing YouTFast's startup without changing the binary
+// LD_PRELOAD probe for timing OER-YT's startup without changing the binary
 // (see docs/benchmarks.md). Every event is one line
 // "<CLOCK_MONOTONIC seconds> <thread id> <event...>" appended to $YTPROBE_LOG:
 // frames (eglSwapBuffers), texture uploads (glTexImage2D: icons, thumbnails),

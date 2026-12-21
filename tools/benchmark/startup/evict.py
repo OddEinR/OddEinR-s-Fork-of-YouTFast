@@ -1,4 +1,4 @@
-"""Drops what a YouTFast launch reads from the page cache, without root:
+"""Drops what a OER-YT launch reads from the page cache, without root:
 POSIX_FADV_DONTNEED on the binary, its libraries (ldd), Mesa's EGL/GL
 drivers and every installed font. Pages another process maps stay cached,
 as they would on the user's machine. usage: evict.py <binary>"""

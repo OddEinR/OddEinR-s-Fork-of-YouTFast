@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-desktop"
-description = "YouTFast on the desktop: one running copy, local logs, the release updater"
+description = "OER-YT on the desktop: one running copy, local logs, the release updater"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

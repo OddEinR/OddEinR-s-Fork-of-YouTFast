@@ -11,7 +11,7 @@ pub enum HistorySync {
     /// Keep the account and device lists separate, without reporting plays.
     #[default]
     Separate,
-    /// Combine the lists only in YouTFast.
+    /// Combine the lists only in OER-YT.
     Merged,
     /// Combine the lists and report started playback to the active account.
     SendToYoutube,

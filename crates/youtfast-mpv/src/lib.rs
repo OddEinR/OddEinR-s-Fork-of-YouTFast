@@ -190,7 +190,7 @@ impl Mpv {
         memory::configure_allocator();
         // SAFETY: plain constructor. It returns null when the locale's
         // LC_NUMERIC is not "C"; Rust programs keep "C" unless something
-        // calls setlocale, which YouTFast does not.
+        // calls setlocale, which OER-YT does not.
         let ptr = unsafe { ffi::mpv_create() };
         if ptr.is_null() {
             return Err(Error::new(0, "creating mpv (is LC_NUMERIC \"C\"?)"));
@@ -210,7 +210,7 @@ impl Mpv {
             (c"keep-open", "yes"),
             (c"idle", "yes"),
             (c"osc", "no"),
-            // YouTFast renders its own OSD; skip mpv's built-in seek bar.
+            // OER-YT renders its own OSD; skip mpv's built-in seek bar.
             (c"osd-on-seek", "no"),
             (c"input-default-bindings", "no"),
             (c"terminal", "no"),
@@ -242,7 +242,7 @@ impl Mpv {
         }
         // mpv's own interface scripts (statistics, console, menus, command
         // palette, conditional profiles) each start a Lua thread at
-        // initialize; YouTFast draws its own interface and keeps only the
+        // initialize; OER-YT draws its own interface and keeps only the
         // ytdl hook. Each option goes by mpv's current name, then the one
         // older releases used; a release without either lacks the script
         // too, so a rejection says nothing worth logging.

@@ -283,7 +283,7 @@ fn brand_texture(ctx: &egui::Context) -> Option<egui::TextureHandle> {
     Some(texture)
 }
 
-/// Brand mark in the top bar: YouTFast's circular fast-forward emblem beside the wordmark.
+/// Brand mark in the top bar: OER-YT's circular fast-forward emblem beside the wordmark.
 pub(super) fn brand_mark(
     ui: &mut egui::Ui,
     palette: &youtfast_appearance::theme::Palette,

@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-http"
-description = "Bounded public downloads for YouTFast blocking workers"
+description = "Bounded public downloads for OER-YT blocking workers"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

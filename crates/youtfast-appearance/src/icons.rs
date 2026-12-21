@@ -1,5 +1,5 @@
 //! Every icon the interface draws: shared Lucide icons from
-//! fastframe-icons, and YouTFast's own Lucide files in `assets/icons/`
+//! fastframe-icons, and OER-YT's own Lucide files in `assets/icons/`
 //! (some copied from Spotifast and ZapFast, the rest from Lucide itself).
 
 fastframe_icons::icons! {

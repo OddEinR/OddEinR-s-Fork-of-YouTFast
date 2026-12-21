@@ -36,10 +36,10 @@ def main():
     subsetter.subset(font)
     # Identify the modified subset instead of the full upstream font.
     for name_id, value in {
-        1: "YouTFast Emoji Supplement", 2: "Regular",
-        3: "YouTFast Emoji Supplement Regular",
-        4: "YouTFast Emoji Supplement Regular",
-        6: "YouTFastEmojiSupplement-Regular",
+        1: "OER-YT Emoji Supplement", 2: "Regular",
+        3: "OER-YT Emoji Supplement Regular",
+        4: "OER-YT Emoji Supplement Regular",
+        6: "OER-YTEmojiSupplement-Regular",
     }.items():
         font["name"].removeNames(nameID=name_id)
         font["name"].setName(value, name_id, 3, 1, 0x409)

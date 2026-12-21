@@ -44,16 +44,16 @@ pub const ERR_PEER_MISSING: &str =
     "Enter the other device's Tailscale, NetBird, or local network address.";
 pub const ERR_PRIVATE_ONLY: &str =
     "Device sync only connects to private network, Tailscale, or NetBird addresses.";
-pub const ERR_UNREACHABLE: &str = "Could not reach the other device. Check that YouTFast is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network.";
+pub const ERR_UNREACHABLE: &str = "Could not reach the other device. Check that OER-YT is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network.";
 pub const ERR_KEY_REJECTED: &str =
     "The other device rejected the pairing key. Check that both devices use the same key.";
 pub const ERR_INCOMPATIBLE_VERSION: &str =
-    "The other device uses an incompatible sync version. Update YouTFast on both devices.";
+    "The other device uses an incompatible sync version. Update OER-YT on both devices.";
 pub const ERR_SIZE_LIMIT: &str = "The library exceeds the 64 MiB sync limit.";
 pub const ERR_INVALID_RESPONSE: &str = "Could not read the sync response from the other device.";
 pub const ERR_LISTENER_FAILED: &str =
     "Could not start the device sync listener on the selected port.";
-pub const ERR_NO_PEERS_FOUND: &str = "No other device with this pairing key was found. Check that YouTFast is open with Device sync and the same key on your other computer, or enter its address.";
+pub const ERR_NO_PEERS_FOUND: &str = "No other device with this pairing key was found. Check that OER-YT is open with Device sync and the same key on your other computer, or enter its address.";
 
 /// Generates a random 256-bit key in readable groups of four bytes.
 pub fn generate_pairing_key() -> String {
@@ -502,7 +502,7 @@ pub struct SyncOutcome {
     pub playlists_changed: bool,
 }
 
-/// Portable device library snapshot exchanged between paired YouTFast instances.
+/// Portable device library snapshot exchanged between paired OER-YT instances.
 /// Never carries accounts, sessions, cookies, avatar URLs, or alert timestamps.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct SyncSnapshot {

@@ -1,4 +1,4 @@
-# Installing YouTFast
+# Installing OER-YT
 
 [Back to the overview](../README.md) · [User guide](user-guide.md) ·
 [Platform details](distribution.md) · [This guide on the website](https://youtfast.pages.dev/install)
@@ -6,7 +6,7 @@
 **English** · [Português (Brasil)](i18n/pt-BR/install.md) · [Español](i18n/es/install.md) ·
 [Français](i18n/fr/install.md) · [Deutsch](i18n/de/install.md) · [Italiano](i18n/it/install.md)
 
-YouTFast runs on 64-bit Intel/AMD Linux (x86_64), 64-bit Windows 10/11 and
+OER-YT runs on 64-bit Intel/AMD Linux (x86_64), 64-bit Windows 10/11 and
 Macs with Apple Silicon on macOS 15 or newer. There is no phone version,
 no ARM Linux/Windows build and no Intel Mac build.
 
@@ -39,7 +39,7 @@ Check your installed libmpv package version (`apt-cache policy libmpv2`,
 `dnf info --installed mpv-libs`, or `pacman -Q mpv`). The distribution versions
 below describe the glibc baseline, not a guarantee that their default mpv is
 new enough. If yours is older, upgrade libmpv from a trusted source or use a
-Flatpak release containing mpv 0.42+. Updating YouTFast alone does not
+Flatpak release containing mpv 0.42+. Updating OER-YT alone does not
 update a native system's libmpv.
 
 ## Linux: Quick installer
@@ -72,7 +72,7 @@ You need: Flatpak installed. Many distributions ship it; otherwise follow
 
    ```sh
    V=$(curl -fsSL https://api.github.com/repos/bcosta19/youtfast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
-   echo "Installing YouTFast $V"
+   echo "Installing OER-YT $V"
    base=https://github.com/bcosta19/youtfast/releases/download/v$V
    curl -LO "$base/youtfast-v$V-x86_64.flatpak" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
@@ -87,12 +87,12 @@ You need: Flatpak installed. Many distributions ship it; otherwise follow
    flatpak install --user "./youtfast-v$V-x86_64.flatpak"
    ```
 
-4. Open **YouTFast** from your application menu, or run
-   `flatpak run io.github.bcosta19.YouTFast`.
+4. Open **OER-YT** from your application menu, or run
+   `flatpak run io.github.bcosta19.OER-YT`.
 
 **Update:** repeat steps 2 and 3 (or run `install.sh --method flatpak` from
 **Settings → About**). The sandboxed bundle has no automatic update channel.
-**Remove:** `flatpak uninstall --user io.github.bcosta19.YouTFast`.
+**Remove:** `flatpak uninstall --user io.github.bcosta19.OER-YT`.
 
 The Flatpak cannot read your browser's profile. To sign in, choose a
 cookies.txt file in the app, or stay signed out.
@@ -112,7 +112,7 @@ You need: an Arch-based system with `sudo`.
    ```
 
 3. Install it. pacman also installs mpv, yt-dlp, Deno and the other libraries
-   YouTFast needs. Releases containing the #84 fix require mpv 0.42+;
+   OER-YT needs. Releases containing the #84 fix require mpv 0.42+;
    older published packages do not enforce this. Check `pacman -Q mpv` and
    update the system with `sudo pacman -Syu` if needed:
 
@@ -120,9 +120,9 @@ You need: an Arch-based system with `sudo`.
    sudo pacman -U "./youtfast-$V-1-x86_64.pkg.tar.zst"
    ```
 
-4. Open **YouTFast** from your application menu, or run `youtfast`.
+4. Open **OER-YT** from your application menu, or run `youtfast`.
 
-**Update:** YouTFast updates via **Settings → About** (downloads and verifies
+**Update:** OER-YT updates via **Settings → About** (downloads and verifies
 the `.pkg.tar.zst` package, then runs `pkexec pacman -U`), or repeat steps 2 and 3
 with the new release. Keep the system updated with `sudo pacman -Syu` so yt-dlp
 stays current.
@@ -133,7 +133,7 @@ stays current.
 You need: Ubuntu 24.04 or newer, Debian 13 or newer, or a distribution based
 on them (Linux Mint 22+, Pop!_OS 24.04+), and `sudo`.
 
-1. Install the libraries YouTFast uses, plus `pipx` and `unzip` for the next
+1. Install the libraries OER-YT uses, plus `pipx` and `unzip` for the next
    step:
 
    ```sh
@@ -145,21 +145,21 @@ on them (Linux Mint 22+, Pop!_OS 24.04+), and `sudo`.
 2. [Install the current yt-dlp and Deno](#yt-dlp-and-deno-on-linux) as
    described below. Do not use the `yt-dlp` apt package: it is too old to
    play YouTube videos.
-3. [Install the YouTFast archive](#install-the-native-archive) as described
+3. [Install the OER-YT archive](#install-the-native-archive) as described
    below.
 
 ## Linux: Fedora
 
 You need: Fedora 40 or newer and `sudo`.
 
-1. Install the libraries YouTFast uses, plus `pipx` and `unzip`:
+1. Install the libraries OER-YT uses, plus `pipx` and `unzip`:
 
    ```sh
    sudo dnf install mpv-libs libxkbcommon-x11 mesa-libGL fontconfig pipx unzip curl
    ```
 
 2. [Install the current yt-dlp and Deno](#yt-dlp-and-deno-on-linux).
-3. [Install the YouTFast archive](#install-the-native-archive).
+3. [Install the OER-YT archive](#install-the-native-archive).
 
 Other distributions with glibc 2.39 or newer can follow the same three
 steps: install libmpv 0.42+ (built with Lua), libxkbcommon, Wayland's client
@@ -167,7 +167,7 @@ library, OpenGL and fontconfig under your distribution's names.
 
 ### yt-dlp and Deno on Linux
 
-YouTFast asks yt-dlp for each video's streams, and yt-dlp needs Deno and its
+OER-YT asks yt-dlp for each video's streams, and yt-dlp needs Deno and its
 EJS component to read YouTube's pages. These commands install all three for
 your user, in `~/.local/bin`:
 
@@ -215,9 +215,9 @@ first.
    ```
 
    The last command prints the version; it does not open the window.
-3. Open **YouTFast** from your application menu, or run `youtfast`.
+3. Open **OER-YT** from your application menu, or run `youtfast`.
 
-**Update:** YouTFast updates itself from **Settings → About**. Keep the
+**Update:** OER-YT updates itself from **Settings → About**. Keep the
 program where step 2 put it, so the updater can replace it. Update yt-dlp
 with `pipx upgrade yt-dlp` and the libraries with your system's updates.
 **Remove:**
@@ -243,12 +243,12 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
    ```
 
 2. When opening the `.exe`, Windows SmartScreen warns about apps without a
-   publisher signature, which YouTFast does not have: choose **More info**, then
+   publisher signature, which OER-YT does not have: choose **More info**, then
    **Run anyway**. To verify the file first, run
    `Get-FileHash .\youtfast-v*-x86_64-windows-setup.exe` and compare with
    `checksums.txt`.
 3. Follow the installer wizard. It installs per-user into
-   `%LOCALAPPDATA%\Programs\YouTFast` (no Administrator prompt), creates Start
+   `%LOCALAPPDATA%\Programs\OER-YT` (no Administrator prompt), creates Start
    Menu and Desktop shortcuts, and installs missing `yt-dlp` and `Deno` via
    `winget` if enabled. Sign out and back in if you had to install `yt-dlp` or
    `Deno` for the first time.
@@ -272,21 +272,21 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
    `Hash` with the line for that file in the release's `checksums.txt`
    (case does not matter).
 4. Right-click the ZIP, choose **Extract All…**, and pick a lasting place,
-   for example `Documents\YouTFast`. Keep every file of the folder together:
+   for example `Documents\OER-YT`. Keep every file of the folder together:
    the program needs the DLLs next to it.
 5. Open `youtfast.exe` in the extracted folder and bypass SmartScreen (**More
    info** → **Run anyway**).
 
-**Update:** YouTFast updates itself from **Settings → About**. Update yt-dlp
+**Update:** OER-YT updates itself from **Settings → About**. Update yt-dlp
 with `winget upgrade --id yt-dlp.yt-dlp` when videos stop loading.
-**Remove:** Use Windows **Settings → Apps → Installed apps → YouTFast** (or run
+**Remove:** Use Windows **Settings → Apps → Installed apps → OER-YT** (or run
 `Uninstall.exe`) if installed via `.exe`, or delete the extracted folder if
 using the portable `.zip`.
 **Google Cast (optional):** casting uses the TV's YouTube app and needs no
 extra tool. To also find Chromecast devices, install catt with
-`pip install --user catt` (or `pipx install catt`): YouTFast checks the
+`pip install --user catt` (or `pipx install catt`): OER-YT checks the
 folders pip and pipx use, so no `PATH` change is needed, and a running
-YouTFast finds it at the next search.
+OER-YT finds it at the next search.
 
 ## macOS
 
@@ -299,7 +299,7 @@ You need: a Mac with Apple Silicon (M1 or newer) on macOS 15 or newer, and
 brew install --cask bcosta19/tap/youtfast
 ```
 
-The cask installs `YouTFast.app`, links the `youtfast` command, installs
+The cask installs `OER-YT.app`, links the `youtfast` command, installs
 `yt-dlp` and `deno` automatically, and clears `com.apple.quarantine` on the
 ad-hoc signed app bundle. The tap follows every published release: update
 with `brew upgrade --cask youtfast`, or in-app **Settings → About**.
@@ -318,27 +318,27 @@ with `brew upgrade --cask youtfast`, or in-app **Settings → About**.
    `shasum -a 256 ~/Downloads/youtfast-v*-aarch64-apple-darwin.zip` and
    compare the result with the line for that file in the release's
    `checksums.txt`.
-4. Double-click the ZIP to unpack it, then drag **YouTFast.app** into
+4. Double-click the ZIP to unpack it, then drag **OER-YT.app** into
    **Applications**.
-5. Open YouTFast from Applications. The app is not notarized by Apple, so the
+5. Open OER-YT from Applications. The app is not notarized by Apple, so the
    first time macOS refuses it: click **Done**, open **System Settings →
-   Privacy & Security**, scroll to the message about YouTFast, click
+   Privacy & Security**, scroll to the message about OER-YT, click
    **Open Anyway** and confirm with your password. Later launches open
    normally.
 
-**Update:** YouTFast updates itself from **Settings → About**. Update yt-dlp
+**Update:** OER-YT updates itself from **Settings → About**. Update yt-dlp
 with `brew upgrade yt-dlp` when videos stop loading.
-**Remove:** drag YouTFast.app from Applications to the Trash.
+**Remove:** drag OER-YT.app from Applications to the Trash.
 
 ## Your data
 
-Removing YouTFast keeps your library and settings. Delete these folders as
+Removing OER-YT keeps your library and settings. Delete these folders as
 well for a clean removal:
 
 | Installed with | Library | Settings |
 |---|---|---|
 | Arch package or native archive | `~/.local/share/youtfast` | `~/.config/youtfast` |
-| Flatpak | `~/.var/app/io.github.bcosta19.YouTFast` | (same folder) |
+| Flatpak | `~/.var/app/io.github.bcosta19.OER-YT` | (same folder) |
 | Windows | `%APPDATA%\youtfast\data` | `%APPDATA%\youtfast\config` |
 | macOS | `~/Library/Application Support/youtfast` | (same folder) |
 
@@ -350,7 +350,7 @@ folders: sign out in the app before removing it.
 | What you see | What to do |
 |---|---|
 | The window opens but videos never start | Update yt-dlp (see your route above). Check that `yt-dlp --version` and `deno --version` work in a new terminal. |
-| `YouTFast could not start yt-dlp…` | yt-dlp is not installed, or YouTFast was opened with a `PATH` from before it was. Check that `yt-dlp --version` and `deno --version` work in a new terminal, and install what is missing (see your route above). On Windows, sign out and back in after installing them, then open YouTFast from the Start menu. |
+| `OER-YT could not start yt-dlp…` | yt-dlp is not installed, or OER-YT was opened with a `PATH` from before it was. Check that `yt-dlp --version` and `deno --version` work in a new terminal, and install what is missing (see your route above). On Windows, sign out and back in after installing them, then open OER-YT from the Start menu. |
 | `yt-dlp could not get this video's streams…` | Update yt-dlp (see your route above) and check that `deno --version` works in a new terminal. If it persists with a current yt-dlp, report it. |
 | `mpv could not recognize the stream format.` (0.9.0 and earlier) | Those versions show this when yt-dlp is missing or fails: follow the two rows above. |
 | Intermittently: `Could not play this video. The player did not identify the cause. Try reopening the video.` | Check the installed libmpv package version. Before 0.42 its yt-dlp hook can open streams too early and receive HTTP 403. Upgrade libmpv to 0.42+ with Lua, or use a Flatpak release containing it. Reopening after a few seconds is a temporary workaround, not a fix. If it persists on 0.42+, report it; this message can have other causes. |
@@ -358,12 +358,12 @@ folders: sign out in the app before removing it.
 | `error while loading shared libraries: libmpv.so.2` | Install your distribution's libmpv (step 1 of your route), or use the [Flatpak](#linux-flatpak). |
 | `GLIBC_2.39 not found` | Your Linux is older than the native archive supports: use the [Flatpak](#linux-flatpak). |
 | Windows: "Windows protected your PC" | Choose **More info**, then **Run anyway** (see [Windows](#windows), step 5). |
-| macOS: "YouTFast cannot be opened" | Use **Open Anyway** in Privacy & Security (see [macOS](#macos), step 5). |
+| macOS: "OER-YT cannot be opened" | Use **Open Anyway** in Privacy & Security (see [macOS](#macos), step 5). |
 
 Still stuck? [Open an issue](https://github.com/bcosta19/youtfast/issues) with
-your system, how you installed YouTFast and what happened. Portuguese is
+your system, how you installed OER-YT and what happened. Portuguese is
 welcome.
 
 A checksum shows that the download is complete and unchanged; it is not a
-publisher signature. To build YouTFast yourself instead, see
+publisher signature. To build OER-YT yourself instead, see
 [CONTRIBUTING.md](../CONTRIBUTING.md#getting-started).

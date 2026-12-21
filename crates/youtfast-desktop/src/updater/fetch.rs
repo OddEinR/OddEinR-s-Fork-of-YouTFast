@@ -13,7 +13,7 @@ use super::{
     ReleaseInfo, Version,
 };
 
-const LATEST_RELEASE_API: &str = "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest";
+const LATEST_RELEASE_API: &str = "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-OER-YT/releases/latest";
 
 const MAX_API_BYTES: usize = 256 * 1024;
 pub(super) const MAX_CHECKSUMS_BYTES: usize = 64 * 1024;
@@ -493,7 +493,7 @@ mod tests {
     #[test]
     fn allowed_urls_accept_github_cdn_and_reject_untrusted_hosts() {
         assert!(allowed_release_url(
-            "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest"
+            "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-OER-YT/releases/latest"
         ));
         assert!(allowed_release_url(
             "https://objects.githubusercontent.com/github-production-release-asset/1"

@@ -38,7 +38,7 @@ function setLanguage(next) {
   languageButton.setAttribute('aria-label', next === 'en' ? 'Mudar idioma para português' : 'Switch language to English');
   document.querySelector('nav[aria-label]').setAttribute('aria-label', next === 'en' ? 'Main navigation' : 'Navegação principal');
   document.querySelector('.footer nav')?.setAttribute('aria-label', next === 'en' ? 'Project links' : 'Links do projeto');
-  document.querySelector('.product-image')?.setAttribute('aria-label', next === 'en' ? 'See YouTFast screenshots' : 'Ver capturas de tela do YouTFast');
+  document.querySelector('.product-image')?.setAttribute('aria-label', next === 'en' ? 'See OER-YT screenshots' : 'Ver capturas de tela do OER-YT');
   for (const image of document.querySelectorAll('img[data-alt-en][data-alt-pt]')) {
     image.alt = next === 'en' ? image.dataset.altEn : image.dataset.altPt;
   }

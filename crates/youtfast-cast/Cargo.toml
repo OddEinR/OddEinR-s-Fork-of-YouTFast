@@ -1,6 +1,6 @@
 [package]
 name = "youtfast-cast"
-description = "Casting YouTFast's videos to Google Cast and YouTube TVs"
+description = "Casting OER-YT's videos to Google Cast and YouTube TVs"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

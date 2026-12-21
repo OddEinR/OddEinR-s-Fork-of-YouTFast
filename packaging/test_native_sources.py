@@ -128,7 +128,7 @@ class NativeSourcesTests(unittest.TestCase):
 
     def test_macos_collects_source_downloads_using_the_installed_recipe_and_a_private_cache(self):
         candidate = self.root / "candidate"
-        licenses = candidate / "YouTFast.app/Contents/Resources/licenses"
+        licenses = candidate / "OER-YT.app/Contents/Resources/licenses"
         licenses.mkdir(parents=True)
         (licenses / "LICENSE").write_text("synthetic upstream notice")
         keg = self.root / "Cellar/example/1.0_2"
@@ -223,7 +223,7 @@ end
 
     def test_macos_falls_back_to_the_declared_tarball_only_for_plain_recipes(self):
         candidate = self.root / "candidate"
-        licenses = candidate / "YouTFast.app/Contents/Resources/licenses"
+        licenses = candidate / "OER-YT.app/Contents/Resources/licenses"
         licenses.mkdir(parents=True)
         (licenses / "LICENSE").write_text("synthetic upstream notice")
         checksum = "c" * 64

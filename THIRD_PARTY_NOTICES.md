@@ -1,6 +1,6 @@
 # Third-party notices and corresponding source
 
-YouTFast is distributed under GPL-3.0-only, its release license since 0.1.0;
+OER-YT is distributed under GPL-3.0-only, its release license since 0.1.0;
 earlier snapshots declared MIT. Existing upstream notices are retained.
 Dependency sources keep their own copyright and licenses.
 
@@ -24,7 +24,7 @@ Dependency sources keep their own copyright and licenses.
   accompany the binary archive.
 - `EmojiSupplement.ttf` contains 14 Unicode 16/17 emoji from OpenMoji
   17.0.0 by the OpenMoji contributors at HfG Schwaebisch Gmuend
-  (https://openmoji.org/), under CC BY-SA 4.0. YouTFast subsets and renames
+  (https://openmoji.org/), under CC BY-SA 4.0. OER-YT subsets and renames
   the font with `tools/emoji_supplement.py`; the modified subset retains
   that license. Attribution and the original license accompany the binary
   in `assets/fonts/OpenMoji-LICENSE.txt`.
@@ -39,7 +39,7 @@ notices for rusty_v8, V8, ICU, Node.js types, Undici and the WebGPU bindings.
 EJS carries its notices in the installed wheel. Freedesktop runtime components
 have their own source distribution.
 
-The separate `source-with-dependencies.tar.gz` supplies the YouTFast application
+The separate `source-with-dependencies.tar.gz` supplies the OER-YT application
 and all of its locked Rust dependency sources.
 
 Recipients can obtain corresponding source alongside the binaries in the same

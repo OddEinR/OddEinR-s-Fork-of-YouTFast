@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Times YouTFast's startup with the LD_PRELOAD probe. See docs/benchmarks.md.
+"""Times OER-YT's startup with the LD_PRELOAD probe. See docs/benchmarks.md.
 
 usage: run.py <out-dir> <label> <binary> <search|home> <cold|warm> <runs> [evict] [start=N]
 

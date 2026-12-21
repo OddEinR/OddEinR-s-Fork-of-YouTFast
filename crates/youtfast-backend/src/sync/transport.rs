@@ -10,7 +10,7 @@ use youtfast_storage::sync::{
 };
 
 const PROTOCOL: &str = "Noise_NNpsk0_25519_ChaChaPoly_SHA256";
-const PROLOGUE: &[u8] = b"YouTFast device sync v2";
+const PROLOGUE: &[u8] = b"OddEinR device sync v2";
 // Each NNpsk0 message is a 32-byte ephemeral public key and an empty,
 // authenticated payload. No lengths or application fields precede it.
 const HANDSHAKE_BYTES: usize = 48;

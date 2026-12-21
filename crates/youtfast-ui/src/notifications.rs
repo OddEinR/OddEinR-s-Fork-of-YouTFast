@@ -42,7 +42,7 @@ pub(super) fn popup(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
             let badge_width = (galley.size().x + 12.0).max(20.0);
             let (badge_rect, _) = ui.allocate_exact_size(vec2(badge_width, 18.0), Sense::hover());
             ui.painter()
-                .rect_filled(badge_rect, CornerRadius::same(9), palette.accent);
+                .rect_filled(badge_rect, CornerRadius::same(0), palette.accent);
             ui.painter().galley(
                 badge_rect.center() - galley.size() / 2.0,
                 galley,

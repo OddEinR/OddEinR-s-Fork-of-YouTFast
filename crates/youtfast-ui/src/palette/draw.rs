@@ -55,7 +55,7 @@ pub(crate) fn show(
             egui::Frame::popup(&ctx.style_of(ctx.theme()))
                 .fill(palette.overlay)
                 .stroke(Stroke::new(1.0, palette.outline))
-                .corner_radius(CornerRadius::same(spec.modal_radius))
+                .corner_radius(egui::CornerRadius::ZERO)
                 .inner_margin(egui::Margin::same(14)),
         )
         .show(ctx, |ui| {
@@ -207,7 +207,7 @@ fn draw_row(
     if selected {
         let bar = Rect::from_center_size(pos2(rect.left() + 4.0, rect.center().y), vec2(3.0, 18.0));
         ui.painter()
-            .rect_filled(bar, CornerRadius::same(2), palette.accent);
+            .rect_filled(bar, CornerRadius::same(0), palette.accent);
     }
 
     let icon_color = if selected {
@@ -233,9 +233,9 @@ fn draw_row(
         let key_radius = if spec.sharp_borders {
             CornerRadius::same(spec.ctrl_radius)
         } else if spec.hairline_dividers {
-            CornerRadius::same(5)
+            CornerRadius::same(0)
         } else {
-            CornerRadius::same(11)
+            CornerRadius::same(0)
         };
         ui.painter()
             .rect_filled(pill_rect, key_radius, raised.surface);

@@ -32,7 +32,7 @@ impl Dirs {
 
     /// Where the directories are, without creating them.
     pub fn locate() -> Option<Self> {
-        let project = directories::ProjectDirs::from("", "", "youtfast")?;
+        let project = directories::ProjectDirs::from("", "", "oddeinr")?;
         Some(Self {
             data: project.data_dir().to_owned(),
             config: project.config_dir().to_owned(),

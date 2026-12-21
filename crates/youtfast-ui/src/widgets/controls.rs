@@ -269,7 +269,7 @@ pub fn nav_item(
             );
             ui.painter().rect_filled(
                 pill,
-                CornerRadius::same(2),
+                CornerRadius::same(0),
                 palette.accent.gamma_multiply(on),
             );
         }
@@ -309,7 +309,7 @@ pub fn nav_item(
             vec2((galley.size().x + 12.0).max(20.0), 20.0),
         );
         ui.painter()
-            .rect_filled(pill, CornerRadius::same(10), palette.accent);
+            .rect_filled(pill, CornerRadius::same(0), palette.accent);
         ui.painter().galley(
             pill.center() - galley.size() / 2.0,
             galley,
@@ -636,7 +636,7 @@ pub fn status_pill(ui: &mut Ui, label: &str, tint: Color32) {
     let (rect, response) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
     response
         .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, ui.is_enabled(), label));
-    let radius = CornerRadius::same(11);
+    let radius = CornerRadius::same(0);
     let painter = ui.painter();
     painter.rect_filled(rect, radius, tint.gamma_multiply(0.16));
     painter.rect_stroke(

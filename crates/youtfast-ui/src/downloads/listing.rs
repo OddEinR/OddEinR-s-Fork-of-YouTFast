@@ -319,7 +319,7 @@ fn download_page_row(
 
     let row = Frame::new()
         .fill(palette.surface)
-        .corner_radius(CornerRadius::same(theme::RADIUS))
+        .corner_radius(egui::CornerRadius::ZERO)
         .stroke(Stroke::new(1.0, palette.outline))
         .inner_margin(Margin::symmetric(10, 6))
         .show(ui, |ui| {
@@ -329,7 +329,7 @@ fn download_page_row(
                 let thumb = ui.add(
                     youtfast_app::images::remote(ui, &record.video.thumbnail())
                         .fit_to_exact_size(THUMB_SIZE)
-                        .corner_radius(CornerRadius::same(6)),
+                        .corner_radius(egui::CornerRadius::ZERO),
                 );
                 if !deleting
                     && matches!(record.state, DownloadState::Finished { .. })
@@ -647,7 +647,7 @@ fn notice_banner(
 ) {
     Frame::new()
         .fill(palette.surface)
-        .corner_radius(CornerRadius::same(theme::RADIUS))
+        .corner_radius(egui::CornerRadius::ZERO)
         .stroke(Stroke::new(1.0, accent))
         .inner_margin(Margin::symmetric(12, 8))
         .show(ui, |ui| {

@@ -216,7 +216,7 @@ fn chip_uses_pill_corners() {
     assert!(output.shapes.iter().any(|shape| {
         matches!(
             &shape.shape,
-            egui::Shape::Rect(rect) if rect.corner_radius == CornerRadius::same(16)
+            egui::Shape::Rect(rect) if rect.corner_radius == CornerRadius::same(0)
         )
     }));
 }

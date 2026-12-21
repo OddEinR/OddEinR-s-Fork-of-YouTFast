@@ -209,7 +209,7 @@ pub fn selection_bar(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
 
     egui::Frame::new()
         .fill(palette.panel)
-        .corner_radius(CornerRadius::same(theme::RADIUS + 2))
+        .corner_radius(egui::CornerRadius::ZERO)
         .stroke(Stroke::new(1.0, palette.accent.gamma_multiply(0.45)))
         .inner_margin(egui::Margin::symmetric(12, 8))
         .show(ui, |ui| {

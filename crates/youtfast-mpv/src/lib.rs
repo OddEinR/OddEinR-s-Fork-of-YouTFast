@@ -215,7 +215,7 @@ impl Mpv {
             (c"input-default-bindings", "no"),
             (c"terminal", "no"),
             // The name PipeWire and PulseAudio show in their mixers.
-            (c"audio-client-name", "YouTFast"),
+            (c"audio-client-name", "OddEinR"),
             // Default demuxer cache: up to 60s ahead (refilling below 30s),
             // capped at 150 MiB ahead and 50 MiB behind;
             // Settings::playback_buffer can switch this to the compact cap.

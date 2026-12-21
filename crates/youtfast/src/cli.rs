@@ -1,7 +1,7 @@
 //! Production command line. The optional demo has separate capture options.
 use super::Command;
 
-const HELP: &str = "Usage: youtfast [--verbose] [--] [OPEN]
+const HELP: &str = "Usage: oddeinr [--verbose] [--] [OPEN]
        youtfast reload-themes
 
   OPEN           A YouTube link or search text

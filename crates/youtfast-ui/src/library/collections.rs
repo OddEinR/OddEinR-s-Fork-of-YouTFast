@@ -419,7 +419,7 @@ pub fn page(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                 ui.add(
                     youtfast_app::images::remote(ui, url)
                         .fit_to_exact_size(vec2(width, width * 9.0 / 16.0))
-                        .corner_radius(egui::CornerRadius::same(theme::RADIUS)),
+                        .corner_radius(egui::CornerRadius::ZERO),
                 );
                 ui.add_space(12.0);
             }

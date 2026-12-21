@@ -71,7 +71,7 @@ pub(crate) fn eligible_batch_count<V: std::borrow::Borrow<Video>>(
 
 fn paint_progress_bar(ui: &mut Ui, palette: &Palette, fraction: f32, fill: Color32) {
     let (rect, _) = ui.allocate_exact_size(vec2(ui.available_width(), 4.0), Sense::hover());
-    let radius = CornerRadius::same(2);
+    let radius = CornerRadius::same(0);
     ui.painter().rect_filled(rect, radius, palette.outline);
     let filled_width = (rect.width() * fraction.clamp(0.0, 1.0)).max(0.0);
     if filled_width > 0.0 {

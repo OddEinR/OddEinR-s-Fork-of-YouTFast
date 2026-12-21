@@ -48,7 +48,7 @@ pub(super) fn shorts_shelf(ui: &mut Ui, state: &State, actions: &mut Vec<Action>
 
     egui::Frame::new()
         .fill(palette.panel)
-        .corner_radius(CornerRadius::same(RADIUS + 4))
+        .corner_radius(egui::CornerRadius::ZERO)
         .stroke(Stroke::new(1.0, palette.outline))
         .inner_margin(egui::Margin::symmetric(14, 12))
         .show(ui, |ui| {
@@ -62,7 +62,7 @@ pub(super) fn shorts_shelf(ui: &mut Ui, state: &State, actions: &mut Vec<Action>
             ui.horizontal(|ui| {
                 let (pip_rect, _) = ui.allocate_exact_size(vec2(3.5, 16.0), Sense::hover());
                 ui.painter()
-                    .rect_filled(pip_rect, CornerRadius::same(2), palette.accent);
+                    .rect_filled(pip_rect, CornerRadius::same(0), palette.accent);
                 ui.label(
                     RichText::new(tr(locale, "Shorts").as_ref())
                         .font(theme::bold(16.0))
@@ -171,7 +171,7 @@ fn short_card(
     widgets::video_thumbnail(ui, state, video)
         .uv(widgets::short_uv())
         .fit_to_exact_size(thumb)
-        .corner_radius(thumb_radius)
+        .corner_radius(egui::CornerRadius::ZERO)
         .paint_at(ui, thumb_rect);
     let hairline = if palette.dark {
         Color32::from_white_alpha(18)

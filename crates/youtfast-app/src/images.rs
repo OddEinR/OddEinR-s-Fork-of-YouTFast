@@ -403,7 +403,7 @@ pub fn attachment(ui: &mut Ui, url: &str, rect: egui::Rect, locale: Locale) {
                         rect,
                         image
                             .fit_to_exact_size(rect.size())
-                            .corner_radius(8)
+                            .corner_radius(egui::CornerRadius::ZERO)
                             .alt_text(tr(locale, "Comment image")),
                     );
                 }

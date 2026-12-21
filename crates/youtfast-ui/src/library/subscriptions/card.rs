@@ -252,7 +252,7 @@ fn paint_card_right_slot(
         palette.blue.gamma_multiply(0.14)
     };
     ui.painter()
-        .rect_filled(pill_rect, CornerRadius::same(11), bg);
+        .rect_filled(pill_rect, CornerRadius::same(0), bg);
     let mut text_x = pill_rect.left() + pad_x;
     if is_live {
         ui.painter()

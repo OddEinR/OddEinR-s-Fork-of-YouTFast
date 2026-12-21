@@ -83,7 +83,7 @@ fn main() -> eframe::Result {
 
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("YouTFast")
+            .with_title("OddEinR")
             .with_app_id("youtfast")
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([480.0, 360.0])
@@ -127,7 +127,7 @@ fn main() -> eframe::Result {
     let created = Arc::new(std::sync::atomic::AtomicBool::new(false));
     let creating = created.clone();
     let result = eframe::run_native(
-        "YouTFast",
+        "OddEinR",
         options,
         Box::new(move |cc| {
             creating.store(true, std::sync::atomic::Ordering::Relaxed);
@@ -148,7 +148,7 @@ fn main() -> eframe::Result {
         // macOS: without this the window just never appears.
         rfd::MessageDialog::new()
             .set_level(rfd::MessageLevel::Error)
-            .set_title("YouTFast")
+            .set_title("OddEinR")
             .set_description(youtfast_i18n::message(saved_language(), NEEDS_OPENGL))
             .set_buttons(rfd::MessageButtons::Ok)
             .show();
@@ -156,7 +156,7 @@ fn main() -> eframe::Result {
     result
 }
 
-const NEEDS_OPENGL: &str = "YouTFast needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration.";
+const NEEDS_OPENGL: &str = "OddEinR needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration.";
 
 /// Whether the window could not get the OpenGL it draws with: no driver
 /// (a virtual machine without 3D acceleration offers Windows' OpenGL 1.1)
@@ -185,15 +185,13 @@ fn saved_language() -> youtfast_i18n::Locale {
 /// The same pre-rendered artwork used by the desktop package.
 fn app_icon(size: u32) -> egui::IconData {
     let png: &[u8] = match size {
-        24 => include_bytes!(concat!(env!("OUT_DIR"), "/icon-24.png")),
-        128 => include_bytes!(concat!(env!("OUT_DIR"), "/icon-128.png")),
-        _ => return egui::IconData::default(),
+        _ => include_bytes!("../../../packaging/icons/oddeinr-256.png"),
     };
     let Ok(image) = image::load_from_memory_with_format(png, image::ImageFormat::Png) else {
         return egui::IconData::default();
     };
     egui::IconData {
-        rgba: image.into_rgba8().into_raw(),
+        rgba: image.resize_exact(size, size, image::imageops::FilterType::Lanczos3).into_rgba8().into_raw(),
         width: size,
         height: size,
     }

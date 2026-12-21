@@ -50,7 +50,7 @@ impl DownloadSettings {
                     .map_or_else(|| dirs.home_dir().join("Videos"), Path::to_owned)
             },
         );
-        videos.join("YouTFast")
+        videos.join("OddEinR")
     }
 
     pub(super) fn sanitize(&mut self) {

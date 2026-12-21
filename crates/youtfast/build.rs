@@ -1,21 +1,22 @@
+use std::env::var;
 use std::path::Path;
 use std::process::Command;
 
 fn main() {
-    window_icons();
+    // window_icons();
     windows_icon();
 }
 
 // tools/icons.py stores the rasterized PNGs in the ICO directory. Extract only
 // the sizes the native window needs, without requiring an SVG tool on the host.
 fn window_icons() {
-    let path = "../../packaging/icons/youtfast.ico";
+    let path = Path::new(&var("CARGO_MANIFEST_DIR").unwrap()).join("../../packaging/icons/oddeinr.ico").to_string_lossy().to_string();
     println!("cargo:rerun-if-changed={path}");
     let ico = std::fs::read(path).expect("packaged icon");
     let count = u16::from_le_bytes([ico[4], ico[5]]) as usize;
     let out =
         std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
-    for size in [24u8, 128] {
+    for size in [0u8] {
         let entry = ico[6..]
             .as_chunks::<16>()
             .0
@@ -39,7 +40,7 @@ fn window_icons() {
     }
 }
 
-/// Embeds packaging/icons/youtfast.ico in the Windows executable: Explorer,
+/// Embeds packaging/icons/oddeinr.ico in the Windows executable: Explorer,
 /// shortcuts and the taskbar show the file's own icon, not the window's.
 ///
 /// windres is called directly. Crates that wrap it pick the resource
@@ -54,7 +55,7 @@ fn windows_icon() {
         println!("cargo:warning=The icon is only embedded for the GNU target.");
         return;
     }
-    let icon = Path::new(&var("CARGO_MANIFEST_DIR")).join("../../packaging/icons/youtfast.ico");
+    let icon = Path::new(&var("CARGO_MANIFEST_DIR")).join("../../packaging/icons/oddeinr.ico");
     println!("cargo:rerun-if-changed={}", icon.display());
     println!("cargo:rerun-if-env-changed=WINDRES");
     let out = Path::new(&var("OUT_DIR")).to_owned();

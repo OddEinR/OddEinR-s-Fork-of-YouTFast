@@ -156,7 +156,7 @@ pub(super) fn picture_content(
         if let Some(thumbnail) = content.thumbnail {
             youtfast_app::images::remote(ui, thumbnail)
                 .fit_to_exact_size(rect.size())
-                .corner_radius(radius)
+                .corner_radius(egui::CornerRadius::ZERO)
                 .paint_at(ui, rect);
             ui.painter()
                 .rect_filled(rect, radius, Color32::from_black_alpha(150));
@@ -165,7 +165,7 @@ pub(super) fn picture_content(
                 let badge_rect = Rect::from_center_size(rect.center(), vec2(badge_width, 32.0));
                 ui.painter().rect_filled(
                     badge_rect,
-                    CornerRadius::same(16),
+                    CornerRadius::same(0),
                     Color32::from_black_alpha(180),
                 );
                 let text = tr(locale, "Audio only");
@@ -188,7 +188,7 @@ pub(super) fn picture_content(
         if cfg!(feature = "demo") && surface.is_none() && content.demo_synthetic_images {
             youtfast_app::images::remote(ui, "demo")
                 .fit_to_exact_size(rect.size())
-                .corner_radius(radius)
+                .corner_radius(egui::CornerRadius::ZERO)
                 .paint_at(ui, rect);
         }
     }

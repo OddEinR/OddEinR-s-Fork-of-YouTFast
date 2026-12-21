@@ -30,10 +30,10 @@ pub(super) fn notify(videos: Vec<Video>, language: Locale) {
     tokio::task::spawn_blocking(move || {
         let (summary, body) = youtfast_logic::alerts::notify_text(&videos, language);
         if let Err(error) = notify_rust::Notification::new()
-            .appname("YouTFast")
+            .appname("OddEinR")
             .summary(&summary)
             .body(&body)
-            .icon("youtfast")
+            .icon("oddeinr")
             .show()
         {
             log::warn!("the desktop notification failed: {error}");
@@ -101,10 +101,10 @@ pub(super) fn notify_update(
         let (summary, body) =
             youtfast_desktop::updater::notify_update_text(&version, kind, auto_installed, language);
         if let Err(error) = notify_rust::Notification::new()
-            .appname("YouTFast")
+            .appname("OddEinR")
             .summary(&summary)
             .body(&body)
-            .icon("youtfast")
+            .icon("oddeinr")
             .show()
         {
             log::warn!("the desktop notification failed: {error}");

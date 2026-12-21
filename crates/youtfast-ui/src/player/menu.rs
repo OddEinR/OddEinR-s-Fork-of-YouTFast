@@ -127,7 +127,7 @@ pub(super) fn menu(
             ui.set_height(height);
             let rect = ui.max_rect();
             ui.painter()
-                .rect_filled(rect, CornerRadius::same(12), Color32::from_black_alpha(225));
+                .rect_filled(rect, CornerRadius::same(0), Color32::from_black_alpha(225));
             // The menu takes its clicks before the video under it.
             ui.interact(rect, ui.id().with("player-menu-back"), Sense::click());
             let mut ui = ui.new_child(

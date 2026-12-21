@@ -44,7 +44,7 @@ pub(super) fn notice_toast(ctx: &egui::Context, state: &State, actions: &mut Vec
             Frame::new()
                 .fill(palette.overlay)
                 .stroke(Stroke::new(1.0, border))
-                .corner_radius(CornerRadius::same(spec.card_radius))
+                .corner_radius(egui::CornerRadius::ZERO)
                 .inner_margin(Margin::symmetric(14, 10))
                 .shadow(ui.visuals().popup_shadow)
                 .show(ui, |ui| {

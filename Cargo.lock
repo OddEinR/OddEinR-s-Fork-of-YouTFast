@@ -3506,6 +3506,31 @@ dependencies = [
 ]
 
 [[package]]
+name = "oddeinr"
+version = "0.14.0"
+dependencies = [
+ "clap",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "image",
+ "log",
+ "rfd",
+ "serde_json",
+ "url",
+ "youtfast-app",
+ "youtfast-appearance",
+ "youtfast-cast",
+ "youtfast-core",
+ "youtfast-desktop",
+ "youtfast-i18n",
+ "youtfast-mpv",
+ "youtfast-storage",
+ "youtfast-ui",
+ "youtfast-youtube",
+]
+
+[[package]]
 name = "once_cell"
 version = "1.21.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6237,31 +6262,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "youtfast"
-version = "0.14.0"
-dependencies = [
- "clap",
- "eframe",
- "egui",
- "egui_extras",
- "image",
- "log",
- "rfd",
- "serde_json",
- "url",
- "youtfast-app",
- "youtfast-appearance",
- "youtfast-cast",
- "youtfast-core",
- "youtfast-desktop",
- "youtfast-i18n",
- "youtfast-mpv",
- "youtfast-storage",
- "youtfast-ui",
- "youtfast-youtube",
-]
-
-[[package]]
 name = "youtfast-app"
 version = "0.14.0"
 dependencies = [
@@ -6447,6 +6447,7 @@ dependencies = [
  "egui",
  "fastframe-scroll",
  "fastframe-theme",
+ "image",
  "jiff",
  "youtfast-app",
  "youtfast-appearance",

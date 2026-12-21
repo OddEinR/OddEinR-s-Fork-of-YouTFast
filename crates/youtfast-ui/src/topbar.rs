@@ -261,23 +261,42 @@ pub(super) fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Ac
     }
 }
 
+/// The OddEinR logo as a texture, decoded once and kept in the context.
+fn brand_texture(ctx: &egui::Context) -> Option<egui::TextureHandle> {
+    let id = egui::Id::new("oddeinr-brand-texture");
+    if let Some(texture) = ctx.data(|data| data.get_temp::<egui::TextureHandle>(id)) {
+        return Some(texture);
+    }
+    let image = image::load_from_memory_with_format(
+        include_bytes!("../../../packaging/icons/oddeinr-brand.png"),
+        image::ImageFormat::Png,
+    )
+    .ok()?
+    .into_rgba8();
+    let size = [image.width() as usize, image.height() as usize];
+    let texture = ctx.load_texture(
+        "oddeinr-brand",
+        egui::ColorImage::from_rgba_unmultiplied(size, image.as_raw()),
+        egui::TextureOptions::LINEAR,
+    );
+    ctx.data_mut(|data| data.insert_temp(id, texture.clone()));
+    Some(texture)
+}
+
 /// Brand mark in the top bar: YouTFast's circular fast-forward emblem beside the wordmark.
 pub(super) fn brand_mark(
     ui: &mut egui::Ui,
     palette: &youtfast_appearance::theme::Palette,
 ) -> egui::Response {
-    const BRAND_PURPLE: egui::Color32 = egui::Color32::from_rgb(0x8f, 0x6b, 0xff);
-    const BRAND_INK: egui::Color32 = egui::Color32::from_rgb(0x0b, 0x0e, 0x0c);
-
     let galley =
         ui.painter()
-            .layout_no_wrap("YouTFast".to_owned(), theme::bold(17.0), palette.text);
-    let badge_d = 18.0;
+            .layout_no_wrap("OddEinR".to_owned(), theme::bold(17.0), palette.text);
+    let badge_d = 26.0;
     let gap = 6.0;
     let pad_x = 4.0;
     let total = vec2(pad_x * 2.0 + badge_d + gap + galley.size().x, 32.0);
     let (rect, response) = ui.allocate_exact_size(total, Sense::click());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "YouTFast"));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "OddEinR"));
     if response.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
@@ -293,17 +312,13 @@ pub(super) fn brand_mark(
     let center = egui::pos2(rect.left() + pad_x + badge_d / 2.0, rect.center().y);
     let radius = badge_d / 2.0;
     let painter = ui.painter();
-    painter.circle_filled(center, radius, BRAND_PURPLE);
-    // Double fast-forward triangles matching packaging/icons/youtfast-small.svg.
-    let s = badge_d / 128.0;
-    let pt =
-        |x: f32, y: f32| egui::pos2(center.x + (x - 64.0 + 3.0) * s, center.y + (y - 64.0) * s);
-    for (x0, x1) in [(30.0, 60.0), (62.0, 92.0)] {
-        painter.add(egui::Shape::convex_polygon(
-            vec![pt(x0, 42.0), pt(x1, 64.0), pt(x0, 86.0)],
-            BRAND_INK,
-            Stroke::NONE,
-        ));
+    if let Some(texture) = brand_texture(painter.ctx()) {
+        painter.image(
+            texture.id(),
+            egui::Rect::from_center_size(center, vec2(badge_d, badge_d)),
+            egui::Rect::from_min_max(egui::pos2(0.0, 0.0), egui::pos2(1.0, 1.0)),
+            egui::Color32::WHITE,
+        );
     }
     painter.galley(
         egui::pos2(
@@ -341,7 +356,7 @@ pub(super) fn search_submit_button(
         18.0,
         Stroke::new(1.0, palette.outline.gamma_multiply(0.75)),
     );
-    widgets::focus_outline(ui, &response, CornerRadius::same(18));
+    widgets::focus_outline(ui, &response, CornerRadius::same(0));
     Icon::Search
         .image(widgets::mix(palette.secondary, palette.text, hover), 18.0)
         .paint_at(
@@ -397,7 +412,7 @@ pub(super) fn suggestions(
             Frame::new()
                 .fill(palette.overlay)
                 .stroke(Stroke::new(1.0, palette.outline))
-                .corner_radius(CornerRadius::same(RADIUS + 4))
+                .corner_radius(egui::CornerRadius::ZERO)
                 .inner_margin(Margin::same(6))
                 .shadow(ui.visuals().popup_shadow)
                 .show(ui, |ui| {

@@ -170,7 +170,7 @@ fn video_tab(
             );
             painter.rect_filled(
                 indicator,
-                CornerRadius::same(2),
+                CornerRadius::same(0),
                 palette.accent.gamma_multiply(selected_t),
             );
         }
@@ -204,7 +204,7 @@ fn video_tab(
             palette.surface_hover.gamma_multiply(close_hover),
         );
     }
-    widgets::focus_outline(ui, &close_response, CornerRadius::same(10));
+    widgets::focus_outline(ui, &close_response, CornerRadius::same(0));
     let close_tint = widgets::mix(palette.secondary, palette.text, close_hover);
     Icon::Close.image(close_tint, 13.0).paint_at(
         ui,

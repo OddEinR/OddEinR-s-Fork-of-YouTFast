@@ -167,7 +167,7 @@ pub fn history(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     }
                     let frame_resp = egui::Frame::new()
                         .fill(palette.panel)
-                        .corner_radius(CornerRadius::same(RADIUS + 4))
+                        .corner_radius(egui::CornerRadius::ZERO)
                         .stroke(Stroke::new(1.0, palette.outline))
                         .inner_margin(egui::Margin::symmetric(12, 10))
                         .show(ui, |ui| {
@@ -178,7 +178,7 @@ pub fn history(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                                         ui.allocate_exact_size(vec2(3.5, 16.0), Sense::hover());
                                     ui.painter().rect_filled(
                                         pip,
-                                        CornerRadius::same(2),
+                                        CornerRadius::same(0),
                                         palette.accent,
                                     );
                                     ui.label(

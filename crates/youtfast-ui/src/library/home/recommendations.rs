@@ -157,7 +157,7 @@ pub(super) fn recommendation_controls(ui: &mut Ui, state: &State, actions: &mut 
 
     egui::Frame::new()
         .fill(palette.panel)
-        .corner_radius(CornerRadius::same(RADIUS + 4))
+        .corner_radius(egui::CornerRadius::ZERO)
         .stroke(Stroke::new(1.0, hairline))
         .inner_margin(egui::Margin::symmetric(16, 12))
         .show(ui, |ui| {

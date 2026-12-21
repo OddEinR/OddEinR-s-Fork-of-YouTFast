@@ -129,7 +129,7 @@ pub(super) fn skip_button(
     };
     ui.painter().rect(
         button,
-        CornerRadius::same(4),
+        CornerRadius::same(0),
         fill,
         Stroke::new(1.0, Color32::from_white_alpha(90)),
         egui::StrokeKind::Inside,
@@ -196,7 +196,7 @@ pub(super) fn countdown(ui: &mut Ui, rect: Rect, state: &State, actions: &mut Ve
             egui::Button::new(RichText::new(tr(locale, "Cancel")).font(theme::medium(14.0)))
                 .fill(Color32::from_white_alpha(40))
                 .min_size(vec2(110.0, 36.0))
-                .corner_radius(CornerRadius::same(18));
+                .corner_radius(egui::CornerRadius::ZERO);
         if ui.add(cancel).clicked() {
             actions.push(Action::CancelAutoplay);
         }
@@ -208,7 +208,7 @@ pub(super) fn countdown(ui: &mut Ui, rect: Rect, state: &State, actions: &mut Ve
         )
         .fill(Color32::WHITE)
         .min_size(vec2(110.0, 36.0))
-        .corner_radius(CornerRadius::same(18));
+        .corner_radius(egui::CornerRadius::ZERO);
         if ui.add(play).clicked() {
             actions.push(Action::PlayNext);
         }

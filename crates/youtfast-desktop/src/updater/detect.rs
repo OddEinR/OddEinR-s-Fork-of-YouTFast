@@ -107,7 +107,7 @@ pub fn detect_install_target() -> InstallTarget {
     let is_root = is_effective_root();
     let pacman_owns = os == "linux"
         && is_system_usr_bin(&exe)
-        && command_succeeds("pacman", &["-Qq", "youtfast"]);
+        && command_succeeds("pacman", &["-Qq", "oddeinr"]);
     let pkexec_available = os == "linux" && command_in_path("pkexec");
     let graphical_auth_available = os == "linux"
         && (std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var_os("DISPLAY").is_some());
@@ -170,7 +170,7 @@ fn is_dev_or_readonly_managed_exe(exe: &Path) -> bool {
 }
 
 fn is_system_usr_bin(exe: &Path) -> bool {
-    matches!(exe.to_str(), Some("/usr/bin/youtfast" | "/bin/youtfast"))
+    matches!(exe.to_str(), Some("/usr/bin/oddeinr" | "/bin/oddeinr"))
 }
 
 fn is_system_readonly_path(exe: &Path) -> bool {
@@ -189,7 +189,7 @@ pub(super) fn dir_is_writable(dir: &Path) -> bool {
         return false;
     }
     let probe = dir.join(format!(
-        ".youtfast-write-probe-{}-{}",
+        ".oddeinr-write-probe-{}-{}",
         std::process::id(),
         PROBES.fetch_add(1, Ordering::Relaxed)
     ));
@@ -251,7 +251,7 @@ mod tests {
         let base = InstallProbe {
             os: "linux".into(),
             arch: "x86_64".into(),
-            exe: PathBuf::from("/home/user/.local/bin/youtfast"),
+            exe: PathBuf::from("/home/user/.local/bin/oddeinr"),
             flatpak_env: false,
             pacman_owns: false,
             pkexec_available: true,
@@ -270,7 +270,7 @@ mod tests {
         );
 
         let flatpak = InstallProbe {
-            exe: PathBuf::from("/app/bin/youtfast"),
+            exe: PathBuf::from("/app/bin/oddeinr"),
             flatpak_env: true,
             ..base.clone()
         };
@@ -283,7 +283,7 @@ mod tests {
         );
 
         let arch = InstallProbe {
-            exe: PathBuf::from("/usr/bin/youtfast"),
+            exe: PathBuf::from("/usr/bin/oddeinr"),
             pacman_owns: true,
             target_writable: false,
             ..base.clone()
@@ -297,7 +297,7 @@ mod tests {
         );
         assert_eq!(
             InstallMethod::ArchPacman.asset_name("0.8.2").as_deref(),
-            Some("youtfast-0.8.2-1-x86_64.pkg.tar.zst")
+            Some("oddeinr-0.8.2-1-x86_64.pkg.tar.zst")
         );
         assert!(!InstallMethod::ArchPacman.supports_auto_update());
 
@@ -314,7 +314,7 @@ mod tests {
         );
 
         let dev_build = InstallProbe {
-            exe: PathBuf::from("/home/user/youtfast/target/debug/youtfast"),
+            exe: PathBuf::from("/home/user/oddeinr/target/debug/oddeinr"),
             ..base.clone()
         };
         assert_eq!(
@@ -327,7 +327,7 @@ mod tests {
 
         let mbx_target_cache = InstallProbe {
             exe: PathBuf::from(
-                "/home/user/.cache/mbx/targets/v1/8ea2f9b44086efee995ec10ec99dade9ecc4f55c79c7a30d29dd2ae1d404bd4c/debug/youtfast",
+                "/home/user/.cache/mbx/targets/v1/8ea2f9b44086efee995ec10ec99dade9ecc4f55c79c7a30d29dd2ae1d404bd4c/debug/oddeinr",
             ),
             ..base.clone()
         };
@@ -342,7 +342,7 @@ mod tests {
         let win_setup = InstallProbe {
             os: "windows".into(),
             arch: "x86_64".into(),
-            exe: PathBuf::from(r"C:\Users\u\AppData\Local\Programs\YouTFast\youtfast.exe"),
+            exe: PathBuf::from(r"C:\Users\u\AppData\Local\Programs\YouTFast\oddeinr.exe"),
             windows_uninstaller_present: true,
             target_writable: true,
             ..base.clone()
@@ -356,7 +356,7 @@ mod tests {
         );
         assert_eq!(
             InstallMethod::WindowsSetup.asset_name("0.8.2").as_deref(),
-            Some("youtfast-v0.8.2-x86_64-windows-setup.exe")
+            Some("oddeinr-v0.8.2-x86_64-windows-setup.exe")
         );
 
         let win_portable = InstallProbe {
@@ -374,7 +374,7 @@ mod tests {
         let macos = InstallProbe {
             os: "macos".into(),
             arch: "aarch64".into(),
-            exe: PathBuf::from("/Applications/YouTFast.app/Contents/MacOS/youtfast"),
+            exe: PathBuf::from("/Applications/YouTFast.app/Contents/MacOS/oddeinr"),
             target_writable: true,
             ..base
         };
@@ -390,8 +390,8 @@ mod tests {
     #[test]
     fn clean_exe_path_strips_deleted_suffix() {
         assert_eq!(
-            clean_exe_path(Path::new("/usr/local/bin/youtfast (deleted)")),
-            PathBuf::from("/usr/local/bin/youtfast")
+            clean_exe_path(Path::new("/usr/local/bin/oddeinr (deleted)")),
+            PathBuf::from("/usr/local/bin/oddeinr")
         );
     }
 }

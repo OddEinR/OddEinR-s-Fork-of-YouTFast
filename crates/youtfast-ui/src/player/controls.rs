@@ -397,7 +397,7 @@ fn accent_line(ui: &Ui, response: &egui::Response, accent: Color32) {
         vec2(18.0, 2.5),
     );
     ui.painter()
-        .rect_filled(line, CornerRadius::same(1), accent);
+        .rect_filled(line, CornerRadius::same(0), accent);
 }
 
 /// `Next: <title> (N)` for the next button's hover.
@@ -460,7 +460,7 @@ fn time_label(
             .expand2(vec2(3.0, 0.0));
         ui.painter().rect_stroke(
             readout,
-            CornerRadius::same(3),
+            CornerRadius::same(0),
             egui::Stroke::new(1.0, Color32::from_white_alpha(64)),
             egui::StrokeKind::Inside,
         );
@@ -531,7 +531,7 @@ fn live_badge(ui: &mut Ui, state: &State, status: &Status, actions: &mut Vec<Act
     if response.hovered() && behind {
         ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
         ui.painter()
-            .rect_filled(rect, CornerRadius::same(12), Color32::from_white_alpha(36));
+            .rect_filled(rect, CornerRadius::same(0), Color32::from_white_alpha(36));
     }
     let painter = ui.painter();
     painter.circle_filled(pos2(rect.left() + 10.0, rect.center().y), 4.0, dot);

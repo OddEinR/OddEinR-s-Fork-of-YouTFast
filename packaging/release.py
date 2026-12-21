@@ -10,12 +10,12 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.bcosta19.YouTFast"
-REPO_URL = "https://github.com/bcosta19/youtfast"
+APP_ID = "io.github.oddeinr.YouTFast"   
+REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
 SEMVER = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
 PUBLIC_FILES = [
     "README.md", "CHANGELOG.md", "ROADMAP.md", "CONTRIBUTING.md", "RELEASING.md",
-    "SECURITY.md", "CODE_OF_CONDUCT.md", "AGENTS.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
+    "SECURITY.md", "CODE_OF_CONDUCT.md", "LICENSE", "THIRD_PARTY_NOTICES.md",
     "docs/actions.md", "docs/distribution.md", "docs/install.md", "docs/user-guide.md",
     "docs/ARCHITECTURE.md",
     "packaging/arch/README.md", "assets/icons/LICENSE.txt",
@@ -110,7 +110,7 @@ def linux():
     directory.mkdir(parents=True, exist_ok=False)
     shutil.copy2(ROOT / "target/release/youtfast", directory / "youtfast")
     copy_public_files(directory)
-    for item in ["packaging/portable.txt", "packaging/applications/youtfast.desktop", "packaging/icons/youtfast.svg", "contrib/omarchy/youtfast-theme"]:
+    for item in ["packaging/portable.txt", "packaging/applications/youtfast.desktop", "packaging/icons/youtfast.svg", ]:
         output = directory / item
         output.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / item, output)
@@ -280,8 +280,8 @@ def publication_notes(checksums, root=ROOT):
     install = (
         "## Install\n\n"
         "- **Linux** (Arch package or Flatpak, SHA-256 verified): "
-        "`curl -fsSL https://youtfast.pages.dev/install.sh | sh`\n"
-        "- **Windows** (PowerShell): `irm https://youtfast.pages.dev/install.ps1 | iex`, "
+        "`curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh`\n"
+        "- **Windows** (PowerShell): `irm https://oddeinrYT.pages.dev/install.ps1 | iex`, "
         "or the `x86_64-windows-setup.exe` below\n"
         "- **macOS** (Apple Silicon): `brew install --cask bcosta19/tap/youtfast`\n"
         f"- Every system, step by step: [installation guide]({REPO_URL}/blob/v{current}/docs/install.md)\n\n"

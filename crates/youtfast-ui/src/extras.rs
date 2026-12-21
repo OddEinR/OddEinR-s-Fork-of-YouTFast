@@ -136,7 +136,7 @@ pub(super) fn seek_preview(
                 youtfast_app::images::remote(ui, &url)
                     .uv(uv)
                     .fit_to_exact_size(size)
-                    .corner_radius(egui::CornerRadius::same(6)),
+                    .corner_radius(egui::CornerRadius::ZERO),
             );
         });
 }

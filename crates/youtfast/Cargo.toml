@@ -1,5 +1,5 @@
 [package]
-name = "youtfast"
+name = "oddeinr"
 description = "Unofficial native desktop client for YouTube built with Rust, egui and libmpv"
 version.workspace = true
 edition.workspace = true
@@ -12,7 +12,7 @@ keywords = ["youtube", "video", "egui", "mpv", "player"]
 categories = ["multimedia::video"]
 
 [[bin]]
-name = "youtfast"
+name = "oddeinr"
 path = "src/main.rs"
 
 [features]

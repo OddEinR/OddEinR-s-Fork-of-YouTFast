@@ -77,10 +77,10 @@ def render_nsi(
     root: Path = ROOT,
 ) -> str:
     template = (root / "packaging/windows/youtfast.nsi.in").read_text(encoding="utf-8")
-    icon_file = root / "packaging/icons/youtfast.ico"
+    icon_file = root / "packaging/icons/oddeinr.ico"
     license_file = root / "LICENSE"
     if not icon_file.is_file() or not license_file.is_file():
-        raise ValueError("Windows installer requires packaging/icons/youtfast.ico and LICENSE")
+        raise ValueError("Windows installer requires packaging/icons/oddeinr.ico and LICENSE")
     install_files, uninstall_files = render_file_directives(bundle_dir)
     replacements = {
         "@OUT_FILE@": nsis_quote(str(out_file)),

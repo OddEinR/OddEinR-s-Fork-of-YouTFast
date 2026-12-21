@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Regenerates the platform icons from packaging/icons/*.svg.
 
-youtfast.ico is embedded in the Windows executable (crates/youtfast/build.rs) and
+oddeinr.ico is embedded in the Windows executable (crates/youtfast/build.rs) and
 youtfast.icns in the macOS bundle (packaging/bundle.py). Both carry PNG
 images; below 40 pixels they draw the flat mark, as the window icon does
 (`SMALL_BELOW` in crates/youtfast/src/main.rs). Needs rsvg-convert. Run it after changing
@@ -49,7 +49,7 @@ def icns(images):
 
 def main():
     pngs = {size: render(size) for size in {*ICO_SIZES, *(size for _, size in ICNS_TYPES)}}
-    (ICONS / "youtfast.ico").write_bytes(ico([(size, pngs[size]) for size in ICO_SIZES]))
+    (ICONS / "oddeinr.ico").write_bytes(ico([(size, pngs[size]) for size in ICO_SIZES]))
     (ICONS / "youtfast.icns").write_bytes(icns([(kind, pngs[size]) for kind, size in ICNS_TYPES]))
 
 

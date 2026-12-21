@@ -75,7 +75,7 @@ pub fn launch(request: &str) -> Launch {
     let commands = Queue::default();
     let wake = Arc::new(OnceLock::<egui::Context>::new());
     let (queue, waker) = (Arc::clone(&commands), Arc::clone(&wake));
-    match Slot::new("youtfast").claim(request, move |request| {
+    match Slot::new("oddeinr").claim(request, move |request| {
         parse(request).map(|remote| {
             queue
                 .lock()
@@ -101,7 +101,7 @@ pub fn launch(request: &str) -> Launch {
 
 /// Sends `request` to the running copy. Fails quietly when none runs.
 pub fn send(request: &str) {
-    match Slot::new("youtfast").send(request) {
+    match Slot::new("oddeinr").send(request) {
         Ok(_) => {}
         Err(error)
             if matches!(

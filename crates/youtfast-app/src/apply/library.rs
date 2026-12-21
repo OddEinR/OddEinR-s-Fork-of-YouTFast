@@ -98,7 +98,7 @@ impl App {
                 self.state.settings.language,
                 "Export library",
             ))
-            .set_file_name("youtfast-library.json")
+            .set_file_name("oddeinr-library.json")
             .add_filter(
                 youtfast_i18n::gettext(self.state.settings.language, "YouTFast library backup"),
                 &["json"],
@@ -116,7 +116,7 @@ impl App {
                 self.state.settings.language,
                 "Export subscriptions",
             ))
-            .set_file_name("youtfast-subscriptions.opml")
+            .set_file_name("oddeinr-subscriptions.opml")
             .add_filter(
                 youtfast_i18n::gettext(self.state.settings.language, "OPML subscriptions"),
                 &["opml", "xml"],

@@ -260,7 +260,7 @@ pub fn card<R>(
     let response = egui::Frame::new()
         .fill(palette.surface)
         .stroke(stroke)
-        .corner_radius(CornerRadius::same(spec.card_radius))
+        .corner_radius(egui::CornerRadius::ZERO)
         .inner_margin(egui::Margin::same(spec.card_margin))
         .show(ui, |ui| {
             ui.set_width(ui.available_width());
@@ -337,7 +337,7 @@ pub fn avatar(ui: &Ui, palette: &Palette, url: Option<&str>, name: &str, rect: R
     match url {
         Some(url) => youtfast_app::images::remote(ui, url)
             .fit_to_exact_size(rect.size())
-            .corner_radius(radius)
+            .corner_radius(egui::CornerRadius::ZERO)
             .paint_at(ui, rect),
         None => {
             ui.painter()

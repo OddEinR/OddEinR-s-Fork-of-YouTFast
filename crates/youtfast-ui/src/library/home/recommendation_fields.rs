@@ -39,7 +39,7 @@ pub(super) fn recommendation_header_toggle(
     };
     let pip_rect = Rect::from_min_size(pos2(rect.left(), rect.center().y - 7.5), vec2(pip_w, 15.0));
     ui.painter()
-        .rect_filled(pip_rect, CornerRadius::same(2), pip_color);
+        .rect_filled(pip_rect, CornerRadius::same(0), pip_color);
     ui.painter().galley(
         pos2(
             rect.left() + pip_w + pip_gap,

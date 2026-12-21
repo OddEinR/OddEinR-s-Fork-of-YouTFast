@@ -8,7 +8,7 @@ use std::path::{Path, PathBuf};
 const MAX_BYTES: u64 = 2 * 1024 * 1024;
 
 pub fn init(filter: &str) -> Result<(), log::SetLoggerError> {
-    let file = directories::ProjectDirs::from("", "", "youtfast").and_then(|dirs| {
+    let file = directories::ProjectDirs::from("", "", "oddeinr").and_then(|dirs| {
         let state = dirs.state_dir().unwrap_or_else(|| dirs.data_local_dir());
         Rotating::open(state.join("logs"), MAX_BYTES).ok()
     });
@@ -206,7 +206,7 @@ impl Rotating {
             use std::os::unix::fs::PermissionsExt;
             std::fs::set_permissions(&dir, std::fs::Permissions::from_mode(0o700))?;
         }
-        let path = dir.join("youtfast.log");
+        let path = dir.join("oddeinr.log");
         regular(&path)?;
         // Windows append handles lack the write access `set_len` needs, so an
         // oversized log is capped through its own handle before appending.
@@ -296,8 +296,8 @@ mod tests {
             log.write_all(b"controlled diagnostic\n").unwrap();
         }
         drop(log);
-        assert!(std::fs::metadata(dir.join("youtfast.log")).unwrap().len() <= 64);
-        assert!(std::fs::metadata(dir.join("youtfast.log.1")).unwrap().len() <= 64);
+        assert!(std::fs::metadata(dir.join("oddeinr.log")).unwrap().len() <= 64);
+        assert!(std::fs::metadata(dir.join("oddeinr.log.1")).unwrap().len() <= 64);
         assert_eq!(std::fs::read_dir(&dir).unwrap().count(), 2);
         std::fs::remove_dir_all(dir).unwrap();
     }
@@ -308,14 +308,14 @@ mod tests {
             .join("target")
             .join(format!("diagnostic-oversized-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
-        std::fs::write(dir.join("youtfast.log"), [b'x'; 200]).unwrap();
+        std::fs::write(dir.join("oddeinr.log"), [b'x'; 200]).unwrap();
         let mut log = Rotating::open(dir.clone(), 64).unwrap();
         assert_eq!(log.length, 64);
         log.write_all(b"next\n").unwrap();
         drop(log);
-        assert_eq!(std::fs::read(dir.join("youtfast.log")).unwrap(), b"next\n");
+        assert_eq!(std::fs::read(dir.join("oddeinr.log")).unwrap(), b"next\n");
         assert_eq!(
-            std::fs::metadata(dir.join("youtfast.log.1")).unwrap().len(),
+            std::fs::metadata(dir.join("oddeinr.log.1")).unwrap().len(),
             64
         );
         std::fs::remove_dir_all(dir).unwrap();
@@ -356,7 +356,7 @@ mod tests {
         );
         logger.flush();
         drop(logger);
-        let content = std::fs::read_to_string(dir.join("youtfast.log")).unwrap();
+        let content = std::fs::read_to_string(dir.join("oddeinr.log")).unwrap();
         assert!(content.contains("image: HTTP access denied"));
         for private in ["synthetic", "private.invalid", "cookie="] {
             assert!(!content.contains(private));
@@ -369,7 +369,7 @@ mod tests {
                 0o700
             );
             assert_eq!(
-                std::fs::metadata(dir.join("youtfast.log"))
+                std::fs::metadata(dir.join("oddeinr.log"))
                     .unwrap()
                     .permissions()
                     .mode()

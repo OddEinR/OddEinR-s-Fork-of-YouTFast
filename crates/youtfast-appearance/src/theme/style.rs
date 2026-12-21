@@ -633,5 +633,5 @@ pub(super) fn set_current_style(ctx: &egui::Context, style: InterfaceStyle) {
 }
 
 /// The corner radius of cards, menus and thumbnails; small for badges.
-pub const RADIUS: u8 = 8;
-pub const RADIUS_SMALL: u8 = 4;
+pub const RADIUS: u8 = 0;
+pub const RADIUS_SMALL: u8 = 0;

@@ -110,7 +110,7 @@ impl Session {
             ("app", "youtube-desktop".into()),
             ("device", "REMOTE_CONTROL".into()),
             ("id", self.id.clone()),
-            ("name", "YouTFast".into()),
+            ("name", "OddEinR".into()),
             ("loungeIdToken", self.token.clone()),
         ];
         let data = fetch(
@@ -133,7 +133,7 @@ impl Session {
             ("app", "youtube-desktop".into()),
             ("device", "REMOTE_CONTROL".into()),
             ("id", self.id.clone()),
-            ("name", "YouTFast".into()),
+            ("name", "OddEinR".into()),
             ("CVER", "1".into()),
             ("RID", self.rid.to_string()),
             ("SID", self.sid.clone()),

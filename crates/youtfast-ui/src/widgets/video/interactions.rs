@@ -74,7 +74,7 @@ pub(crate) fn paint_selection_overlay(
         response.rect.left_top() + vec2(12.0, 12.0),
         vec2(22.0, 22.0),
     );
-    let cb_radius = CornerRadius::same(5);
+    let cb_radius = CornerRadius::same(0);
     if checked {
         ui.painter()
             .rect_filled(cb_rect, cb_radius, state.palette.accent);
@@ -228,7 +228,7 @@ pub fn video_interactions_at(
             circle_fill.gamma_multiply(menu_hover),
         );
     }
-    focus_outline(ui, &menu, CornerRadius::same(15));
+    focus_outline(ui, &menu, CornerRadius::same(0));
     let menu_tint = mix(state.palette.secondary, state.palette.text, menu_hover);
     Icon::More.image(menu_tint, 18.0).paint_at(
         ui,

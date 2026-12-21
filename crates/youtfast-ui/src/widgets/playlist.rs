@@ -44,7 +44,7 @@ pub fn playlist_row(
     if let Some(url) = &playlist.thumbnail {
         youtfast_app::images::remote(ui, url)
             .fit_to_exact_size(size)
-            .corner_radius(radius)
+            .corner_radius(egui::CornerRadius::ZERO)
             .paint_at(ui, thumb_rect);
     }
     let text_x = thumb_rect.right() + 12.0;
@@ -157,7 +157,7 @@ pub fn playlist_card(
     if let Some(url) = &playlist.thumbnail {
         youtfast_app::images::remote(ui, url)
             .fit_to_exact_size(thumb_rect.size())
-            .corner_radius(thumb_radius)
+            .corner_radius(egui::CornerRadius::ZERO)
             .paint_at(ui, thumb_rect);
     } else {
         Icon::Playlists.image(palette.secondary, 28.0).paint_at(

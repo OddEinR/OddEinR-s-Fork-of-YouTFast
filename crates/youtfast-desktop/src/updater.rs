@@ -30,7 +30,7 @@ use serde::{Deserialize, Serialize};
 use youtfast_i18n::{Locale, format as trf, gettext as tr};
 
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const RELEASES_URL: &str = "https://github.com/bcosta19/youtfast/releases";
+pub const RELEASES_URL: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-OddEinR/releases";
 
 pub(super) const ERROR_CHECK: &str = "Could not check for updates. Retry later.";
 pub(super) const ERROR_DOWNLOAD: &str = "Could not download the update. Retry later.";
@@ -108,7 +108,7 @@ impl UpdateKind {
     }
 }
 
-/// How the running YouTFast binary was installed, so updates use the matching
+/// How the running OddEinR binary was installed, so updates use the matching
 /// release asset and replacement strategy without leaving conflicting files.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
@@ -160,15 +160,15 @@ impl InstallMethod {
     pub fn manual_update_command(self) -> Option<&'static str> {
         match self {
             Self::Flatpak => {
-                Some("curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method flatpak")
+                Some("curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh -s -- --method flatpak")
             }
             Self::ArchPacman => {
-                Some("curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method arch")
+                Some("curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh -s -- --method arch")
             }
             Self::LinuxNative => {
-                Some("curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method native")
+                Some("curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh -s -- --method native")
             }
-            Self::WindowsSetup => Some("irm https://youtfast.pages.dev/install.ps1 | iex"),
+            Self::WindowsSetup => Some("irm https://oddeinrYT.pages.dev/install.ps1 | iex"),
             Self::WindowsPortable | Self::MacosBundle | Self::ManualOnly => None,
         }
     }
@@ -260,7 +260,7 @@ pub fn notify_update_text(
         (
             trf(
                 language,
-                "YouTFast updated to v{version}",
+                "OddEinR updated to v{version}",
                 &[("version", version)],
             ),
             tr(
@@ -273,7 +273,7 @@ pub fn notify_update_text(
         (
             trf(
                 language,
-                "New major version: YouTFast v{version}",
+                "New major version: OddEinR v{version}",
                 &[("version", version)],
             ),
             tr(
@@ -286,7 +286,7 @@ pub fn notify_update_text(
         (
             trf(
                 language,
-                "YouTFast v{version} is available",
+                "OddEinR v{version} is available",
                 &[("version", version)],
             ),
             tr(

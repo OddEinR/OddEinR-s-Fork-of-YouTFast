@@ -72,7 +72,7 @@ pub(super) fn sidebar(ui: &mut egui::Ui, state: &State, actions: &mut Vec<Action
                 let card = Frame::new()
                     .fill(palette.panel)
                     .stroke(Stroke::new(1.0, widgets::hairline_color(palette)))
-                    .corner_radius(CornerRadius::same(spec.sidebar_radius))
+                    .corner_radius(egui::CornerRadius::ZERO)
                     .inner_margin(Margin::symmetric(10, 10))
                     .show(ui, |ui| {
                         ui.set_min_size(ui.available_size());

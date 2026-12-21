@@ -60,7 +60,7 @@ pub(super) fn shorts(
     let mut metadata = ui.new_child(egui::UiBuilder::new().max_rect(meta));
     Frame::new()
         .fill(Color32::from_black_alpha(120))
-        .corner_radius(8)
+        .corner_radius(egui::CornerRadius::ZERO)
         .inner_margin(8)
         .show(&mut metadata, |ui| {
             let title = state

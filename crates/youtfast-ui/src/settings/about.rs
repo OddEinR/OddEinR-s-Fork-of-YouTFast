@@ -259,7 +259,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                 let inner = widgets::on_card(palette);
                 egui::Frame::new()
                     .fill(inner.surface)
-                    .corner_radius(CornerRadius::same(theme::RADIUS_SMALL))
+                    .corner_radius(egui::CornerRadius::ZERO)
                     .inner_margin(egui::Margin::same(12))
                     .show(ui, |ui| {
                         ui.set_width(ui.available_width());

@@ -103,7 +103,7 @@ class BundleTests(unittest.TestCase):
         spec = importlib.util.spec_from_file_location("icons", ROOT / "tools/icons.py")
         icons = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(icons)
-        ico = (ROOT / "packaging/icons/youtfast.ico").read_bytes()
+        ico = (ROOT / "packaging/icons/oddeinr.ico").read_bytes()
         reserved, kind, count = struct.unpack_from("<HHH", ico)
         self.assertEqual((reserved, kind, count), (0, 1, len(icons.ICO_SIZES)))
         sizes = [struct.unpack_from("<B", ico, 6 + 16 * index)[0] or 256 for index in range(count)]

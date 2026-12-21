@@ -586,7 +586,7 @@ pub fn show(ui: &mut Ui, uri: &str, bytes: Arc<[u8]>, rect: Rect, locale: Locale
         ui.put(
             target,
             egui::Image::new(texture)
-                .corner_radius(8)
+                .corner_radius(egui::CornerRadius::ZERO)
                 .alt_text(tr(locale, "Comment animation")),
         );
         let controls = Rect::from_min_max(egui::pos2(rect.left(), rect.bottom() - 24.0), rect.max);

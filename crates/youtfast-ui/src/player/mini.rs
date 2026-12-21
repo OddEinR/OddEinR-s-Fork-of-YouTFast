@@ -56,7 +56,7 @@ pub fn mini(
     let position = ctx.content_rect().right_bottom() - vec2(width + 20.0, height + 20.0);
     let frame = egui::Frame::new()
         .fill(Color32::BLACK)
-        .corner_radius(CornerRadius::same(spec.mini_radius))
+        .corner_radius(egui::CornerRadius::ZERO)
         .inner_margin(egui::Margin::same(spec.mini_frame_pad))
         .shadow(egui::Shadow {
             offset: [0, 8],

@@ -8,7 +8,7 @@
 
 use std::process::Command;
 
-const NEW_ISSUE: &str = "https://github.com/bcosta19/youtfast/issues/new";
+const NEW_ISSUE: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/new";
 const TITLE: &str = "System interface font could not be loaded";
 /// No field is longer than this, whatever a tool printed.
 const FIELD_LIMIT: usize = 200;
@@ -175,7 +175,7 @@ mod tests {
     #[test]
     fn the_url_opens_the_new_issue_form_of_this_project() {
         let url = report().issue_url();
-        assert!(url.starts_with("https://github.com/bcosta19/youtfast/issues/new?"));
+        assert!(url.starts_with("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/new?"));
         let pairs = query(&url);
         assert_eq!(pairs["title"], TITLE);
         assert_eq!(pairs.len(), 2);

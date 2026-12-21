@@ -101,7 +101,7 @@ pub fn show(ui: &mut Ui, state: &State, channel: &Channel, actions: &mut Vec<Act
                     }
                     image
                         .fit_to_exact_size(rect.size())
-                        .corner_radius(egui::CornerRadius::same(theme::RADIUS))
+                        .corner_radius(egui::CornerRadius::ZERO)
                         .paint_at(ui, rect);
                     ui.add_space(16.0);
                 }
@@ -278,7 +278,7 @@ fn tab_bar(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                 );
                 ui.painter().rect_filled(underline, 1.0, palette.text);
             }
-            widgets::focus_outline(ui, &response, egui::CornerRadius::same(4));
+            widgets::focus_outline(ui, &response, egui::CornerRadius::same(0));
             if response.clicked() {
                 actions.push(Action::SetChannelTab(tab));
             }

@@ -273,9 +273,9 @@ impl App {
                         });
                     }
                     self.state.notice = Some(if release.kind.is_major() {
-                        "A new major version of YouTFast is available.".to_owned()
+                        "A new major version of OddEinR is available.".to_owned()
                     } else {
-                        "A new version of YouTFast is available.".to_owned()
+                        "A new version of OddEinR is available.".to_owned()
                     });
                     self.state.update = UpdateState::Available(release);
                 }
@@ -283,7 +283,7 @@ impl App {
             Ok(None) => {
                 self.state.update = UpdateState::UpToDate;
                 if manual {
-                    self.state.notice = Some("YouTFast is up to date.".to_owned());
+                    self.state.notice = Some("OddEinR is up to date.".to_owned());
                 }
             }
             Err(error) => {
@@ -324,9 +324,9 @@ impl App {
                     });
                 }
                 self.state.notice = Some(if pending_apply_on_exit {
-                    "Update ready. Restart YouTFast to finish installing.".to_owned()
+                    "Update ready. Restart OddEinR to finish installing.".to_owned()
                 } else {
-                    "Update installed. Restart YouTFast to use the new version.".to_owned()
+                    "Update installed. Restart OddEinR to use the new version.".to_owned()
                 });
                 self.state.update = UpdateState::Installed {
                     version: release.version,

@@ -57,7 +57,7 @@ if ($Mode -eq 'setup') {
         $newItems = @(Get-ChildItem -LiteralPath $SourcePath -Force)
         $effectiveExeName = Split-Path -Leaf $TargetExe
         $newNames = @($newItems | ForEach-Object {
-            if ($_.Name -eq 'youtfast.exe') { $effectiveExeName } else { $_.Name }
+            if ($_.Name -eq 'oddeinr.exe') { $effectiveExeName } else { $_.Name }
         })
         $replaceNames = @($oldLibraries) + @($newNames) + @(
             'native-dependencies.json', 'native-dependencies.txt', 'native-licenses'
@@ -70,7 +70,7 @@ if ($Mode -eq 'setup') {
             }
         }
         foreach ($item in $newItems) {
-            if ($item.Name -eq 'youtfast.exe') {
+            if ($item.Name -eq 'oddeinr.exe') {
                 $dest = Join-Path $TargetDir $effectiveExeName
             } else {
                 $dest = Join-Path $TargetDir $item.Name
@@ -219,8 +219,8 @@ pub(super) fn replace_macos_bundle(new_app: &Path, resolved_exe: &Path) -> Resul
         std::process::id(),
         APP_SWAPS.fetch_add(1, Ordering::Relaxed)
     );
-    let staged_app = apps_dir.join(format!(".YouTFast.app.new-{suffix}"));
-    let backup_app = apps_dir.join(format!(".YouTFast.app.old-{suffix}"));
+    let staged_app = apps_dir.join(format!(".OddEinR.app.new-{suffix}"));
+    let backup_app = apps_dir.join(format!(".OddEinR.app.old-{suffix}"));
     let _ = std::fs::remove_dir_all(&staged_app);
     let _ = std::fs::remove_dir_all(&backup_app);
     let copied = if cfg!(target_os = "macos") {
@@ -346,7 +346,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&root);
         let target = root.join("install");
         std::fs::create_dir_all(&target).unwrap();
-        std::fs::write(target.join("renamed-youtfast.exe"), b"old exe").unwrap();
+        std::fs::write(target.join("renamed-oddeinr.exe"), b"old exe").unwrap();
         std::fs::write(target.join("owned-old.dll"), b"old package dll").unwrap();
         std::fs::write(target.join("user-tool.dll"), b"user dll").unwrap();
         std::fs::write(
@@ -359,7 +359,7 @@ mod tests {
             let staging = root.join(name);
             let source = staging.join("bundle");
             std::fs::create_dir_all(&source).unwrap();
-            std::fs::write(source.join("youtfast.exe"), b"new exe").unwrap();
+            std::fs::write(source.join("oddeinr.exe"), b"new exe").unwrap();
             std::fs::write(source.join("owned-new.dll"), b"new package dll").unwrap();
             std::fs::write(
                 source.join("native-dependencies.json"),
@@ -388,7 +388,7 @@ mod tests {
                 target.to_string_lossy().into_owned(),
                 "-TargetExe".to_owned(),
                 target
-                    .join("renamed-youtfast.exe")
+                    .join("renamed-oddeinr.exe")
                     .to_string_lossy()
                     .into_owned(),
                 "-StagingDir".to_owned(),
@@ -405,7 +405,7 @@ mod tests {
 
         assert!(apply_bundle("stage-with-manifest", true));
         assert_eq!(
-            std::fs::read(target.join("renamed-youtfast.exe")).unwrap(),
+            std::fs::read(target.join("renamed-oddeinr.exe")).unwrap(),
             b"new exe"
         );
         assert!(!target.join("owned-old.dll").exists());
@@ -416,14 +416,14 @@ mod tests {
 
         assert!(apply_bundle("stage-legacy", false));
         assert_eq!(
-            std::fs::read(target.join("renamed-youtfast.exe")).unwrap(),
+            std::fs::read(target.join("renamed-oddeinr.exe")).unwrap(),
             b"new exe"
         );
         assert_eq!(
             std::fs::read(target.join("legacy.dll")).unwrap(),
             b"legacy package or user dll"
         );
-        assert!(!target.join("youtfast.exe").exists());
+        assert!(!target.join("oddeinr.exe").exists());
         let _ = std::fs::remove_dir_all(&root);
     }
 
@@ -443,7 +443,7 @@ mod tests {
             &setup_src,
             "youtfast-v0.8.2-x86_64-windows-setup.exe",
             "0.8.2",
-            &win_dir.join("youtfast.exe"),
+            &win_dir.join("oddeinr.exe"),
             &cache,
         )
         .unwrap();
@@ -454,16 +454,16 @@ mod tests {
         // Windows portable staging copies the full DLL/exe bundle without touching live target_dir yet.
         let bundle_src = root.join("portable-bundle");
         std::fs::create_dir_all(bundle_src.join("native-licenses")).unwrap();
-        std::fs::write(bundle_src.join("youtfast.exe"), b"new-exe").unwrap();
+        std::fs::write(bundle_src.join("oddeinr.exe"), b"new-exe").unwrap();
         std::fs::write(bundle_src.join("libmpv-2.dll"), b"new-dll").unwrap();
         std::fs::write(bundle_src.join("native-licenses/LICENSE"), b"gpl").unwrap();
         let win_portable_dir = root.join("win-portable");
         std::fs::create_dir_all(&win_portable_dir).unwrap();
-        std::fs::write(win_portable_dir.join("youtfast.exe"), b"old-exe").unwrap();
+        std::fs::write(win_portable_dir.join("oddeinr.exe"), b"old-exe").unwrap();
         let pending_portable = stage_windows_portable(
             &bundle_src,
             "0.8.2",
-            &win_portable_dir.join("youtfast.exe"),
+            &win_portable_dir.join("oddeinr.exe"),
             &cache,
         )
         .unwrap();
@@ -473,13 +473,13 @@ mod tests {
             b"new-dll"
         );
         assert_eq!(
-            std::fs::read(win_portable_dir.join("youtfast.exe")).unwrap(),
+            std::fs::read(win_portable_dir.join("oddeinr.exe")).unwrap(),
             b"old-exe"
         );
 
         // macOS bundle replacement swaps the entire .app directory atomically.
         let apps = root.join("Applications");
-        let existing_app = apps.join("YouTFast.app");
+        let existing_app = apps.join("OddEinR.app");
         std::fs::create_dir_all(existing_app.join("Contents/MacOS")).unwrap();
         std::fs::create_dir_all(existing_app.join("Contents/Frameworks")).unwrap();
         std::fs::write(existing_app.join("Contents/MacOS/youtfast"), b"old-bin").unwrap();
@@ -489,7 +489,7 @@ mod tests {
         )
         .unwrap();
 
-        let new_app = root.join("staged/YouTFast.app");
+        let new_app = root.join("staged/OddEinR.app");
         std::fs::create_dir_all(new_app.join("Contents/MacOS")).unwrap();
         std::fs::create_dir_all(new_app.join("Contents/Frameworks")).unwrap();
         std::fs::write(new_app.join("Contents/MacOS/youtfast"), b"new-bin").unwrap();

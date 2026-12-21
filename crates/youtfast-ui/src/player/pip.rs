@@ -58,7 +58,7 @@ pub fn pip(ctx: &egui::Context, state: &State, surface: Option<&VideoSurface>) {
         };
         let frame = Frame::new()
             .fill(Color32::BLACK)
-            .corner_radius(CornerRadius::same(pip_r))
+            .corner_radius(egui::CornerRadius::ZERO)
             .stroke(Stroke::new(1.0, border));
         egui::CentralPanel::default().frame(frame).show(ui, |ui| {
             show_pip_contents(ui, &bridge, &snapshot, surface.as_ref());

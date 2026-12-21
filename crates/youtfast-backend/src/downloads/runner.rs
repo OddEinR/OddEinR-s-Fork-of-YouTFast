@@ -46,10 +46,10 @@ pub(crate) trait DownloadRunner: Send + Sync + 'static {
         tokio::task::spawn_blocking(move || {
             let summary = youtfast_i18n::gettext(language, "Download finished");
             if notify_rust::Notification::new()
-                .appname("YouTFast")
+                .appname("OddEinR")
                 .summary(&summary)
                 .body(&title)
-                .icon("youtfast")
+                .icon("oddeinr")
                 .show()
                 .is_err()
             {

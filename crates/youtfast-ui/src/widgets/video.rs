@@ -153,7 +153,7 @@ pub(crate) fn thumbnail(
     ui.painter().rect_filled(rect, radius, palette.surface);
     video_thumbnail(ui, state, video)
         .fit_to_exact_size(rect.size())
-        .corner_radius(radius)
+        .corner_radius(egui::CornerRadius::ZERO)
         .paint_at(ui, rect);
     let hairline = thumbnail_hairline(palette);
     ui.painter().rect_stroke(

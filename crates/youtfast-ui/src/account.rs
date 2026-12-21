@@ -718,7 +718,7 @@ fn field(
                 Frame::new()
                     .fill(fill)
                     .stroke(stroke)
-                    .corner_radius(CornerRadius::same(RADIUS))
+                    .corner_radius(egui::CornerRadius::ZERO)
                     .inner_margin(Margin::symmetric(12, 8)),
             ),
     )

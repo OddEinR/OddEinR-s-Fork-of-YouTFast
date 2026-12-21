@@ -161,7 +161,7 @@ fn body(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                                 .color(palette.text),
                         )
                         .fill(raised.surface)
-                        .corner_radius(egui::CornerRadius::same(13))
+                        .corner_radius(egui::CornerRadius::ZERO)
                         .min_size(egui::vec2(0.0, 26.0));
                         if ui.add(btn).clicked() {
                             actions.push(Action::Cast(CastAction::Control(control)));
@@ -185,7 +185,7 @@ fn body(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                             .color(palette.window),
                     )
                     .fill(palette.text)
-                    .corner_radius(egui::CornerRadius::same(14))
+                    .corner_radius(egui::CornerRadius::ZERO)
                     .min_size(egui::vec2(0.0, 28.0));
                     if ui.add(stop).clicked() {
                         actions.push(Action::Cast(CastAction::Control(Control::Stop)));
@@ -196,7 +196,7 @@ fn body(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Action>) {
                             .color(palette.text),
                     )
                     .fill(raised.surface)
-                    .corner_radius(egui::CornerRadius::same(14))
+                    .corner_radius(egui::CornerRadius::ZERO)
                     .min_size(egui::vec2(0.0, 28.0));
                     if ui.add(disconnect).clicked() {
                         actions.push(Action::Cast(CastAction::Disconnect));

@@ -501,7 +501,7 @@ pub fn player(
         // A live stream has no timeline to seek in: the bar is full.
         let track = Rect::from_center_size(bar.center(), vec2(bar.width(), 3.0));
         ui.painter()
-            .rect_filled(track, CornerRadius::same(1), state.palette.accent);
+            .rect_filled(track, CornerRadius::same(0), state.palette.accent);
     } else {
         controls::seek_bar(ui, bar, state, status, actions);
     }

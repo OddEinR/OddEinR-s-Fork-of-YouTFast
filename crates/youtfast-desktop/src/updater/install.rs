@@ -237,7 +237,7 @@ fn apply_verified_download(
         InstallMethod::MacosBundle => {
             extract_zip(archive_path, staging, true)?;
             let stem = asset_name.trim_end_matches(".zip");
-            let macos_app = staging.join(stem).join("YouTFast.app");
+            let macos_app = staging.join(stem).join("OddEinR.app");
             let macos_bin = macos_app.join("Contents/MacOS/youtfast");
             if !macos_bin.is_file() {
                 return Err(ERROR_INSTALL.to_owned());
@@ -255,7 +255,7 @@ fn apply_verified_download(
             extract_zip(archive_path, staging, false)?;
             let stem = asset_name.trim_end_matches(".zip");
             let bundle_root = staging.join(stem);
-            let staged_exe = bundle_root.join("youtfast.exe");
+            let staged_exe = bundle_root.join("oddeinr.exe");
             if !staged_exe.is_file() {
                 return Err(ERROR_INSTALL.to_owned());
             }

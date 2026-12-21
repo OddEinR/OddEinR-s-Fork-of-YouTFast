@@ -23,6 +23,7 @@ youtfast-mpv.workspace = true
 youtfast-storage.workspace = true
 youtfast-youtube.workspace = true
 egui.workspace = true
+image.workspace = true
 fastframe-scroll.workspace = true
 fastframe-theme.workspace = true
 jiff.workspace = true

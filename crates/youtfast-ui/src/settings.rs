@@ -232,7 +232,7 @@ fn group_index(ui: &mut Ui, state: &State, current: usize) -> Option<usize> {
         vec2(3.0, INDEX_ROW - 16.0),
     );
     ui.painter()
-        .rect_filled(bar, CornerRadius::same(2), palette.accent);
+        .rect_filled(bar, CornerRadius::same(0), palette.accent);
     chosen
 }
 

@@ -162,23 +162,6 @@ executable on `PATH`. The button beside Audio only in the player, or in the top
 bar, opens the TV picker and remote. A TV can also be found by its local IP. See
 [TV casting](docs/user-guide.md#cast-to-tv) for setup, supported targets and limits.
 
-## Help wanted
-
-OER-YT gets better with every bug report, test run and pull request, and you
-do not need to know Rust to help:
-
-- **Try it and tell us what breaks.** Especially on Windows and macOS, which
-  have only been tested by CI so far. Steps to reproduce help the most.
-- **Pick an issue.** Look for
-  [good first issues](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/labels/good%20first%20issue)
-  and [help wanted](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/labels/help%20wanted).
-- **Translate.** English, Brazilian Portuguese, Spanish, French, German, and Italian exist; more languages are welcome.
-- **Package it.** Winget, Homebrew tap and distribution packaging help is welcome.
-- **Measure it.** Run the [benchmarks](docs/benchmarks.md) on your machine.
-
-Start with [CONTRIBUTING.md](CONTRIBUTING.md); questions in issues are welcome.
-
-## Guides and project status
 
 | You want to… | Read |
 |---|---|

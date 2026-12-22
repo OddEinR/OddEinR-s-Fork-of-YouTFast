@@ -28,7 +28,7 @@ VIAddVersionKey "LegalCopyright" "GPL-3.0-only"
 !define MUI_ABORTWARNING
 !define MUI_ICON "@ICON_FILE@"
 !define MUI_UNICON "@ICON_FILE@"
-!define MUI_FINISHPAGE_RUN "$INSTDIR\youtfast.exe"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\oddeinr.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Launch OER-YT"
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchOER-YT
 
@@ -58,7 +58,7 @@ FunctionEnd
 ; installer keeps the PATH it started with, from before winget added yt-dlp
 ; and Deno, and the app's playback cannot start yt-dlp without them.
 Function LaunchOER-YT
-  Exec '"$WINDIR\explorer.exe" "$INSTDIR\youtfast.exe"'
+  Exec '"$WINDIR\explorer.exe" "$INSTDIR\oddeinr.exe"'
 FunctionEnd
 
 Section "OER-YT (required)" SecCore
@@ -70,7 +70,7 @@ Section "OER-YT (required)" SecCore
   WriteUninstaller "$INSTDIR\Uninstall.exe"
 
   CreateDirectory "$SMPROGRAMS\OER-YT"
-  CreateShortcut "$SMPROGRAMS\OER-YT\OER-YT.lnk" "$INSTDIR\youtfast.exe" "" "$INSTDIR\youtfast.exe" 0
+  CreateShortcut "$SMPROGRAMS\OER-YT\OER-YT.lnk" "$INSTDIR\oddeinr.exe" "" "$INSTDIR\oddeinr.exe" 0
   CreateShortcut "$SMPROGRAMS\OER-YT\Uninstall OER-YT.lnk" "$INSTDIR\Uninstall.exe" "" "$INSTDIR\Uninstall.exe" 0
 
   WriteRegStr HKCU "Software\OER-YT" "InstallDir" "$INSTDIR"
@@ -78,7 +78,7 @@ Section "OER-YT (required)" SecCore
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "@VERSION@"
   WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "OddEinR"
   WriteRegStr HKCU "${UNINST_KEY}" "URLInfoAbout" "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
-  WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\youtfast.exe"
+  WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\oddeinr.exe"
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'
   WriteRegStr HKCU "${UNINST_KEY}" "QuietUninstallString" '"$INSTDIR\Uninstall.exe" /S'
@@ -87,7 +87,7 @@ Section "OER-YT (required)" SecCore
 SectionEnd
 
 Section "Desktop shortcut" SecDesktop
-  CreateShortcut "$DESKTOP\OER-YT.lnk" "$INSTDIR\youtfast.exe" "" "$INSTDIR\youtfast.exe" 0
+  CreateShortcut "$DESKTOP\OER-YT.lnk" "$INSTDIR\oddeinr.exe" "" "$INSTDIR\oddeinr.exe" 0
 SectionEnd
 
 Section "Install playback tools (yt-dlp & Deno)" SecDeps

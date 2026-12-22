@@ -2,7 +2,7 @@
 use super::Command;
 
 const HELP: &str = "Usage: oddeinr [--verbose] [--] [OPEN]
-       youtfast reload-themes
+       oddeinr reload-themes
 
   OPEN           A YouTube link or search text
   reload-themes  Refresh the running application's palettes
@@ -28,7 +28,7 @@ impl Cli {
         match Self::args(std::env::args_os().skip(1)) {
             Ok(cli) => return cli,
             Err(Output::Help) => println!("{}\n\n{HELP}", env!("CARGO_PKG_DESCRIPTION")),
-            Err(Output::Version) => println!("youtfast {}", env!("CARGO_PKG_VERSION")),
+            Err(Output::Version) => println!("oddeinr {}", env!("CARGO_PKG_VERSION")),
             Err(Output::Invalid) => {
                 eprintln!("Invalid arguments.\n{HELP}");
                 std::process::exit(2)

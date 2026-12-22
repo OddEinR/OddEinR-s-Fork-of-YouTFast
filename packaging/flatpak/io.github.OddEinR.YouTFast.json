@@ -3,7 +3,7 @@
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "25.08",
   "sdk": "org.freedesktop.Sdk",
-  "command": "youtfast",
+  "command": "oddeinr",
   "finish-args": [
     "--socket=wayland",
     "--socket=fallback-x11",
@@ -12,7 +12,7 @@
     "--socket=pulseaudio",
     "--share=network",
     "--talk-name=org.freedesktop.secrets",
-    "--own-name=org.mpris.MediaPlayer2.youtfast",
+    "--own-name=org.mpris.MediaPlayer2.oddeinr",
     "--filesystem=xdg-videos/OER-YT:create"
   ],
   "cleanup": [
@@ -191,20 +191,20 @@
       ]
     },
     {
-      "name": "youtfast",
+      "name": "oddeinr",
       "buildsystem": "simple",
       "build-commands": [
-        "install -Dm755 youtfast /app/bin/youtfast",
-        "install -Dm644 packaging/applications/youtfast.desktop /app/share/applications/io.github.OddEinR.YouTFast.desktop",
+        "install -Dm755 oddeinr /app/bin/oddeinr",
+        "install -Dm644 packaging/applications/oddeinr.desktop /app/share/applications/io.github.OddEinR.YouTFast.desktop",
         "sed -i 's/^Icon=.*/Icon=io.github.OddEinR.YouTFast/' /app/share/applications/io.github.OddEinR.YouTFast.desktop",
-        "install -Dm644 packaging/icons/youtfast.svg /app/share/icons/hicolor/scalable/apps/io.github.OddEinR.YouTFast.svg",
+        "install -Dm644 packaging/icons/oddeinr.svg /app/share/icons/hicolor/scalable/apps/io.github.OddEinR.YouTFast.svg",
         "install -Dm644 packaging/flatpak/io.github.OddEinR.YouTFast.metainfo.xml /app/share/metainfo/io.github.OddEinR.YouTFast.metainfo.xml",
-        "install -Dm644 LICENSE /app/share/licenses/youtfast/LICENSE",
-        "install -Dm644 assets/icons/LICENSE.txt /app/share/licenses/youtfast/icons/LICENSE.txt",
-        "install -Dm644 assets/fonts/NotoEmoji-LICENSE.txt /app/share/licenses/youtfast/fonts/NotoEmoji-LICENSE.txt",
-        "install -Dm644 assets/fonts/NotoFallback-LICENSE.txt /app/share/licenses/youtfast/fonts/NotoFallback-LICENSE.txt",
-        "install -Dm644 assets/fonts/OpenMoji-LICENSE.txt /app/share/licenses/youtfast/fonts/OpenMoji-LICENSE.txt",
-        "install -Dm644 THIRD_PARTY_NOTICES.md /app/share/licenses/youtfast/THIRD_PARTY_NOTICES.md"
+        "install -Dm644 LICENSE /app/share/licenses/oddeinr/LICENSE",
+        "install -Dm644 assets/icons/LICENSE.txt /app/share/licenses/oddeinr/icons/LICENSE.txt",
+        "install -Dm644 assets/fonts/NotoEmoji-LICENSE.txt /app/share/licenses/oddeinr/fonts/NotoEmoji-LICENSE.txt",
+        "install -Dm644 assets/fonts/NotoFallback-LICENSE.txt /app/share/licenses/oddeinr/fonts/NotoFallback-LICENSE.txt",
+        "install -Dm644 assets/fonts/OpenMoji-LICENSE.txt /app/share/licenses/oddeinr/fonts/OpenMoji-LICENSE.txt",
+        "install -Dm644 THIRD_PARTY_NOTICES.md /app/share/licenses/oddeinr/THIRD_PARTY_NOTICES.md"
       ],
       "sources": [
         {

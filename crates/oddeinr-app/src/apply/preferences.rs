@@ -41,8 +41,7 @@ impl App {
     }
 
     pub(super) fn install_update(&mut self, ctx: &egui::Context) {
-        if let oddeinr_desktop::updater::UpdateState::Available(release) =
-            self.state.update.clone()
+        if let oddeinr_desktop::updater::UpdateState::Available(release) = self.state.update.clone()
         {
             if release.can_self_update() {
                 self.state.update =

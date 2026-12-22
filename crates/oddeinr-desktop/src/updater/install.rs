@@ -221,7 +221,7 @@ fn apply_verified_download(
         InstallMethod::LinuxNative => {
             extract_tar_gz(archive_path, staging)?;
             let stem = asset_name.trim_end_matches(".tar.gz");
-            let extracted_bin = staging.join(stem).join("youtfast");
+            let extracted_bin = staging.join(stem).join("oddeinr");
             if !extracted_bin.is_file() {
                 return Err(ERROR_INSTALL.to_owned());
             }
@@ -238,7 +238,7 @@ fn apply_verified_download(
             extract_zip(archive_path, staging, true)?;
             let stem = asset_name.trim_end_matches(".zip");
             let macos_app = staging.join(stem).join("OddEinR.app");
-            let macos_bin = macos_app.join("Contents/MacOS/youtfast");
+            let macos_bin = macos_app.join("Contents/MacOS/oddeinr");
             if !macos_bin.is_file() {
                 return Err(ERROR_INSTALL.to_owned());
             }
@@ -311,7 +311,7 @@ pub(super) fn verify_extracted_binary(bin: &Path, expected_version: &str) -> Res
     }
     let stdout = String::from_utf8_lossy(&output.stdout);
     let trimmed = stdout.trim();
-    if trimmed == format!("youtfast {expected_version}") {
+    if trimmed == format!("oddeinr {expected_version}") {
         Ok(())
     } else {
         Err(ERROR_INCOMPATIBLE.to_owned())
@@ -397,7 +397,7 @@ fn install_arch_package(pkg_path: &Path, expected_version: &str) -> Result<(), S
         return Err(ERROR_INTEGRITY.to_owned());
     }
     let meta = String::from_utf8_lossy(&inspect.stdout);
-    let expected_prefix = format!("youtfast {expected_version}-");
+    let expected_prefix = format!("oddeinr {expected_version}-");
     if !meta.trim().starts_with(&expected_prefix) {
         return Err(ERROR_INTEGRITY.to_owned());
     }
@@ -509,7 +509,7 @@ fn prepare_adjacent_file(source: &Path, destination: &Path) -> std::io::Result<P
         .parent()
         .ok_or_else(|| std::io::Error::other("missing parent directory"))?;
     let tmp = parent.join(format!(
-        ".youtfast-update-{}-{}.tmp",
+        ".oddeinr-update-{}-{}.tmp",
         std::process::id(),
         UPDATES.fetch_add(1, Ordering::Relaxed)
     ));

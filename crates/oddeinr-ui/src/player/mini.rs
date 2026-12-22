@@ -127,8 +127,11 @@ pub fn mini(
                         vec2(size + 12.0, size + 12.0),
                     ))
                 };
-                over.painter()
-                    .rect_filled(egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(48.0)), CornerRadius::ZERO, Color32::from_black_alpha(145));
+                over.painter().rect_filled(
+                    egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(48.0)),
+                    CornerRadius::ZERO,
+                    Color32::from_black_alpha(145),
+                );
                 let (icon, hint) = if status.paused {
                     (Icon::Play, tr(locale, "Play"))
                 } else {
@@ -375,7 +378,7 @@ mod tests {
     }
 
     #[test]
-    fn mini_player_is_a_frameless_rounded_video_box() {
+    fn mini_player_is_a_frameless_sharp_video_box() {
         fn has_text(shape: &egui::Shape) -> bool {
             match shape {
                 egui::Shape::Text(_) => true,
@@ -422,6 +425,6 @@ mod tests {
         }
         assert!(!mini_shapes.is_empty());
         assert!(mini_shapes.iter().all(|shape| !has_text(shape)));
-        assert!(mini_shapes.iter().any(has_rounded_rect));
+        assert!(!mini_shapes.iter().any(has_rounded_rect));
     }
 }

@@ -1,8 +1,8 @@
 //! The sidebar of views and subscribed channels.
 
 use super::{
-    AccountState, Action, CornerRadius, Cow, Frame, Icon, Margin, RichText, SidebarButton, State,
-    Stroke, View, results, theme, tr, widgets,
+    AccountState, Action, Cow, Frame, Icon, Margin, RichText, SidebarButton, State, Stroke, View,
+    results, theme, tr, widgets,
 };
 
 /// The sidebar: the `OddEinR` wordmark and the collapse toggle, the

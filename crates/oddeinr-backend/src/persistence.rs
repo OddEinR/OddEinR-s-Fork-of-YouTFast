@@ -1,10 +1,10 @@
 //! Serial writes, synchronous reservations and final saves share each file's gate.
 
 use crate::{Backend, Context, Event};
+use oddeinr_storage::{downloads::Downloads, library::Library, paths::Dirs, settings::Settings};
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tokio::sync::watch;
-use oddeinr_storage::{downloads::Downloads, library::Library, paths::Dirs, settings::Settings};
 
 #[derive(Default)]
 pub(super) struct SaveGate(std::sync::Mutex<bool>);

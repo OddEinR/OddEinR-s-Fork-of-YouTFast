@@ -32,7 +32,11 @@ pub fn icon_button_lazy(ui: &mut Ui, icon: Icon, size: f32, hint: impl Fn() -> S
         egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label)
     });
     if response.has_focus() {
-        ui.painter().rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.5, ui.visuals().selection.stroke.color), egui::StrokeKind::Inside,
+        ui.painter().rect_stroke(
+            rect,
+            CornerRadius::ZERO,
+            Stroke::new(1.5, ui.visuals().selection.stroke.color),
+            egui::StrokeKind::Inside,
         );
     }
     if response.hovered() {

@@ -1,8 +1,8 @@
 use super::*;
 use crate::{Command, test_support};
+use oddeinr_storage::library::Library;
 use std::sync::{Arc, mpsc};
 use std::time::Duration;
-use oddeinr_storage::library::Library;
 
 #[test]
 fn restore_distinguishes_rejected_sessions_from_network_failures() {

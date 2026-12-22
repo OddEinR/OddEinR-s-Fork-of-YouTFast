@@ -24,18 +24,18 @@ def render_flathub(version: str, source_sha256: str, root: Path = ROOT, source_u
     manifest["build-options"] = {
         "append-path": "/usr/lib/sdk/rust-stable/bin",
         "env": {
-            "CARGO_HOME": "/run/build/youtfast/cargo",
+            "CARGO_HOME": "/run/build/oddeinr/cargo",
         },
     }
     url = source_url or (
         f"https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{version}/"
-        f"youtfast-v{version}-source-with-dependencies.tar.gz"
+        f"oddeinr-v{version}-source-with-dependencies.tar.gz"
     )
     for module in manifest["modules"]:
-        if module["name"] == "youtfast":
+        if module["name"] == "oddeinr":
             module["build-commands"] = [
                 "cargo build --release --locked --offline",
-                "install -Dm755 target/release/youtfast /app/bin/youtfast",
+                "install -Dm755 target/release/oddeinr /app/bin/oddeinr",
                 *module["build-commands"][1:],
             ]
             module["sources"] = [
@@ -47,7 +47,7 @@ def render_flathub(version: str, source_sha256: str, root: Path = ROOT, source_u
             ]
             break
     else:
-        raise ValueError("youtfast module not found in Flatpak manifest")
+        raise ValueError("oddeinr module not found in Flatpak manifest")
     return manifest
 
 
@@ -57,7 +57,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
         raise ValueError("Windows installer SHA-256 must be 64 hex characters")
     url = installer_url or (
         f"https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{version}/"
-        f"youtfast-v{version}-x86_64-windows-setup.exe"
+        f"oddeinr-v{version}-x86_64-windows-setup.exe"
     )
     upper_sha = windows_sha256.upper()
     version_yaml = (
@@ -103,7 +103,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
         f"LicenseUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/blob/v{version}/LICENSE\n"
         "ShortDescription: Unofficial native desktop client for YouTube built with Rust, egui, and libmpv\n"
         "Description: OER-YT is an independent, unofficial desktop client for YouTube built with Rust, egui, and libmpv with local library persistence and privacy guards. Not affiliated with YouTube or Google.\n"
-        "Moniker: youtfast\n"
+        "Moniker: oddeinr\n"
         "Tags:\n"
         "  - youtube\n"
         "  - video\n"
@@ -126,10 +126,10 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
         raise ValueError("macOS archive SHA-256 must be 64 hex characters")
     url = archive_url or (
         "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/"
-        "v#{version}/youtfast-v#{version}-aarch64-apple-darwin.zip"
+        "v#{version}/oddeinr-v#{version}-aarch64-apple-darwin.zip"
     )
     return (
-        'cask "youtfast" do\n'
+        'cask "oddeinr" do\n'
         f'  version "{version}"\n'
         f'  sha256 "{macos_sha256.lower()}"\n'
         "\n"
@@ -143,8 +143,8 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
         '  depends_on formula: "deno"\n'
         '  depends_on formula: "yt-dlp"\n'
         "\n"
-        '  app "youtfast-v#{version}-aarch64-apple-darwin/OER-YT.app"\n'
-        '  binary "#{appdir}/OER-YT.app/Contents/MacOS/youtfast"\n'
+        '  app "oddeinr-v#{version}-aarch64-apple-darwin/OER-YT.app"\n'
+        '  binary "#{appdir}/OER-YT.app/Contents/MacOS/oddeinr"\n'
         "\n"
         "  postflight do\n"
         '    system_command "/usr/bin/xattr",\n'
@@ -161,9 +161,9 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
 
 def build_channels(dist: Path, output: Path, root: Path = ROOT) -> Path:
     current = check(root)
-    source_archive = dist / f"youtfast-v{current}-source-with-dependencies.tar.gz"
-    windows_setup = dist / f"youtfast-v{current}-x86_64-windows-setup.exe"
-    macos_archive = dist / f"youtfast-v{current}-aarch64-apple-darwin.zip"
+    source_archive = dist / f"oddeinr-v{current}-source-with-dependencies.tar.gz"
+    windows_setup = dist / f"oddeinr-v{current}-x86_64-windows-setup.exe"
+    macos_archive = dist / f"oddeinr-v{current}-aarch64-apple-darwin.zip"
 
     flathub = render_flathub(current, sha256_file(source_archive), root=root)
     winget = render_winget(current, sha256_file(windows_setup))
@@ -180,7 +180,7 @@ def build_channels(dist: Path, output: Path, root: Path = ROOT) -> Path:
     (flathub_dir / f"{APP_ID}.json").write_text(json.dumps(flathub, indent=2) + "\n")
     for filename, content in winget.items():
         (winget_dir / filename).write_text(content)
-    (homebrew_dir / "youtfast.rb").write_text(cask)
+    (homebrew_dir / "oddeinr.rb").write_text(cask)
     return output
 
 
@@ -190,6 +190,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     current = check()
     channels_dir = build_channels(args.dist, args.dist / "channels")
-    bundle_path = args.dist / f"youtfast-v{current}-channels.tar.gz"
+    bundle_path = args.dist / f"oddeinr-v{current}-channels.tar.gz"
     with tarfile.open(bundle_path, "w:gz") as archive:
         archive.add(channels_dir, arcname="channels")

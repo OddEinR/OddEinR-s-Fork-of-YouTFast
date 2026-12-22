@@ -1,11 +1,11 @@
 use super::runner::{RunFuture, ToolsFuture};
 use super::*;
-use std::path::Path;
-use std::sync::atomic::{AtomicUsize, Ordering};
-use tokio::sync::Notify;
 use oddeinr_core::download::DownloadQuality;
 use oddeinr_core::model::Video;
 use oddeinr_youtube::download::DownloadOutput;
+use std::path::Path;
+use std::sync::atomic::{AtomicUsize, Ordering};
+use tokio::sync::Notify;
 
 fn zero_spacing() -> Duration {
     Duration::ZERO

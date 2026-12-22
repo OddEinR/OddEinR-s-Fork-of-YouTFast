@@ -2,9 +2,7 @@
 
 use std::time::Instant;
 
-use egui::{
-    Align, Color32, CornerRadius, Frame, Layout, Margin, RichText, Sense, Stroke, Ui, vec2,
-};
+use egui::{Align, Color32, Frame, Layout, Margin, RichText, Sense, Stroke, Ui, vec2};
 
 use super::{display_title, format_progress_line, paint_progress_bar, record_subtitle};
 use crate::{results, widgets, youtube_pause};

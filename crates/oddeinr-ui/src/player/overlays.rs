@@ -49,11 +49,8 @@ pub(super) fn osd(ui: &Ui, rect: Rect, state: &State) {
         );
         let size = galley.size() + vec2(24.0, 12.0);
         let pill = Rect::from_center_size(top + vec2(0.0, size.y / 2.0), size);
-        ui.painter().rect_filled(
-            pill,
-            CornerRadius::ZERO,
-            Color32::from_black_alpha(170),
-        );
+        ui.painter()
+            .rect_filled(pill, CornerRadius::ZERO, Color32::from_black_alpha(170));
         ui.painter()
             .galley(pill.min + vec2(12.0, 6.0), galley, Color32::WHITE);
     }

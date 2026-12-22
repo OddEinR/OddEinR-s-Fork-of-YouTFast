@@ -538,9 +538,9 @@ mod tests {
 
     #[test]
     fn bulk_download_from_selection_respects_enabled_bound_and_skips_existing() {
-        use std::path::PathBuf;
         use oddeinr_core::download::DownloadQuality;
         use oddeinr_storage::downloads::{DownloadRecord, DownloadState};
+        use std::path::PathBuf;
 
         let videos = sample_videos(230);
         let mut state = State {

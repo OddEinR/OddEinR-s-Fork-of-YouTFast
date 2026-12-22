@@ -10,7 +10,10 @@ fn main() {
 // tools/icons.py stores the rasterized PNGs in the ICO directory. Extract only
 // the sizes the native window needs, without requiring an SVG tool on the host.
 fn window_icons() {
-    let path = Path::new(&var("CARGO_MANIFEST_DIR").unwrap()).join("../../packaging/icons/oddeinr.ico").to_string_lossy().to_string();
+    let path = Path::new(&var("CARGO_MANIFEST_DIR").unwrap())
+        .join("../../packaging/icons/oddeinr.ico")
+        .to_string_lossy()
+        .to_string();
     println!("cargo:rerun-if-changed={path}");
     let ico = std::fs::read(path).expect("packaged icon");
     let count = u16::from_le_bytes([ico[4], ico[5]]) as usize;

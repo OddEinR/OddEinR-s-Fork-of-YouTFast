@@ -1,13 +1,13 @@
 //! TV controls are separate from libmpv, the queue and account history sync.
 //! A pending handoff never pauses a different or newly opened local playback.
 
+use oddeinr_cast::{Action, Control, Device, Error, Reply, Request, Worker};
+use oddeinr_core::model::{Segment, SegmentAction, SponsorBehavior, SponsorCategories, Video};
 use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},
 };
 use std::time::{Duration, Instant};
-use oddeinr_cast::{Action, Control, Device, Error, Reply, Request, Worker};
-use oddeinr_core::model::{Segment, SegmentAction, SponsorBehavior, SponsorCategories, Video};
 
 #[derive(Default)]
 pub struct State {

@@ -2,11 +2,11 @@ use crate::{
     Event, PendingWrite, Slot, downloads, recommendation_cache::RecommendationCache,
     recommendation_requests::RecommendationRequests, sync,
 };
+use oddeinr_storage::{downloads::Downloads, library::Library, paths::Dirs, settings::Settings};
+use oddeinr_youtube::innertube::{self, Client};
 use std::collections::{HashMap, HashSet};
 use std::sync::{Arc, mpsc};
 use tokio::sync::{mpsc as async_mpsc, watch};
-use oddeinr_storage::{downloads::Downloads, library::Library, paths::Dirs, settings::Settings};
-use oddeinr_youtube::innertube::{self, Client};
 
 /// What every task on the runtime shares.
 #[derive(Clone)]

@@ -63,7 +63,7 @@ def seed(profile, scenario):
     for sub in ("config", "data", "cache", "state"):
         (profile / sub).mkdir(parents=True, exist_ok=True)
     if scenario == "home":
-        library = profile / "data" / "youtfast" / "library.json"
+        library = profile / "data" / "oddeinr" / "library.json"
         library.parent.mkdir(parents=True, exist_ok=True)
         now = int(time.time())
         history = [

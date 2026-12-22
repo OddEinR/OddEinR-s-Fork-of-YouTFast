@@ -327,11 +327,8 @@ pub(super) fn key_pill(ui: &mut egui::Ui, palette: &theme::Palette, key: &str) {
     let height = 24.0;
     let size = vec2((galley.size().x + 16.0).max(height), height);
     let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
-    ui.painter().rect_filled(
-        rect,
-        CornerRadius::ZERO,
-        palette.surface,
-    );
+    ui.painter()
+        .rect_filled(rect, CornerRadius::ZERO, palette.surface);
     ui.painter()
         .galley(rect.center() - galley.size() / 2.0, galley, palette.text);
 }

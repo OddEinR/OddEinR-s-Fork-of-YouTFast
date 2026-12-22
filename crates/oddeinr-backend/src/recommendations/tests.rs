@@ -38,9 +38,9 @@ async fn failed_topic_is_retryable_unless_some_candidates_can_be_ranked() {
 
 #[tokio::test(start_paused = true)]
 async fn local_recommendations_rank_the_fast_topic_when_seeds_use_the_budget() {
-    use std::sync::atomic::{AtomicUsize, Ordering};
     use oddeinr_logic::recommend::{Seed, Taste};
     use oddeinr_storage::settings::{RecommendationTopic, Recommendations};
+    use std::sync::atomic::{AtomicUsize, Ordering};
 
     for usable in [true, false] {
         let deadline = Instant::now() + LOAD_DEADLINE;
@@ -436,9 +436,7 @@ async fn explicit_retry_fetches_an_uncached_fallback_after_it_failed() {
 #[tokio::test]
 async fn cached_month_page_uses_only_cached_fallback_after_ranking_change() {
     use oddeinr_logic::recommend::Taste;
-    use oddeinr_storage::settings::{
-        RecommendationPriority, RecommendationTopic, Recommendations,
-    };
+    use oddeinr_storage::settings::{RecommendationPriority, RecommendationTopic, Recommendations};
 
     let candidates = CandidateLookup::default();
     let mut preferences = Recommendations {

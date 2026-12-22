@@ -4,8 +4,8 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use crate::{Context, Event};
-use std::sync::mpsc;
 use oddeinr_storage::{library::Library, paths::Dirs};
+use std::sync::mpsc;
 
 pub(crate) struct Fixture(PathBuf);
 

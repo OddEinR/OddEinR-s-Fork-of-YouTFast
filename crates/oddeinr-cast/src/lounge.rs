@@ -5,8 +5,8 @@
 
 use std::time::Duration;
 
-use serde_json::Value;
 use oddeinr_youtube::backoff::{RequestGate, RequestIntent};
+use serde_json::Value;
 
 use super::{Control, Error, Sponsor};
 

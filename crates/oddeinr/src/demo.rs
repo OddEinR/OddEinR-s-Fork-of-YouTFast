@@ -43,7 +43,7 @@ pub fn run(cli: &crate::Cli) -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title(tr(locale, "OddEinR — demo").into_owned())
-            .with_app_id("youtfast-demo")
+            .with_app_id("oddeinr-demo")
             .with_inner_size(size)
             .with_maximized(maximized),
         renderer: eframe::Renderer::Glow,
@@ -509,10 +509,8 @@ impl eframe::App for Demo {
                 Action::TogglePause => self.status.paused = !self.status.paused,
                 Action::ToggleMute => self.status.muted = !self.status.muted,
                 Action::SetSpeed(v) => {
-                    let live_edge = oddeinr_app::player::at_live_edge(
-                        self.state.watching_live(),
-                        &self.status,
-                    );
+                    let live_edge =
+                        oddeinr_app::player::at_live_edge(self.state.watching_live(), &self.status);
                     let (applied, _) = self.state.record_speed(v, live_edge);
                     self.status.speed = applied;
                 }

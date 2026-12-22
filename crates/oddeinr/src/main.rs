@@ -84,7 +84,7 @@ fn main() -> eframe::Result {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_title("OddEinR")
-            .with_app_id("youtfast")
+            .with_app_id("oddeinr")
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([480.0, 360.0])
             .with_icon(app_icon(128)),
@@ -191,7 +191,10 @@ fn app_icon(size: u32) -> egui::IconData {
         return egui::IconData::default();
     };
     egui::IconData {
-        rgba: image.resize_exact(size, size, image::imageops::FilterType::Lanczos3).into_rgba8().into_raw(),
+        rgba: image
+            .resize_exact(size, size, image::imageops::FilterType::Lanczos3)
+            .into_rgba8()
+            .into_raw(),
         width: size,
         height: size,
     }

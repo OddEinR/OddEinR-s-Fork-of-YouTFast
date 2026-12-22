@@ -181,7 +181,7 @@ def blocking_functions(sources, skip):
     crate_types = {}
     for path, text in sources.items():
         crate = crate_of(path)
-        if (path in skip or crate is None or crate == "youtfast" or path.startswith(INTERFACE)
+        if (path in skip or crate is None or crate == "oddeinr" or path.startswith(INTERFACE)
                 or not path.startswith(f"crates/{crate}/src/")):
             continue
         prod, code = scanned(text)

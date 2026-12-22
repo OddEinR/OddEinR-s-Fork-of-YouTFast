@@ -1,8 +1,8 @@
 use super::*;
-use std::sync::atomic::{AtomicUsize, Ordering};
 use oddeinr_core::download::{DownloadError, DownloadTools};
 use oddeinr_core::model::Chapter;
 use oddeinr_storage::downloads::OfflineMeta;
+use std::sync::atomic::{AtomicUsize, Ordering};
 
 fn video(n: usize) -> Video {
     let id = format!("{n:011}");

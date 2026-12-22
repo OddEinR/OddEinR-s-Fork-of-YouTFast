@@ -22,7 +22,7 @@
   <link rel="alternate" hreflang="en" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install">
   <link rel="alternate" hreflang="pt-BR" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/pt/install">
   <link rel="alternate" hreflang="x-default" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install">
-  <link rel="icon" href="assets/youtfast.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/oddeinr.svg" type="image/svg+xml">
   <script>try{const theme=localStorage.getItem('youtfast-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}</script>
   <link rel="preload" href="assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -33,7 +33,7 @@
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content" data-pt="Pular para o conteúdo">Skip to content</a>
   <header class="header wrap">
-    <a class="brand" href="./" aria-label="OER-YT"><img src="assets/youtfast.svg" width="34" height="34" alt=""><span>OER-YT</span></a>
+    <a class="brand" href="./" aria-label="OER-YT"><img src="assets/oddeinr.svg" width="34" height="34" alt=""><span>OER-YT</span></a>
     <nav aria-label="Main navigation">
       <a href="index.html#experience" data-en="Features" data-pt="Recursos">Features</a>
       <a href="index.html#download" data-en="Download" data-pt="Baixar">Download</a>
@@ -87,14 +87,14 @@
         <li data-en="Open a terminal." data-pt="Abra um terminal.">Open a terminal.</li>
         <li data-en="Download the bundle and its checksums, and check the download. The last line must end in OK." data-pt="Baixe o pacote e os checksums e confira o download. A última linha precisa terminar em OK.">Download the bundle and its checksums, and check the download. The last line must end in OK.</li>
       </ol>
-      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-x86_64.flatpak
+      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-v{{VERSION}}-x86_64.flatpak
 curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/checksums.txt
 sha256sum -c --ignore-missing checksums.txt</code></pre>
       <ol class="steps" start="3">
         <li data-en="Install it for your user. The first time, Flatpak also downloads the runtime it needs; answer y when asked." data-pt="Instale para o seu usuário. Na primeira vez, o Flatpak também baixa o runtime de que precisa; responda y quando perguntar.">Install it for your user. The first time, Flatpak also downloads the runtime it needs; answer y when asked.</li>
       </ol>
       <pre tabindex="0"><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-flatpak install --user ./youtfast-v{{VERSION}}-x86_64.flatpak</code></pre>
+flatpak install --user ./oddeinr-v{{VERSION}}-x86_64.flatpak</code></pre>
       <ol class="steps" start="4">
         <li data-en="Open OER-YT from the application menu, or run: flatpak run io.github.OddEinR.YouTFast" data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute: flatpak run io.github.OddEinR.YouTFast">Open OER-YT from the application menu, or run: flatpak run io.github.OddEinR.YouTFast</li>
       </ol>
@@ -113,19 +113,19 @@ flatpak install --user ./youtfast-v{{VERSION}}-x86_64.flatpak</code></pre>
       <ol class="steps">
         <li data-en="Open a terminal, download the package and check it." data-pt="Abra um terminal, baixe o pacote e confira.">Open a terminal, download the package and check it.</li>
       </ol>
-      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-{{VERSION}}-1-x86_64.pkg.tar.zst
+      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-{{VERSION}}-1-x86_64.pkg.tar.zst
 curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/checksums.txt
 sha256sum -c --ignore-missing checksums.txt</code></pre>
       <ol class="steps" start="2">
         <li data-en="Install it:" data-pt="Instale:">Install it:</li>
       </ol>
-      <pre tabindex="0"><code>sudo pacman -U ./youtfast-{{VERSION}}-1-x86_64.pkg.tar.zst</code></pre>
+      <pre tabindex="0"><code>sudo pacman -U ./oddeinr-{{VERSION}}-1-x86_64.pkg.tar.zst</code></pre>
       <ol class="steps" start="3">
-        <li data-en="Open OER-YT from the application menu, or run youtfast." data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute youtfast.">Open OER-YT from the application menu, or run youtfast.</li>
+        <li data-en="Open OER-YT from the application menu, or run oddeinr." data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute oddeinr.">Open OER-YT from the application menu, or run oddeinr.</li>
       </ol>
       <dl class="install-facts">
         <div><dt data-en="Update" data-pt="Atualizar">Update</dt><dd data-en="OER-YT updates via Settings → About (downloads and verifies the .pkg.tar.zst package, then runs pkexec pacman -U), or repeat the steps with the new release. Keep the system updated with sudo pacman -Syu so yt-dlp stays current." data-pt="O OER-YT atualiza por Configurações → Sobre (baixa e verifica o pacote .pkg.tar.zst e executa pkexec pacman -U), ou repita os passos com a nova versão. Mantenha o sistema atualizado com sudo pacman -Syu para o yt-dlp continuar atual.">OER-YT updates via Settings → About (downloads and verifies the .pkg.tar.zst package, then runs pkexec pacman -U), or repeat the steps with the new release. Keep the system updated with sudo pacman -Syu so yt-dlp stays current.</dd></div>
-        <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="sudo pacman -R youtfast" data-pt="sudo pacman -R youtfast">sudo pacman -R youtfast</dd></div>
+        <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="sudo pacman -R oddeinr" data-pt="sudo pacman -R oddeinr">sudo pacman -R oddeinr</dd></div>
       </dl>
     </section>
 
@@ -150,22 +150,22 @@ curl -fsSL https://deno.land/install.sh | DENO_INSTALL="$HOME/.local" sh -s -- -
       <ol class="steps" start="3">
         <li data-en="Download OER-YT, check it, and install the program, its icon and its menu entry for your user. The last command prints the version." data-pt="Baixe o OER-YT, confira e instale o programa, o ícone e a entrada do menu para o seu usuário. O último comando mostra a versão.">Download OER-YT, check it, and install the program, its icon and its menu entry for your user. The last command prints the version.</li>
       </ol>
-      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
+      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
 curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/checksums.txt
 sha256sum -c --ignore-missing checksums.txt
-tar xzf youtfast-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
-cd youtfast-v{{VERSION}}-x86_64-unknown-linux-gnu
-install -Dm755 youtfast ~/.local/bin/youtfast
-install -Dm644 packaging/icons/youtfast.svg ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg
-sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/youtfast.desktop \
-  | install -Dm644 /dev/stdin ~/.local/share/applications/youtfast.desktop
-~/.local/bin/youtfast --version</code></pre>
+tar xzf oddeinr-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
+cd oddeinr-v{{VERSION}}-x86_64-unknown-linux-gnu
+install -Dm755 oddeinr ~/.local/bin/oddeinr
+install -Dm644 packaging/icons/oddeinr.svg ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg
+sed "s|^Exec=oddeinr|Exec=$HOME/.local/bin/oddeinr|" packaging/applications/oddeinr.desktop \
+  | install -Dm644 /dev/stdin ~/.local/share/applications/oddeinr.desktop
+~/.local/bin/oddeinr --version</code></pre>
       <ol class="steps" start="4">
-        <li data-en="Open OER-YT from the application menu, or run youtfast." data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute youtfast.">Open OER-YT from the application menu, or run youtfast.</li>
+        <li data-en="Open OER-YT from the application menu, or run oddeinr." data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute oddeinr.">Open OER-YT from the application menu, or run oddeinr.</li>
       </ol>
       <dl class="install-facts">
         <div><dt data-en="Update" data-pt="Atualizar">Update</dt><dd data-en="OER-YT updates itself in Settings → About. Update yt-dlp with pipx upgrade yt-dlp when videos stop loading." data-pt="O OER-YT se atualiza em Configurações → Sobre. Atualize o yt-dlp com pipx upgrade yt-dlp quando os vídeos pararem de carregar.">OER-YT updates itself in Settings → About. Update yt-dlp with pipx upgrade yt-dlp when videos stop loading.</dd></div>
-        <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg" data-pt="rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg">rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg</dd></div>
+        <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg" data-pt="rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg">rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg</dd></div>
       </dl>
     </section>
 
@@ -188,22 +188,22 @@ curl -fsSL https://deno.land/install.sh | DENO_INSTALL="$HOME/.local" sh -s -- -
       <ol class="steps" start="3">
         <li data-en="Download OER-YT, check it, and install the program, its icon and its menu entry for your user. The last command prints the version." data-pt="Baixe o OER-YT, confira e instale o programa, o ícone e a entrada do menu para o seu usuário. O último comando mostra a versão.">Download OER-YT, check it, and install the program, its icon and its menu entry for your user. The last command prints the version.</li>
       </ol>
-      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
+      <pre tabindex="0"><code>curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
 curl -LO https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/checksums.txt
 sha256sum -c --ignore-missing checksums.txt
-tar xzf youtfast-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
-cd youtfast-v{{VERSION}}-x86_64-unknown-linux-gnu
-install -Dm755 youtfast ~/.local/bin/youtfast
-install -Dm644 packaging/icons/youtfast.svg ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg
-sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/youtfast.desktop \
-  | install -Dm644 /dev/stdin ~/.local/share/applications/youtfast.desktop
-~/.local/bin/youtfast --version</code></pre>
+tar xzf oddeinr-v{{VERSION}}-x86_64-unknown-linux-gnu.tar.gz
+cd oddeinr-v{{VERSION}}-x86_64-unknown-linux-gnu
+install -Dm755 oddeinr ~/.local/bin/oddeinr
+install -Dm644 packaging/icons/oddeinr.svg ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg
+sed "s|^Exec=oddeinr|Exec=$HOME/.local/bin/oddeinr|" packaging/applications/oddeinr.desktop \
+  | install -Dm644 /dev/stdin ~/.local/share/applications/oddeinr.desktop
+~/.local/bin/oddeinr --version</code></pre>
       <ol class="steps" start="4">
-        <li data-en="Open OER-YT from the application menu, or run youtfast." data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute youtfast.">Open OER-YT from the application menu, or run youtfast.</li>
+        <li data-en="Open OER-YT from the application menu, or run oddeinr." data-pt="Abra o OER-YT pelo menu de aplicativos, ou execute oddeinr.">Open OER-YT from the application menu, or run oddeinr.</li>
       </ol>
       <dl class="install-facts">
         <div><dt data-en="Update" data-pt="Atualizar">Update</dt><dd data-en="OER-YT updates itself in Settings → About. Update yt-dlp with pipx upgrade yt-dlp when videos stop loading." data-pt="O OER-YT se atualiza em Configurações → Sobre. Atualize o yt-dlp com pipx upgrade yt-dlp quando os vídeos pararem de carregar.">OER-YT updates itself in Settings → About. Update yt-dlp with pipx upgrade yt-dlp when videos stop loading.</dd></div>
-        <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg" data-pt="rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg">rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg</dd></div>
+        <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg" data-pt="rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg">rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg</dd></div>
       </dl>
     </section>
 
@@ -216,13 +216,13 @@ sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/yo
       <ol class="steps">
         <li data-en="Download the Windows installer (.exe), or run the verified PowerShell command below:" data-pt="Baixe o instalador do Windows (.exe), ou execute o comando verificado no PowerShell abaixo:">Download the Windows installer (.exe), or run the verified PowerShell command below:</li>
       </ol>
-      <p><a class="button primary" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-x86_64-windows-setup.exe" data-en="Download installer (.exe)" data-pt="Baixar instalador (.exe)">Download installer (.exe)</a></p>
+      <p><a class="button primary" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-v{{VERSION}}-x86_64-windows-setup.exe" data-en="Download installer (.exe)" data-pt="Baixar instalador (.exe)">Download installer (.exe)</a></p>
       <pre tabindex="0"><code>irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex</code></pre>
       <ol class="steps" start="2">
         <li data-en="When SmartScreen warns about apps without a publisher signature, choose More info and Run anyway. Follow the wizard; if it installs yt-dlp and Deno for the first time, sign out of Windows and back in." data-pt="Quando o SmartScreen alertar sobre aplicativos sem assinatura de editor, escolha Mais informações e Executar assim mesmo. Siga o assistente; se ele instalar o yt-dlp e o Deno pela primeira vez, saia da conta do Windows e entre de novo.">When SmartScreen warns about apps without a publisher signature, choose More info and Run anyway. Follow the wizard; if it installs yt-dlp and Deno for the first time, sign out of Windows and back in.</li>
         <li data-en="Prefer a portable folder instead of an installer? Install yt-dlp and Deno via winget, then extract the portable ZIP keeping all DLLs together:" data-pt="Prefere uma pasta portátil em vez de instalador? Instale o yt-dlp e o Deno via winget e extraia o ZIP portátil mantendo todas as DLLs juntas:">Prefer a portable folder instead of an installer? Install yt-dlp and Deno via winget, then extract the portable ZIP keeping all DLLs together:</li>
       </ol>
-      <p><a class="text-link" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-x86_64-pc-windows-gnu.zip" data-en="Download portable ZIP (.zip) ↗" data-pt="Baixar ZIP portátil (.zip) ↗">Download portable ZIP (.zip) ↗</a></p>
+      <p><a class="text-link" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-v{{VERSION}}-x86_64-pc-windows-gnu.zip" data-en="Download portable ZIP (.zip) ↗" data-pt="Baixar ZIP portátil (.zip) ↗">Download portable ZIP (.zip) ↗</a></p>
       <p class="notice" data-en="To check any Windows download first, run Get-FileHash in PowerShell and compare the Hash with its line in checksums.txt." data-pt="Para conferir qualquer download do Windows antes, execute Get-FileHash no PowerShell e compare o Hash com a linha dele no checksums.txt.">To check any Windows download first, run Get-FileHash in PowerShell and compare the Hash with its line in checksums.txt.</p>
       <dl class="install-facts">
         <div><dt data-en="Update" data-pt="Atualizar">Update</dt><dd data-en="OER-YT updates itself in Settings → About. Update yt-dlp with winget upgrade --id yt-dlp.yt-dlp when videos stop loading." data-pt="O OER-YT se atualiza em Configurações → Sobre. Atualize o yt-dlp com winget upgrade --id yt-dlp.yt-dlp quando os vídeos pararem de carregar.">OER-YT updates itself in Settings → About. Update yt-dlp with winget upgrade --id yt-dlp.yt-dlp when videos stop loading.</dd></div>
@@ -241,32 +241,32 @@ sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/yo
       <ol class="steps">
         <li data-en="Option A (recommended): install OER-YT, yt-dlp and Deno in one command via the personal Homebrew tap:" data-pt="Opção A (recomendada): instale o OER-YT, yt-dlp e Deno em um comando pelo tap pessoal do Homebrew:">Option A (recommended): install OER-YT, yt-dlp and Deno in one command via the personal Homebrew tap:</li>
       </ol>
-      <pre tabindex="0"><code>brew install --cask OddEinR/tap/youtfast</code></pre>
+      <pre tabindex="0"><code>brew install --cask OddEinR/tap/oddeinr</code></pre>
       <ol class="steps" start="2">
         <li data-en="Option B (manual ZIP): install yt-dlp and Deno first, then download OER-YT:" data-pt="Opção B (ZIP manual): instale primeiro o yt-dlp e o Deno e depois baixe o OER-YT:">Option B (manual ZIP): install yt-dlp and Deno first, then download OER-YT:</li>
       </ol>
       <pre tabindex="0"><code>brew install yt-dlp deno</code></pre>
-      <p><a class="button primary" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-aarch64-apple-darwin.zip" data-en="Download for macOS (.zip)" data-pt="Baixar para macOS (.zip)">Download for macOS (.zip)</a></p>
+      <p><a class="button primary" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/oddeinr-v{{VERSION}}-aarch64-apple-darwin.zip" data-en="Download for macOS (.zip)" data-pt="Baixar para macOS (.zip)">Download for macOS (.zip)</a></p>
       <ol class="steps" start="3">
         <li data-en="Double-click the ZIP to unpack it, then drag OER-YT.app into Applications." data-pt="Dê dois cliques no ZIP para descompactar e arraste o OER-YT.app para Aplicativos.">Double-click the ZIP to unpack it, then drag OER-YT.app into Applications.</li>
         <li data-en="Open OER-YT. With the manual ZIP, macOS refuses it the first time because Apple has not notarized it: click Done, open System Settings → Privacy &amp; Security, click Open Anyway next to the OER-YT message and confirm with your password. (The Homebrew tap clears quarantine automatically.)" data-pt="Abra o OER-YT. Com o ZIP manual, o macOS recusa na primeira vez porque a Apple não o notarizou: clique em OK, abra Ajustes do Sistema → Privacidade e Segurança, clique em Abrir Mesmo Assim ao lado da mensagem do OER-YT e confirme com a sua senha. (O tap do Homebrew limpa a quarentena automaticamente.)">Open OER-YT. With the manual ZIP, macOS refuses it the first time because Apple has not notarized it: click Done, open System Settings → Privacy &amp; Security, click Open Anyway next to the OER-YT message and confirm with your password. (The Homebrew tap clears quarantine automatically.)</li>
       </ol>
       <p class="notice" data-en="To check the download first, run shasum -a 256 on the ZIP in Terminal and compare the result with its line in checksums.txt." data-pt="Para conferir o download antes, execute shasum -a 256 no ZIP pelo Terminal e compare o resultado com a linha dele no checksums.txt.">To check the download first, run shasum -a 256 on the ZIP in Terminal and compare the result with its line in checksums.txt.</p>
       <dl class="install-facts">
-        <div><dt data-en="Update" data-pt="Atualizar">Update</dt><dd data-en="OER-YT updates itself in Settings → About; with the Homebrew tap, brew upgrade --cask youtfast also works. Update yt-dlp with brew upgrade yt-dlp when videos stop loading." data-pt="O OER-YT se atualiza em Configurações → Sobre; com o tap do Homebrew, brew upgrade --cask youtfast também funciona. Atualize o yt-dlp com brew upgrade yt-dlp quando os vídeos pararem de carregar.">OER-YT updates itself in Settings → About; with the Homebrew tap, brew upgrade --cask youtfast also works. Update yt-dlp with brew upgrade yt-dlp when videos stop loading.</dd></div>
+        <div><dt data-en="Update" data-pt="Atualizar">Update</dt><dd data-en="OER-YT updates itself in Settings → About; with the Homebrew tap, brew upgrade --cask oddeinr also works. Update yt-dlp with brew upgrade yt-dlp when videos stop loading." data-pt="O OER-YT se atualiza em Configurações → Sobre; com o tap do Homebrew, brew upgrade --cask oddeinr também funciona. Atualize o yt-dlp com brew upgrade yt-dlp quando os vídeos pararem de carregar.">OER-YT updates itself in Settings → About; with the Homebrew tap, brew upgrade --cask oddeinr also works. Update yt-dlp with brew upgrade yt-dlp when videos stop loading.</dd></div>
         <div><dt data-en="Remove" data-pt="Remover">Remove</dt><dd data-en="Drag OER-YT.app from Applications to the Trash." data-pt="Arraste o OER-YT.app de Aplicativos para o Lixo.">Drag OER-YT.app from Applications to the Trash.</dd></div>
       </dl>
     </section>
 
     <section class="install-route wrap" id="your-data" aria-labelledby="your-data-title">
       <h2 id="your-data-title" data-en="Your data and troubleshooting" data-pt="Seus dados e solução de problemas">Your data and troubleshooting</h2>
-      <p data-en="Removing OER-YT keeps your library and settings. For a clean removal also delete: ~/.local/share/youtfast and ~/.config/youtfast (Arch package or native archive), ~/.var/app/io.github.OddEinR.YouTFast (Flatpak), %APPDATA%\youtfast (Windows), ~/Library/Application Support/youtfast (macOS). Sign out in the app first: the session lives in the system’s credential store." data-pt="Remover o OER-YT mantém a sua biblioteca e as configurações. Para remover tudo, apague também: ~/.local/share/youtfast e ~/.config/youtfast (pacote Arch ou arquivo nativo), ~/.var/app/io.github.OddEinR.YouTFast (Flatpak), %APPDATA%\youtfast (Windows), ~/Library/Application Support/youtfast (macOS). Saia da conta no aplicativo antes: a sessão fica no cofre de credenciais do sistema.">Removing OER-YT keeps your library and settings. For a clean removal also delete: ~/.local/share/youtfast and ~/.config/youtfast (Arch package or native archive), ~/.var/app/io.github.OddEinR.YouTFast (Flatpak), %APPDATA%\youtfast (Windows), ~/Library/Application Support/youtfast (macOS). Sign out in the app first: the session lives in the system’s credential store.</p>
+      <p data-en="Removing OER-YT keeps your library and settings. For a clean removal also delete: ~/.local/share/youtfast and ~/.config/youtfast (Arch package or native archive), ~/.var/app/io.github.OddEinR.YouTFast (Flatpak), %APPDATA%\oddeinr (Windows), ~/Library/Application Support/youtfast (macOS). Sign out in the app first: the session lives in the system’s credential store." data-pt="Remover o OER-YT mantém a sua biblioteca e as configurações. Para remover tudo, apague também: ~/.local/share/youtfast e ~/.config/youtfast (pacote Arch ou arquivo nativo), ~/.var/app/io.github.OddEinR.YouTFast (Flatpak), %APPDATA%\oddeinr (Windows), ~/Library/Application Support/youtfast (macOS). Saia da conta no aplicativo antes: a sessão fica no cofre de credenciais do sistema.">Removing OER-YT keeps your library and settings. For a clean removal also delete: ~/.local/share/youtfast and ~/.config/youtfast (Arch package or native archive), ~/.var/app/io.github.OddEinR.YouTFast (Flatpak), %APPDATA%\oddeinr (Windows), ~/Library/Application Support/youtfast (macOS). Sign out in the app first: the session lives in the system’s credential store.</p>
       <ul class="alt-list">
         <li data-en="Videos never start: update yt-dlp, then check that yt-dlp --version and deno --version work in a new terminal." data-pt="Os vídeos não começam: atualize o yt-dlp e confira se yt-dlp --version e deno --version funcionam em um terminal novo.">Videos never start: update yt-dlp, then check that yt-dlp --version and deno --version work in a new terminal.</li>
         <li data-en="“OER-YT could not start yt-dlp”, or “mpv could not recognize the stream format.” in 0.9.0 and earlier: yt-dlp is missing, or OER-YT was opened with a PATH from before it was installed. Check that yt-dlp --version and deno --version work in a new terminal; on Windows, sign out and back in after installing them, then open OER-YT from the Start menu." data-pt="“O OER-YT não conseguiu iniciar o yt-dlp”, ou “O mpv não conseguiu reconhecer o formato da transmissão.” na 0.9.0 e anteriores: falta o yt-dlp, ou o OER-YT foi aberto com um PATH de antes da instalação dele. Confira se yt-dlp --version e deno --version funcionam em um terminal novo; no Windows, saia da sessão e entre de novo depois de instalá-los e abra o OER-YT pelo Menu Iniciar.">“OER-YT could not start yt-dlp”, or “mpv could not recognize the stream format.” in 0.9.0 and earlier: yt-dlp is missing, or OER-YT was opened with a PATH from before it was installed. Check that yt-dlp --version and deno --version work in a new terminal; on Windows, sign out and back in after installing them, then open OER-YT from the Start menu.</li>
         <li data-en="Intermittent “Could not play this video. The player did not identify the cause. Try reopening the video.”: check the installed libmpv package version. Upgrade to 0.42+ with Lua, or use a Flatpak release containing it. Older hooks can open streams too early and receive HTTP 403; reopening after a few seconds is only a workaround. If it persists on 0.42+, report it." data-pt="Erro intermitente “Não foi possível reproduzir este vídeo. O player não identificou a causa. Tente reabrir o vídeo.”: confira a versão do pacote libmpv instalado. Atualize para 0.42+ com Lua ou use uma versão do Flatpak que a inclua. Hooks antigos podem abrir o fluxo cedo demais e receber HTTP 403; reabrir após alguns segundos é só um contorno. Se persistir na 0.42+, relate o problema.">Intermittent “Could not play this video. The player did not identify the cause. Try reopening the video.”: check the installed libmpv package version. Upgrade to 0.42+ with Lua, or use a Flatpak release containing it. Older hooks can open streams too early and receive HTTP 403; reopening after a few seconds is only a workaround. If it persists on 0.42+, report it.</li>
         <li data-en="libmpv.so.2 or GLIBC_2.39 not found on Linux: your system is missing libmpv or is too old for the native archive; use the Flatpak." data-pt="libmpv.so.2 ou GLIBC_2.39 não encontrado no Linux: falta o libmpv ou o sistema é antigo demais para o arquivo nativo; use o Flatpak.">libmpv.so.2 or GLIBC_2.39 not found on Linux: your system is missing libmpv or is too old for the native archive; use the Flatpak.</li>
-        <li data-en="youtfast: command not found: use the menu entry, or log out and back in so ~/.local/bin is on your PATH." data-pt="youtfast: command not found: use a entrada do menu, ou saia e entre de novo na sessão para o ~/.local/bin entrar no PATH.">youtfast: command not found: use the menu entry, or log out and back in so ~/.local/bin is on your PATH.</li>
+        <li data-en="oddeinr: command not found: use the menu entry, or log out and back in so ~/.local/bin is on your PATH." data-pt="oddeinr: command not found: use a entrada do menu, ou saia e entre de novo na sessão para o ~/.local/bin entrar no PATH.">oddeinr: command not found: use the menu entry, or log out and back in so ~/.local/bin is on your PATH.</li>
       </ul>
       <p class="inline-links"><a href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues" data-en="Still stuck? Open an issue (Portuguese is welcome) ↗" data-pt="Ainda com problema? Abra uma issue (português é bem-vindo) ↗">Still stuck? Open an issue (Portuguese is welcome) ↗</a> <a href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/blob/main/docs/install.md" data-en="This guide on GitHub ↗" data-pt="Este guia no GitHub ↗">This guide on GitHub ↗</a></p>
     </section>

@@ -9,7 +9,7 @@ spam, or disclose another person's private information. Do not post credentials,
 private account data or screenshots containing other people's personal data.
 These expectations apply to issues, pull requests and project discussions.
 
-The maintainer `@bcosta19` handles reports. For sensitive situations, request a
+The maintainer `@OddEinR` handles reports. For sensitive situations, request a
 private contact channel without naming or exposing affected people publicly.
 Reports should state what happened and provide relevant evidence privately.
 The maintainer will handle reports with discretion and avoid retaliation.

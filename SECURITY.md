@@ -11,7 +11,7 @@ interactive/account support on every platform; see [platform coverage](docs/dist
 Do not post exploit details or private user data in an issue or pull request.
 Use GitHub's **Security > Report a vulnerability**; private vulnerability
 reporting is enabled for this repository. If that option is unavailable, ask
-the maintainer `@bcosta19` for a private reporting channel without including
+the maintainer `@OddEinR` for a private reporting channel without including
 vulnerability details.
 
 Include the affected version, impact and minimal reproduction with synthetic

@@ -175,7 +175,9 @@ mod tests {
     #[test]
     fn the_url_opens_the_new_issue_form_of_this_project() {
         let url = report().issue_url();
-        assert!(url.starts_with("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/new?"));
+        assert!(
+            url.starts_with("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/new?")
+        );
         let pairs = query(&url);
         assert_eq!(pairs["title"], TITLE);
         assert_eq!(pairs.len(), 2);

@@ -1,9 +1,9 @@
 use super::*;
 use crate::{Command, ThumbnailInterest, commands::handle, context::DEARROW_LOOKUPS};
-use std::path::Path;
-use std::sync::mpsc;
 use oddeinr_storage::paths::Dirs;
 use oddeinr_youtube::backoff::RequestIntent;
+use std::path::Path;
+use std::sync::mpsc;
 
 #[tokio::test]
 async fn revoking_dearrow_consent_prevents_queued_http_requests() {

@@ -1,13 +1,13 @@
 //! An authenticated, encrypted snapshot exchange. Both sides complete a
 //! Noise PSK handshake (empty payloads only) before sending packet data.
 
-use snow::{Builder, HandshakeState, TransportState};
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
-use tokio::net::TcpStream;
 use oddeinr_storage::sync::{
     ERR_INVALID_RESPONSE, ERR_KEY_REJECTED, ERR_SIZE_LIMIT, ERR_UNREACHABLE, MAX_SYNC_BYTES,
     PAIRING_KEY_BYTES,
 };
+use snow::{Builder, HandshakeState, TransportState};
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpStream;
 
 const PROTOCOL: &str = "Noise_NNpsk0_25519_ChaChaPoly_SHA256";
 const PROLOGUE: &[u8] = b"OddEinR device sync v2";

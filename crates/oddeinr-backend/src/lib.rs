@@ -6,6 +6,8 @@
 //! reservations and final saves complete before the interface continues.
 
 use context::Context;
+use oddeinr_storage::{downloads::Downloads, library::Library, settings::Settings};
+use oddeinr_youtube::backoff::{RequestGate, RequestIntent, RequestPermit};
 use persistence::{PendingWrite, SaveGate};
 use std::sync::{
     Arc,
@@ -13,8 +15,6 @@ use std::sync::{
     mpsc,
 };
 use tokio::sync::{mpsc as async_mpsc, watch};
-use oddeinr_storage::{downloads::Downloads, library::Library, settings::Settings};
-use oddeinr_youtube::backoff::{RequestGate, RequestIntent, RequestPermit};
 
 mod commands;
 mod context;
@@ -32,12 +32,12 @@ mod sync;
 #[cfg(test)]
 pub(crate) mod test_support;
 
+pub use oddeinr_youtube::backoff::Status as YouTubeRequestStatus;
 pub use protocol::{
     Command, CommentsKey, DeArrowConsent, DownloadControl, DownloadEvent, DownloadJob, Event,
     ForYouRequest, Payload, RecommendationCacheMode, Request, SignInMethod, Slot,
     ThumbnailInterest, ThumbnailRequest, TopicSearchConsent,
 };
-pub use oddeinr_youtube::backoff::Status as YouTubeRequestStatus;
 
 /// Controlled notice for a failed download cleanup.
 pub const DOWNLOAD_DELETE_ERROR: &str = "Could not delete the downloaded file.";

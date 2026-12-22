@@ -2,8 +2,8 @@ use super::*;
 
 #[tokio::test]
 async fn lounge_429_honors_retry_after_and_subsequent_requests_do_not_connect() {
-    use tokio::io::{AsyncReadExt, AsyncWriteExt};
     use oddeinr_youtube::backoff::Status as GateStatus;
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());

@@ -36,7 +36,7 @@ if ($Mode -eq 'setup') {
         $applied = $true
     }
 } elseif ($Mode -eq 'portable') {
-    $backup = Join-Path $TargetDir ('.youtfast-update-backup-' + $ParentPid)
+    $backup = Join-Path $TargetDir ('.oddeinr-update-backup-' + $ParentPid)
     $moved = New-Object System.Collections.Generic.List[string]
     $installed = New-Object System.Collections.Generic.List[string]
     try {
@@ -437,11 +437,11 @@ mod tests {
         // Windows setup staging creates a clean pending plan + script.
         let win_dir = root.join("win-setup");
         std::fs::create_dir_all(&win_dir).unwrap();
-        let setup_src = root.join("youtfast-v0.8.2-x86_64-windows-setup.exe");
+        let setup_src = root.join("oddeinr-v0.8.2-x86_64-windows-setup.exe");
         std::fs::write(&setup_src, b"synthetic-nsis-setup").unwrap();
         let pending_setup = stage_windows_setup(
             &setup_src,
-            "youtfast-v0.8.2-x86_64-windows-setup.exe",
+            "oddeinr-v0.8.2-x86_64-windows-setup.exe",
             "0.8.2",
             &win_dir.join("oddeinr.exe"),
             &cache,
@@ -482,7 +482,7 @@ mod tests {
         let existing_app = apps.join("OddEinR.app");
         std::fs::create_dir_all(existing_app.join("Contents/MacOS")).unwrap();
         std::fs::create_dir_all(existing_app.join("Contents/Frameworks")).unwrap();
-        std::fs::write(existing_app.join("Contents/MacOS/youtfast"), b"old-bin").unwrap();
+        std::fs::write(existing_app.join("Contents/MacOS/oddeinr"), b"old-bin").unwrap();
         std::fs::write(
             existing_app.join("Contents/Frameworks/libmpv.2.dylib"),
             b"old-dylib",
@@ -492,16 +492,16 @@ mod tests {
         let new_app = root.join("staged/OddEinR.app");
         std::fs::create_dir_all(new_app.join("Contents/MacOS")).unwrap();
         std::fs::create_dir_all(new_app.join("Contents/Frameworks")).unwrap();
-        std::fs::write(new_app.join("Contents/MacOS/youtfast"), b"new-bin").unwrap();
+        std::fs::write(new_app.join("Contents/MacOS/oddeinr"), b"new-bin").unwrap();
         std::fs::write(
             new_app.join("Contents/Frameworks/libmpv.2.dylib"),
             b"new-dylib",
         )
         .unwrap();
 
-        replace_macos_bundle(&new_app, &existing_app.join("Contents/MacOS/youtfast")).unwrap();
+        replace_macos_bundle(&new_app, &existing_app.join("Contents/MacOS/oddeinr")).unwrap();
         assert_eq!(
-            std::fs::read(existing_app.join("Contents/MacOS/youtfast")).unwrap(),
+            std::fs::read(existing_app.join("Contents/MacOS/oddeinr")).unwrap(),
             b"new-bin"
         );
         assert_eq!(

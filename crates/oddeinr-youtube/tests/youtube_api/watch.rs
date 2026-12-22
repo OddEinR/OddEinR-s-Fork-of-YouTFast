@@ -1,8 +1,8 @@
 //! Watch pages, comments, Shorts' accessibility counts and playability
 //! reasons (`YT-11`).
 
-use serde_json::Value;
 use oddeinr_youtube::innertube;
+use serde_json::Value;
 
 #[test]
 fn a_watch_page_keeps_the_members_only_badge() {
@@ -204,9 +204,7 @@ fn modern_comment_surfaces_keep_images_and_voice_transcripts() {
     );
     assert_eq!(
         rows[0].text,
-        vec![oddeinr_core::model::Span::Text(
-            "A voice transcript".into()
-        )]
+        vec![oddeinr_core::model::Span::Text("A voice transcript".into())]
     );
 }
 

@@ -76,27 +76,27 @@ jobs:
         run: cargo build --release --locked
       - name: Verify and package Linux executable
         run: |
-          test "$(target/release/youtfast --version)" = "youtfast $(python3 packaging/release.py check)"
-          ldd target/release/youtfast
-          ! ldd target/release/youtfast | grep 'not found'
+          test "$(target/release/oddeinr --version)" = "oddeinr $(python3 packaging/release.py check)"
+          ldd target/release/oddeinr
+          ! ldd target/release/oddeinr | grep 'not found'
           python3 packaging/release.py linux
       - name: Capture fresh signed-out profile
         timeout-minutes: 3
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
-          mkdir -p "$RUNNER_TEMP/youtfast-preview/config" "$RUNNER_TEMP/youtfast-preview/data" "$RUNNER_TEMP/youtfast-preview/cache"
-          export XDG_CONFIG_HOME="$RUNNER_TEMP/youtfast-preview/config"
-          export XDG_DATA_HOME="$RUNNER_TEMP/youtfast-preview/data"
-          export XDG_CACHE_HOME="$RUNNER_TEMP/youtfast-preview/cache"
+          mkdir -p "$RUNNER_TEMP/oddeinr-preview/config" "$RUNNER_TEMP/oddeinr-preview/data" "$RUNNER_TEMP/oddeinr-preview/cache"
+          export XDG_CONFIG_HOME="$RUNNER_TEMP/oddeinr-preview/config"
+          export XDG_DATA_HOME="$RUNNER_TEMP/oddeinr-preview/data"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/oddeinr-preview/cache"
           dbus-run-session -- xvfb-run -a -s '-screen 0 1400x1000x24' bash -e -c '
-            target/release/youtfast &
+            target/release/oddeinr &
             app=$!
             trap "kill $app 2>/dev/null || true" EXIT
             sleep 5
             kill -0 "$app"
             window=$(xdotool search --onlyvisible --name "^YouTFast$")
-            import -window "$window" "dist/youtfast-$RELEASE_TAG-linux.png"
+            import -window "$window" "dist/oddeinr-$RELEASE_TAG-linux.png"
           '
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
@@ -151,20 +151,20 @@ jobs:
         run: |
           # The container user does not own the runner's checkout.
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          python3 packaging/arch.py "dist/youtfast-$RELEASE_TAG-source-with-dependencies.tar.gz"
-          cp -a dist/aur/youtfast /home/builder/youtfast
-          cp "dist/youtfast-$RELEASE_TAG-source-with-dependencies.tar.gz" /home/builder/youtfast/
-          chown -R builder:builder /home/builder/youtfast
+          python3 packaging/arch.py "dist/oddeinr-$RELEASE_TAG-source-with-dependencies.tar.gz"
+          cp -a dist/aur/oddeinr /home/builder/oddeinr
+          cp "dist/oddeinr-$RELEASE_TAG-source-with-dependencies.tar.gz" /home/builder/oddeinr/
+          chown -R builder:builder /home/builder/oddeinr
           # The test suite already ran in CI; check() stays for AUR users.
-          runuser -u builder -- bash -e -c 'cd /home/builder/youtfast && makepkg --verifysource && makepkg --cleanbuild --nocheck --noconfirm && makepkg --printsrcinfo > .SRCINFO'
+          runuser -u builder -- bash -e -c 'cd /home/builder/oddeinr && makepkg --verifysource && makepkg --cleanbuild --nocheck --noconfirm && makepkg --printsrcinfo > .SRCINFO'
       - name: Install candidate and validate package metadata
         run: |
-          cp /home/builder/youtfast/*.pkg.tar.zst dist/
-          cp /home/builder/youtfast/.SRCINFO dist/aur/youtfast/.SRCINFO
-          namcap dist/aur/youtfast/PKGBUILD dist/*.pkg.tar.zst
+          cp /home/builder/oddeinr/*.pkg.tar.zst dist/
+          cp /home/builder/oddeinr/.SRCINFO dist/aur/oddeinr/.SRCINFO
+          namcap dist/aur/oddeinr/PKGBUILD dist/*.pkg.tar.zst
           pacman -U --noconfirm dist/*.pkg.tar.zst
-          test "$(youtfast --version)" = "youtfast ${RELEASE_TAG#v}"
-          tar -czf "dist/youtfast-$RELEASE_TAG-aur.tar.gz" -C dist/aur youtfast
+          test "$(oddeinr --version)" = "oddeinr ${RELEASE_TAG#v}"
+          tar -czf "dist/oddeinr-$RELEASE_TAG-aur.tar.gz" -C dist/aur oddeinr
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: arch
@@ -195,7 +195,7 @@ jobs:
       - name: Build restricted bundle and native corresponding sources
         run: |
           mkdir packaging/flatpak/built
-          tar -xzf "dist/youtfast-$RELEASE_TAG-x86_64-unknown-linux-gnu.tar.gz" -C packaging/flatpak/built --strip-components=1
+          tar -xzf "dist/oddeinr-$RELEASE_TAG-x86_64-unknown-linux-gnu.tar.gz" -C packaging/flatpak/built --strip-components=1
           flatpak-builder --user --install --repo=repo --default-branch=stable --bundle-sources build-dir packaging/flatpak/io.github.OddEinR.YouTFast.json
           flatpak run io.github.OddEinR.YouTFast --version
           flatpak run --command=sh io.github.OddEinR.YouTFast -e -c '
@@ -203,8 +203,8 @@ jobs:
               test -s "/app/share/licenses/deno/$notice"
             done
           '
-          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo "dist/youtfast-$RELEASE_TAG-x86_64.flatpak" io.github.OddEinR.YouTFast stable
-          flatpak build-bundle --runtime repo "dist/youtfast-$RELEASE_TAG-flatpak-sources.flatpak" io.github.OddEinR.YouTFast.Sources stable
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo "dist/oddeinr-$RELEASE_TAG-x86_64.flatpak" io.github.OddEinR.YouTFast stable
+          flatpak build-bundle --runtime repo "dist/oddeinr-$RELEASE_TAG-flatpak-sources.flatpak" io.github.OddEinR.YouTFast.Sources stable
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: flatpak
@@ -239,38 +239,38 @@ jobs:
         run: |
           export LIBRARY_PATH=/ucrt64/lib
           cargo build --release --locked --target x86_64-pc-windows-gnu
-          python packaging/bundle.py windows --binary target/x86_64-pc-windows-gnu/release/youtfast.exe --prefix "$(cygpath -m /ucrt64)"
-          python packaging/native_sources.py "dist/youtfast-$RELEASE_TAG-x86_64-pc-windows-gnu"
+          python packaging/bundle.py windows --binary target/x86_64-pc-windows-gnu/release/oddeinr.exe --prefix "$(cygpath -m /ucrt64)"
+          python packaging/native_sources.py "dist/oddeinr-$RELEASE_TAG-x86_64-pc-windows-gnu"
       - name: Extract and smoke test outside the build toolchain PATH
         shell: pwsh
         run: |
-          $archive = Get-Item "dist/youtfast-$env:RELEASE_TAG-x86_64-pc-windows-gnu.zip"
-          $unpacked = Join-Path $env:RUNNER_TEMP 'youtfast-windows-smoke'
+          $archive = Get-Item "dist/oddeinr-$env:RELEASE_TAG-x86_64-pc-windows-gnu.zip"
+          $unpacked = Join-Path $env:RUNNER_TEMP 'oddeinr-windows-smoke'
           Expand-Archive $archive.FullName $unpacked
-          $exe = Get-ChildItem $unpacked -Filter youtfast.exe -Recurse | Select-Object -First 1
+          $exe = Get-ChildItem $unpacked -Filter oddeinr.exe -Recurse | Select-Object -First 1
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
           # A GUI-subsystem executable is not awaited by `&`; redirect explicitly.
-          $out = Join-Path $env:RUNNER_TEMP 'youtfast-version.txt'
+          $out = Join-Path $env:RUNNER_TEMP 'oddeinr-version.txt'
           $process = Start-Process -FilePath $exe.FullName -ArgumentList '--version' -NoNewWindow -Wait -PassThru -RedirectStandardOutput $out
           $actual = (Get-Content $out -Raw).Trim()
-          if ($process.ExitCode -ne 0 -or $actual -ne "youtfast $($env:RELEASE_TAG.Substring(1))") { throw "Packaged Windows startup failed: exit $($process.ExitCode), output '$actual'" }
+          if ($process.ExitCode -ne 0 -or $actual -ne "oddeinr $($env:RELEASE_TAG.Substring(1))") { throw "Packaged Windows startup failed: exit $($process.ExitCode), output '$actual'" }
       - name: Build and smoke test Windows setup installer
         shell: pwsh
         run: |
-          python packaging/windows_installer.py "dist/youtfast-$env:RELEASE_TAG-x86_64-pc-windows-gnu"
-          $setup = Get-Item "dist/youtfast-$env:RELEASE_TAG-x86_64-windows-setup.exe"
-          $installDir = Join-Path $env:RUNNER_TEMP 'youtfast-setup-smoke'
+          python packaging/windows_installer.py "dist/oddeinr-$env:RELEASE_TAG-x86_64-pc-windows-gnu"
+          $setup = Get-Item "dist/oddeinr-$env:RELEASE_TAG-x86_64-windows-setup.exe"
+          $installDir = Join-Path $env:RUNNER_TEMP 'oddeinr-setup-smoke'
           $installProcess = Start-Process -FilePath $setup.FullName -ArgumentList "/S", "/D=$installDir" -Wait -PassThru
           if ($installProcess.ExitCode -ne 0) { throw "Windows setup installer failed: exit $($installProcess.ExitCode)" }
           $env:PATH = "$env:SystemRoot\System32;$env:SystemRoot"
-          $out = Join-Path $env:RUNNER_TEMP 'youtfast-setup-version.txt'
-          $runProcess = Start-Process -FilePath (Join-Path $installDir 'youtfast.exe') -ArgumentList '--version' -NoNewWindow -Wait -PassThru -RedirectStandardOutput $out
+          $out = Join-Path $env:RUNNER_TEMP 'oddeinr-setup-version.txt'
+          $runProcess = Start-Process -FilePath (Join-Path $installDir 'oddeinr.exe') -ArgumentList '--version' -NoNewWindow -Wait -PassThru -RedirectStandardOutput $out
           $actual = (Get-Content $out -Raw).Trim()
-          if ($runProcess.ExitCode -ne 0 -or $actual -ne "youtfast $($env:RELEASE_TAG.Substring(1))") { throw "Installed Windows startup failed: exit $($runProcess.ExitCode), output '$actual'" }
+          if ($runProcess.ExitCode -ne 0 -or $actual -ne "oddeinr $($env:RELEASE_TAG.Substring(1))") { throw "Installed Windows startup failed: exit $($runProcess.ExitCode), output '$actual'" }
           $uninstaller = Join-Path $installDir 'Uninstall.exe'
           $uninstallProcess = Start-Process -FilePath $uninstaller -ArgumentList "/S", "_?=$installDir" -Wait -PassThru
           if ($uninstallProcess.ExitCode -ne 0) { throw "Windows uninstaller failed: exit $($uninstallProcess.ExitCode)" }
-          if (Test-Path (Join-Path $installDir 'youtfast.exe')) { throw "Windows uninstaller left youtfast.exe behind" }
+          if (Test-Path (Join-Path $installDir 'oddeinr.exe')) { throw "Windows uninstaller left oddeinr.exe behind" }
           Remove-Item $uninstaller -Force -ErrorAction SilentlyContinue
           Remove-Item $installDir -Recurse -Force -ErrorAction SilentlyContinue
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -315,16 +315,16 @@ jobs:
       - name: Build and bundle application with libmpv
         run: |
           cargo build --release --locked
-          python3 packaging/bundle.py macos --binary target/release/youtfast
+          python3 packaging/bundle.py macos --binary target/release/oddeinr
       - name: Extract and smoke test packaged application
         run: |
-          mkdir -p "$RUNNER_TEMP/youtfast-macos-smoke"
-          ditto -x -k "dist/youtfast-$RELEASE_TAG-aarch64-apple-darwin.zip" "$RUNNER_TEMP/youtfast-macos-smoke"
-          app="$RUNNER_TEMP/youtfast-macos-smoke/youtfast-$RELEASE_TAG-aarch64-apple-darwin/YouTFast.app"
+          mkdir -p "$RUNNER_TEMP/oddeinr-macos-smoke"
+          ditto -x -k "dist/oddeinr-$RELEASE_TAG-aarch64-apple-darwin.zip" "$RUNNER_TEMP/oddeinr-macos-smoke"
+          app="$RUNNER_TEMP/oddeinr-macos-smoke/oddeinr-$RELEASE_TAG-aarch64-apple-darwin/YouTFast.app"
           codesign --verify --deep --strict "$app"
           test -s "$app/Contents/Resources/licenses/glib/COPYING"
           test -s "$app/Contents/Resources/licenses/libunibreak/LICENCE"
-          test "$("$app/Contents/MacOS/youtfast" --version)" = "youtfast ${RELEASE_TAG#v}"
+          test "$("$app/Contents/MacOS/oddeinr" --version)" = "oddeinr ${RELEASE_TAG#v}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: macos
@@ -348,20 +348,20 @@ jobs:
           merge-multiple: true
       - name: Require every platform, generate channel manifests and checksum candidates
         run: |
-          test -s "dist/youtfast-$RELEASE_TAG-x86_64-unknown-linux-gnu.tar.gz"
-          test -s "dist/youtfast-$RELEASE_TAG-source-with-dependencies.tar.gz"
-          test -s "dist/youtfast-$RELEASE_TAG-x86_64.flatpak"
-          test -s "dist/youtfast-$RELEASE_TAG-flatpak-sources.flatpak"
-          test -s "dist/youtfast-$RELEASE_TAG-linux.png"
-          test -s "dist/youtfast-$RELEASE_TAG-aur.tar.gz"
-          test -s "dist/youtfast-${RELEASE_TAG#v}-1-x86_64.pkg.tar.zst"
-          test -s "dist/youtfast-$RELEASE_TAG-x86_64-pc-windows-gnu.zip"
-          test -s "dist/youtfast-$RELEASE_TAG-x86_64-windows-setup.exe"
-          test -s "dist/youtfast-$RELEASE_TAG-aarch64-apple-darwin.zip"
-          test -s "dist/youtfast-$RELEASE_TAG-windows-native-sources.tar.gz"
-          test -s "dist/youtfast-$RELEASE_TAG-macos-native-sources.tar.gz"
+          test -s "dist/oddeinr-$RELEASE_TAG-x86_64-unknown-linux-gnu.tar.gz"
+          test -s "dist/oddeinr-$RELEASE_TAG-source-with-dependencies.tar.gz"
+          test -s "dist/oddeinr-$RELEASE_TAG-x86_64.flatpak"
+          test -s "dist/oddeinr-$RELEASE_TAG-flatpak-sources.flatpak"
+          test -s "dist/oddeinr-$RELEASE_TAG-linux.png"
+          test -s "dist/oddeinr-$RELEASE_TAG-aur.tar.gz"
+          test -s "dist/oddeinr-${RELEASE_TAG#v}-1-x86_64.pkg.tar.zst"
+          test -s "dist/oddeinr-$RELEASE_TAG-x86_64-pc-windows-gnu.zip"
+          test -s "dist/oddeinr-$RELEASE_TAG-x86_64-windows-setup.exe"
+          test -s "dist/oddeinr-$RELEASE_TAG-aarch64-apple-darwin.zip"
+          test -s "dist/oddeinr-$RELEASE_TAG-windows-native-sources.tar.gz"
+          test -s "dist/oddeinr-$RELEASE_TAG-macos-native-sources.tar.gz"
           python3 packaging/channels.py dist
-          test -s "dist/youtfast-$RELEASE_TAG-channels.tar.gz"
+          test -s "dist/oddeinr-$RELEASE_TAG-channels.tar.gz"
           rm -rf dist/channels
           (cd dist && sha256sum *.tar.gz *.flatpak *.png *.zip *.pkg.tar.zst *.exe > checksums.txt && sha256sum --check checksums.txt)
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -395,4 +395,4 @@ jobs:
           (cd dist && sha256sum --check checksums.txt)
           # Committed notes plus install commands and the digests just verified.
           python3 packaging/release.py notes --checksums dist/checksums.txt > "$RUNNER_TEMP/notes.md"
-          gh release create "$RELEASE_TAG" dist/* --verify-tag --draft --title "YouTFast ${RELEASE_TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
+          gh release create "$RELEASE_TAG" dist/* --verify-tag --draft --title "OddEinR ${RELEASE_TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"

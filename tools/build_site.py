@@ -31,7 +31,7 @@ FILES = {
     "install.sh": ROOT / "website/install.sh",
     "install.ps1": ROOT / "website/install.ps1",
     "assets/player.webp": ROOT / "website/assets/player.webp",
-    "assets/youtfast.svg": ROOT / "packaging/icons/youtfast.svg",
+    "assets/oddeinr.svg": ROOT / "packaging/icons/oddeinr.svg",
     "assets/screenshots/theater.webp": ROOT / "assets/screenshots/theater.webp",
     "assets/screenshots/miniplayer.webp": ROOT / "assets/screenshots/miniplayer.webp",
     "assets/screenshots/channel-light-pt-br.webp": ROOT / "assets/screenshots/channel-light-pt-br.webp",

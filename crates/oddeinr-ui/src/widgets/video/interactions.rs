@@ -222,7 +222,9 @@ pub fn video_interactions_at(
             state.palette.surface_active,
             press_fade(ui, &menu),
         );
-        ui.painter().rect_filled(egui::Rect::from_center_size(menu_rect.center(), egui::Vec2::splat(30.0)), CornerRadius::ZERO,
+        ui.painter().rect_filled(
+            egui::Rect::from_center_size(menu_rect.center(), egui::Vec2::splat(30.0)),
+            CornerRadius::ZERO,
             circle_fill.gamma_multiply(menu_hover),
         );
     }

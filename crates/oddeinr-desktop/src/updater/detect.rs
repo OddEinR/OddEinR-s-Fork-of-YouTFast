@@ -105,9 +105,8 @@ pub fn detect_install_target() -> InstallTarget {
     let flatpak_env =
         std::env::var_os("FLATPAK_ID").is_some() || Path::new("/.flatpak-info").is_file();
     let is_root = is_effective_root();
-    let pacman_owns = os == "linux"
-        && is_system_usr_bin(&exe)
-        && command_succeeds("pacman", &["-Qq", "oddeinr"]);
+    let pacman_owns =
+        os == "linux" && is_system_usr_bin(&exe) && command_succeeds("pacman", &["-Qq", "oddeinr"]);
     let pkexec_available = os == "linux" && command_in_path("pkexec");
     let graphical_auth_available = os == "linux"
         && (std::env::var_os("WAYLAND_DISPLAY").is_some() || std::env::var_os("DISPLAY").is_some());

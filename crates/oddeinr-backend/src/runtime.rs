@@ -5,6 +5,8 @@ use crate::{
     downloads,
     persistence::{SaveGate, Writers},
 };
+use oddeinr_storage::paths::Dirs;
+use oddeinr_youtube::innertube;
 use std::sync::{
     Arc,
     atomic::{AtomicBool, Ordering},
@@ -12,8 +14,6 @@ use std::sync::{
 };
 use std::time::Duration;
 use tokio::sync::mpsc as async_mpsc;
-use oddeinr_storage::paths::Dirs;
-use oddeinr_youtube::innertube;
 
 /// Samples `memory_pressure` every ten seconds, handing it the previous
 /// answer so the platform check can hold pressure until memory recovers.

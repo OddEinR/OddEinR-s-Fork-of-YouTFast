@@ -8,6 +8,12 @@ are the distribution record.
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-22
+
+### Changed
+
+- Sharp corners, easier recommendation controls, and releases from the OddEinR fork.
+
 ## [0.14.0] - 2026-12-17
 
 ### Added

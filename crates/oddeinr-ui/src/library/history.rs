@@ -6,7 +6,7 @@ use oddeinr_i18n::{format as trf, gettext as tr};
 use super::{controls, filtered_empty_state, toolbar_summary};
 use crate::{results, widgets};
 use oddeinr_app::{Action, State};
-use oddeinr_appearance::theme::{self, RADIUS};
+use oddeinr_appearance::theme::{self};
 use oddeinr_core::model::{Listing, Source};
 use oddeinr_core::util;
 

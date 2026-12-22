@@ -26,8 +26,8 @@ def check(root, packages):
         path = Path(package['manifest_path'])
         location = path.relative_to(root).as_posix()
         manifest = tomllib.loads(path.read_text(encoding='utf-8'))
-        if not package['name'].startswith('youtfast'):
-            yield f'{location}:1: crate names must start with youtfast for log redaction'
+        if not package['name'].startswith('oddeinr'):
+            yield f'{location}:1: crate names must start with oddeinr for log redaction'
         if not inherited(manifest.get('lints')):
             yield f'{location}:1: inherit [lints] with workspace = true'
         for field in workspace['package']:

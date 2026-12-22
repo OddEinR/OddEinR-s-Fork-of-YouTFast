@@ -63,12 +63,12 @@ class WebsiteTests(unittest.TestCase):
 
     def test_downloads_link_to_the_current_release_assets(self):
         self.assertNotIn('{{', SOURCE + INSTALL)
-        assets = [f'youtfast-v{VERSION}-x86_64.flatpak',
-                  f'youtfast-v{VERSION}-x86_64-unknown-linux-gnu.tar.gz',
-                  f'youtfast-{VERSION}-1-x86_64.pkg.tar.zst',
-                  f'youtfast-v{VERSION}-x86_64-windows-setup.exe',
-                  f'youtfast-v{VERSION}-x86_64-pc-windows-gnu.zip',
-                  f'youtfast-v{VERSION}-aarch64-apple-darwin.zip', 'checksums.txt']
+        assets = [f'oddeinr-v{VERSION}-x86_64.flatpak',
+                  f'oddeinr-v{VERSION}-x86_64-unknown-linux-gnu.tar.gz',
+                  f'oddeinr-{VERSION}-1-x86_64.pkg.tar.zst',
+                  f'oddeinr-v{VERSION}-x86_64-windows-setup.exe',
+                  f'oddeinr-v{VERSION}-x86_64-pc-windows-gnu.zip',
+                  f'oddeinr-v{VERSION}-aarch64-apple-darwin.zip', 'checksums.txt']
         for source in (SOURCE, INSTALL):
             for asset in assets:
                 with self.subTest(asset=asset):
@@ -78,8 +78,8 @@ class WebsiteTests(unittest.TestCase):
         workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/release.yml').read_text()
         names = {m.replace('${RELEASE_TAG#v}', VERSION).replace('$env:RELEASE_TAG', 'v' + VERSION)
                  .replace('$RELEASE_TAG', 'v' + VERSION)
-                 for m in re.findall(r'youtfast-(?:\$\{RELEASE_TAG#v\}|\$env:RELEASE_TAG|\$RELEASE_TAG)[^"\s]*', workflow)}
-        names = {'youtfast-' + n.split('youtfast-', 1)[1] if n.startswith('youtfast-') else n for n in names}
+                 for m in re.findall(r'oddeinr-(?:\$\{RELEASE_TAG#v\}|\$env:RELEASE_TAG|\$RELEASE_TAG)[^"\s]*', workflow)}
+        names = {'oddeinr-' + n.split('oddeinr-', 1)[1] if n.startswith('oddeinr-') else n for n in names}
         # Links and the commands shown on the install page.
         urls = re.findall(r'releases/download/v([^/"\s]+)/([^"\s<]+)', SOURCE + INSTALL)
         self.assertTrue(urls)

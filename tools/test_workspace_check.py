@@ -33,7 +33,7 @@ version.workspace = true
 [target.'cfg(windows)'.build-dependencies]
 foo = "2"
 ''')
-            messages = list(manifest_check.check(root, [{'manifest_path': path, 'name': 'youtfast-demo'}]))
+            messages = list(manifest_check.check(root, [{'manifest_path': path, 'name': 'oddeinr-demo'}]))
             self.assertTrue(any('unsafe_code' in m for m in messages))
             self.assertTrue(any('inherit [lints]' in m for m in messages))
             self.assertTrue(any('declare foo' in m for m in messages))

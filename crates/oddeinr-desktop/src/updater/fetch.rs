@@ -13,7 +13,8 @@ use super::{
     ReleaseInfo, Version,
 };
 
-const LATEST_RELEASE_API: &str = "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest";
+const LATEST_RELEASE_API: &str =
+    "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest";
 
 const MAX_API_BYTES: usize = 256 * 1024;
 pub(super) const MAX_CHECKSUMS_BYTES: usize = 64 * 1024;
@@ -395,16 +396,16 @@ mod tests {
             "body": "### Added\n- Automatic minor and patch updates with changelog display.\n\n### Fixed\n- Faster startup.",
             "assets": [
                 {
-                    "name": "youtfast-v0.3.0-x86_64-unknown-linux-gnu.tar.gz",
-                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/youtfast-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+                    "name": "oddeinr-v0.3.0-x86_64-unknown-linux-gnu.tar.gz",
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/oddeinr-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
                 },
                 {
-                    "name": "youtfast-0.3.0-1-x86_64.pkg.tar.zst",
-                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/youtfast-0.3.0-1-x86_64.pkg.tar.zst"
+                    "name": "oddeinr-0.3.0-1-x86_64.pkg.tar.zst",
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/oddeinr-0.3.0-1-x86_64.pkg.tar.zst"
                 },
                 {
-                    "name": "youtfast-v0.3.0-x86_64-windows-setup.exe",
-                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/youtfast-v0.3.0-x86_64-windows-setup.exe"
+                    "name": "oddeinr-v0.3.0-x86_64-windows-setup.exe",
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/oddeinr-v0.3.0-x86_64-windows-setup.exe"
                 },
                 {
                     "name": "checksums.txt",
@@ -427,7 +428,7 @@ mod tests {
         );
         assert_eq!(
             info.asset_name.as_deref(),
-            Some("youtfast-v0.3.0-x86_64-unknown-linux-gnu.tar.gz")
+            Some("oddeinr-v0.3.0-x86_64-unknown-linux-gnu.tar.gz")
         );
 
         let arch = parse_release_json_for(
@@ -442,7 +443,7 @@ mod tests {
         .unwrap();
         assert_eq!(
             arch.asset_name.as_deref(),
-            Some("youtfast-0.3.0-1-x86_64.pkg.tar.zst")
+            Some("oddeinr-0.3.0-1-x86_64.pkg.tar.zst")
         );
         assert!(arch.can_self_update());
         assert!(!arch.can_auto_update());
@@ -471,20 +472,18 @@ mod tests {
 
     #[test]
     fn checksum_verification_accepts_valid_digest_and_rejects_tampered_bytes() {
-        let payload = b"synthetic-youtfast-binary-payload";
+        let payload = b"synthetic-oddeinr-binary-payload";
         let expected: String = Sha256::digest(payload)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect();
         let checksums = format!(
-            "{expected}  youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz\n\
+            "{expected}  oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz\n\
              0000000000000000000000000000000000000000000000000000000000000000  other.zip\n"
         );
-        let parsed = parse_checksum_for(
-            &checksums,
-            "youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz",
-        )
-        .unwrap();
+        let parsed =
+            parse_checksum_for(&checksums, "oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz")
+                .unwrap();
         assert_eq!(parsed, expected);
         assert!(verify_sha256(payload, &parsed));
         assert!(!verify_sha256(b"tampered-payload", &parsed));
@@ -592,9 +591,9 @@ mod tests {
     fn checksum_parser_skips_blank_and_comment_lines_and_prereleases_are_ignored() {
         let checksums = "\n# Release checksums\n\n\
             aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa  other.tar.gz\n\
-            bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb *youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz\n";
+            bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb *oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz\n";
         assert_eq!(
-            parse_checksum_for(checksums, "youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz")
+            parse_checksum_for(checksums, "oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz")
                 .as_deref(),
             Some("bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb")
         );

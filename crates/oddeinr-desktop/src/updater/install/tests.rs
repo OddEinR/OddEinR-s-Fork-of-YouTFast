@@ -13,8 +13,8 @@ fn linux_update_verifies_adjacent_candidate_before_replacing_target() {
     std::fs::create_dir_all(&cache).unwrap();
     std::fs::create_dir_all(&install).unwrap();
     let source = cache.join("candidate");
-    let target = install.join("youtfast");
-    std::fs::write(&source, b"#!/bin/sh\nprintf 'youtfast 1.2.3\\n'\n").unwrap();
+    let target = install.join("oddeinr");
+    std::fs::write(&source, b"#!/bin/sh\nprintf 'oddeinr 1.2.3\\n'\n").unwrap();
     std::fs::write(&target, b"old install").unwrap();
 
     let prepared = prepare_verified_adjacent_file(&source, &target, "1.2.3").unwrap();
@@ -22,7 +22,7 @@ fn linux_update_verifies_adjacent_candidate_before_replacing_target() {
     replace_prepared_file(&prepared, &target).unwrap();
     assert_eq!(
         std::fs::read(&target).unwrap(),
-        b"#!/bin/sh\nprintf 'youtfast 1.2.3\\n'\n"
+        b"#!/bin/sh\nprintf 'oddeinr 1.2.3\\n'\n"
     );
 
     std::fs::write(&source, b"#!/bin/sh\nexit 1\n").unwrap();
@@ -34,7 +34,7 @@ fn linux_update_verifies_adjacent_candidate_before_replacing_target() {
     );
     assert_eq!(
         std::fs::read(&target).unwrap(),
-        b"#!/bin/sh\nprintf 'youtfast 1.2.3\\n'\n"
+        b"#!/bin/sh\nprintf 'oddeinr 1.2.3\\n'\n"
     );
     let _ = std::fs::remove_dir_all(&root);
 }
@@ -69,31 +69,31 @@ fn etxtbsy_retry_recovers_transient_busy_without_retrying_other_errors() {
 fn install_archive_verifies_new_binary_and_replaces_atomically() {
     let root = test_root("install");
     let _ = std::fs::remove_dir_all(&root);
-    let pkg_dir = root.join("youtfast-v0.2.1-x86_64-unknown-linux-gnu");
+    let pkg_dir = root.join("oddeinr-v0.2.1-x86_64-unknown-linux-gnu");
     std::fs::create_dir_all(&pkg_dir).unwrap();
-    let candidate = b"#!/bin/sh\ncase \"$0\" in */.youtfast-update-*.tmp) echo youtfast 0.2.1;; *) exit 1;; esac\n";
-    std::fs::write(pkg_dir.join("youtfast"), candidate).unwrap();
+    let candidate = b"#!/bin/sh\ncase \"$0\" in */.oddeinr-update-*.tmp) echo oddeinr 0.2.1;; *) exit 1;; esac\n";
+    std::fs::write(pkg_dir.join("oddeinr"), candidate).unwrap();
 
-    let archive_path = root.join("youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz");
+    let archive_path = root.join("oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz");
     let status = std::process::Command::new("tar")
         .args([
             "-czf",
             &archive_path.to_string_lossy(),
             "-C",
             &root.to_string_lossy(),
-            "youtfast-v0.2.1-x86_64-unknown-linux-gnu",
+            "oddeinr-v0.2.1-x86_64-unknown-linux-gnu",
         ])
         .status()
         .unwrap();
     assert!(status.success());
 
-    let target_exe = root.join("installed-youtfast");
-    std::fs::write(&target_exe, b"#!/bin/sh\necho youtfast 0.2.0\n").unwrap();
+    let target_exe = root.join("installed-oddeinr");
+    std::fs::write(&target_exe, b"#!/bin/sh\necho oddeinr 0.2.0\n").unwrap();
     let archive_bytes = std::fs::read(&archive_path).unwrap();
 
     install_archive(
         &archive_bytes,
-        "youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+        "oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz",
         "0.2.1",
         &target_exe,
         &root,
@@ -109,30 +109,30 @@ fn install_archive_verifies_new_binary_and_replaces_atomically() {
 fn install_archive_keeps_existing_binary_when_new_binary_fails_smoke_test() {
     let root = test_root("incompatible");
     let _ = std::fs::remove_dir_all(&root);
-    let pkg_dir = root.join("youtfast-v0.2.1-x86_64-unknown-linux-gnu");
+    let pkg_dir = root.join("oddeinr-v0.2.1-x86_64-unknown-linux-gnu");
     std::fs::create_dir_all(&pkg_dir).unwrap();
-    std::fs::write(pkg_dir.join("youtfast"), b"#!/bin/sh\nexit 127\n").unwrap();
+    std::fs::write(pkg_dir.join("oddeinr"), b"#!/bin/sh\nexit 127\n").unwrap();
 
-    let archive_path = root.join("youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz");
+    let archive_path = root.join("oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz");
     let status = std::process::Command::new("tar")
         .args([
             "-czf",
             &archive_path.to_string_lossy(),
             "-C",
             &root.to_string_lossy(),
-            "youtfast-v0.2.1-x86_64-unknown-linux-gnu",
+            "oddeinr-v0.2.1-x86_64-unknown-linux-gnu",
         ])
         .status()
         .unwrap();
     assert!(status.success());
 
-    let target_exe = root.join("installed-youtfast");
-    std::fs::write(&target_exe, b"#!/bin/sh\necho youtfast 0.2.0\n").unwrap();
+    let target_exe = root.join("installed-oddeinr");
+    std::fs::write(&target_exe, b"#!/bin/sh\necho oddeinr 0.2.0\n").unwrap();
     let archive_bytes = std::fs::read(&archive_path).unwrap();
 
     let err = install_archive(
         &archive_bytes,
-        "youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz",
+        "oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz",
         "0.2.1",
         &target_exe,
         &root,
@@ -141,7 +141,7 @@ fn install_archive_keeps_existing_binary_when_new_binary_fails_smoke_test() {
     assert_eq!(err, ERROR_INCOMPATIBLE);
     assert_eq!(
         std::fs::read_to_string(&target_exe).unwrap(),
-        "#!/bin/sh\necho youtfast 0.2.0\n"
+        "#!/bin/sh\necho oddeinr 0.2.0\n"
     );
     let _ = std::fs::remove_dir_all(&root);
 }
@@ -153,9 +153,9 @@ fn install_release_to_rejects_flatpak_and_bad_checksum_without_touching_existing
     let _ = std::fs::remove_dir_all(&root);
     let cache = root.join("cache");
     std::fs::create_dir_all(&cache).unwrap();
-    let target_exe = root.join("bin/youtfast");
+    let target_exe = root.join("bin/oddeinr");
     std::fs::create_dir_all(target_exe.parent().unwrap()).unwrap();
-    std::fs::write(&target_exe, b"#!/bin/sh\necho youtfast 0.2.0\n").unwrap();
+    std::fs::write(&target_exe, b"#!/bin/sh\necho oddeinr 0.2.0\n").unwrap();
 
     let flatpak_release = ReleaseInfo {
             version: "0.2.1".into(),
@@ -164,8 +164,8 @@ fn install_release_to_rejects_flatpak_and_bad_checksum_without_touching_existing
             install_supported: false,
             changelog: String::new(),
             html_url: RELEASES_URL.into(),
-            asset_name: Some("youtfast-v0.2.1-x86_64.flatpak".into()),
-            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.1/youtfast-v0.2.1-x86_64.flatpak".into()),
+            asset_name: Some("oddeinr-v0.2.1-x86_64.flatpak".into()),
+            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.1/oddeinr-v0.2.1-x86_64.flatpak".into()),
             checksums_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.1/checksums.txt".into()),
         };
     assert_eq!(
@@ -173,28 +173,24 @@ fn install_release_to_rejects_flatpak_and_bad_checksum_without_touching_existing
         ERROR_UNSUPPORTED
     );
 
-    let pkg_dir = root.join("youtfast-v0.2.1-x86_64-unknown-linux-gnu");
+    let pkg_dir = root.join("oddeinr-v0.2.1-x86_64-unknown-linux-gnu");
     std::fs::create_dir_all(&pkg_dir).unwrap();
-    std::fs::write(
-        pkg_dir.join("youtfast"),
-        b"#!/bin/sh\necho youtfast 0.2.1\n",
-    )
-    .unwrap();
-    let archive_path = root.join("youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz");
+    std::fs::write(pkg_dir.join("oddeinr"), b"#!/bin/sh\necho oddeinr 0.2.1\n").unwrap();
+    let archive_path = root.join("oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz");
     let status = std::process::Command::new("tar")
         .args([
             "-czf",
             &archive_path.to_string_lossy(),
             "-C",
             &root.to_string_lossy(),
-            "youtfast-v0.2.1-x86_64-unknown-linux-gnu",
+            "oddeinr-v0.2.1-x86_64-unknown-linux-gnu",
         ])
         .status()
         .unwrap();
     assert!(status.success());
     let archive_bytes = std::fs::read(&archive_path).unwrap();
     let wrong_sha = "0".repeat(64);
-    let checksums = format!("{wrong_sha}  youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz\n");
+    let checksums = format!("{wrong_sha}  oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz\n");
 
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let port = listener.local_addr().unwrap().port();
@@ -225,9 +221,9 @@ fn install_release_to_rejects_flatpak_and_bad_checksum_without_touching_existing
         install_supported: true,
         changelog: String::new(),
         html_url: RELEASES_URL.into(),
-        asset_name: Some("youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz".into()),
+        asset_name: Some("oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz".into()),
         asset_url: Some(format!(
-            "http://127.0.0.1:{port}/youtfast-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
+            "http://127.0.0.1:{port}/oddeinr-v0.2.1-x86_64-unknown-linux-gnu.tar.gz"
         )),
         checksums_url: Some(format!("http://127.0.0.1:{port}/checksums.txt")),
     };
@@ -236,7 +232,7 @@ fn install_release_to_rejects_flatpak_and_bad_checksum_without_touching_existing
     assert_eq!(err, ERROR_INTEGRITY);
     assert_eq!(
         std::fs::read_to_string(&target_exe).unwrap(),
-        "#!/bin/sh\necho youtfast 0.2.0\n"
+        "#!/bin/sh\necho oddeinr 0.2.0\n"
     );
 
     // cleanup_stale_staging removes older pending versions and preserves newer ones.

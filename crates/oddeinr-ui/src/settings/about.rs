@@ -1,6 +1,6 @@
 //! The About settings group: version status, updates, and changelog notes.
 
-use egui::{CornerRadius, RichText, Ui};
+use egui::{RichText, Ui};
 use oddeinr_i18n::{format as trf, gettext as tr};
 
 use super::{CONTROL_WIDTH, setting_row, switch_row};
@@ -412,7 +412,8 @@ mod tests {
             method: InstallMethod::Flatpak,
             install_supported: false,
             changelog: String::new(),
-            html_url: "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v1.0.0".into(),
+            html_url: "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v1.0.0"
+                .into(),
             asset_name: Some("youtfast-v1.0.0-x86_64.flatpak".into()),
             asset_url: None,
             checksums_url: None,

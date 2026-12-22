@@ -38,6 +38,7 @@ pub use downloads::{
 };
 pub use history_cache::HistoryCache;
 pub use listing_caches::{AccountSubscriptionsIndex, ChannelActivity, ListingCaches};
+pub use oddeinr_backend::YouTubeRequestStatus;
 pub use selection::Selection;
 pub use snapshots::{CachedStreams, PlaybackSnapshot, PlayingContext, TabSnapshot, WatchSnapshot};
 pub use state::{
@@ -45,7 +46,6 @@ pub use state::{
     apply_sidebar_action, sidebar_uses_automatic_rail,
 };
 pub use watch::failure_message;
-pub use oddeinr_backend::YouTubeRequestStatus;
 
 use frame::focus;
 use lifecycle::{DETAILS_KEPT, RATINGS_KEPT};

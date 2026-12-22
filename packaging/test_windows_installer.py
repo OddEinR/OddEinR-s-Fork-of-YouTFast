@@ -23,19 +23,19 @@ class WindowsInstallerTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
 
     def test_nsi_uses_per_user_dir_explicit_files_and_skips_nested_winget_when_silent(self):
-        bundle = self.root / "youtfast-v0.6.2-x86_64-pc-windows-gnu"
+        bundle = self.root / "oddeinr-v0.6.2-x86_64-pc-windows-gnu"
         (bundle / "native-licenses/mpv").mkdir(parents=True)
-        (bundle / "youtfast.exe").write_bytes(b"exe")
+        (bundle / "oddeinr.exe").write_bytes(b"exe")
         (bundle / "libmpv-2.dll").write_bytes(b"dll")
         (bundle / "native-licenses/mpv/LICENSE").write_text("GPL")
-        out_file = self.root / "youtfast-v0.6.2-x86_64-windows-setup.exe"
+        out_file = self.root / "oddeinr-v0.6.2-x86_64-windows-setup.exe"
 
         nsi = windows_installer.render_nsi("0.6.2", bundle, out_file)
 
         self.assertIn('InstallDir "$LOCALAPPDATA\\Programs\\OER-YT"', nsi)
         self.assertIn("RequestExecutionLevel user", nsi)
         self.assertIn('VIProductVersion "0.6.2.0"', nsi)
-        self.assertIn('File "/oname=youtfast.exe"', nsi)
+        self.assertIn('File "/oname=oddeinr.exe"', nsi)
         self.assertIn('File "/oname=libmpv-2.dll"', nsi)
         self.assertIn('SetOutPath "$INSTDIR\\native-licenses\\mpv"', nsi)
         self.assertIn('Delete "$INSTDIR\\native-licenses\\mpv\\LICENSE"', nsi)
@@ -47,7 +47,7 @@ class WindowsInstallerTests(unittest.TestCase):
     def test_rejects_bundle_missing_executable_or_bad_version(self):
         bundle = self.root / "empty"
         bundle.mkdir()
-        with self.assertRaisesRegex(ValueError, "youtfast.exe"):
+        with self.assertRaisesRegex(ValueError, "oddeinr.exe"):
             windows_installer.render_nsi("0.6.2", bundle, self.root / "out.exe")
         with self.assertRaisesRegex(ValueError, "MAJOR.MINOR.PATCH"):
             windows_installer.vi_product_version("0.6.2-rc1")

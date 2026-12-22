@@ -12,8 +12,8 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 use std::time::{Duration, Instant};
 
 use image::ImageEncoder;
-use serde_json::{Value, json};
 use oddeinr_youtube::{innertube, thumbs};
+use serde_json::{Value, json};
 
 struct RemoveDirOnDrop(PathBuf);
 impl Drop for RemoveDirOnDrop {

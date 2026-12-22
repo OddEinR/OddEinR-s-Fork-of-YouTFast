@@ -302,9 +302,9 @@ fn retry_on_failed_typed_search_requests_a_refresh() {
 
 #[test]
 fn a_youtube_pause_disables_listing_retry_and_pagination_but_not_local_rows() {
-    use std::time::{Duration, Instant};
     use oddeinr_app::YouTubeRequestStatus;
     use oddeinr_core::model::{Channel, FeedFilter, Fetch, View};
+    use std::time::{Duration, Instant};
 
     let mut state = State {
         view: View::Results,

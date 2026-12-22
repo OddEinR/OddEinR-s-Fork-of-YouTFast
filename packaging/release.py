@@ -10,7 +10,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.oddeinr.OER-YT"   
+APP_ID = "io.github.OddEinR.YouTFast"   
 REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
 SEMVER = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
 PUBLIC_FILES = [
@@ -21,7 +21,7 @@ PUBLIC_FILES = [
     "packaging/arch/README.md", "assets/icons/LICENSE.txt",
     "assets/fonts/NotoEmoji-LICENSE.txt", "assets/fonts/NotoFallback-LICENSE.txt",
     "assets/fonts/OpenMoji-LICENSE.txt",
-    "packaging/icons/youtfast.svg", "assets/screenshots/search.png",
+    "packaging/icons/oddeinr.svg", "assets/screenshots/search.png",
 ]
 
 
@@ -67,7 +67,7 @@ def check(root=ROOT, tag=None, candidate=False):
     current = version(root)
     validate_tag(tag or f"v{current}", current)
     lock = tomllib.loads((root / "Cargo.lock").read_text(encoding="utf-8"))
-    package = next(item for item in lock["package"] if item["name"] == "youtfast")
+    package = next(item for item in lock["package"] if item["name"] == "oddeinr")
     if package["version"] != current:
         raise ValueError("Cargo.lock version does not match Cargo.toml")
     metadata = ET.parse(root / f"packaging/flatpak/{APP_ID}.metainfo.xml").getroot()
@@ -104,13 +104,13 @@ def copy_public_files(directory):
 
 def linux():
     current = check()
-    name = f"youtfast-v{current}-x86_64-unknown-linux-gnu"
+    name = f"oddeinr-v{current}-x86_64-unknown-linux-gnu"
     dist = ROOT / "dist"
     directory = dist / name
     directory.mkdir(parents=True, exist_ok=False)
-    shutil.copy2(ROOT / "target/release/youtfast", directory / "youtfast")
+    shutil.copy2(ROOT / "target/release/oddeinr", directory / "oddeinr")
     copy_public_files(directory)
-    for item in ["packaging/portable.txt", "packaging/applications/youtfast.desktop", "packaging/icons/youtfast.svg", ]:
+    for item in ["packaging/portable.txt", "packaging/applications/oddeinr.desktop", "packaging/icons/oddeinr.svg", ]:
         output = directory / item
         output.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / item, output)
@@ -122,7 +122,7 @@ def source():
     current = check()
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
-    name = f"youtfast-v{current}-source-with-dependencies"
+    name = f"oddeinr-v{current}-source-with-dependencies"
     directory = dist / name
     directory.mkdir(exist_ok=False)
     exported = dist / "source-tree.tar"
@@ -166,7 +166,7 @@ def bump_manifest(text, old, new):
 def bump_lock(text, old, new):
     """Cargo.lock: the workspace's own crates, which have no `source`."""
     members = [item["name"] for item in tomllib.loads(text)["package"]
-               if item["name"].startswith("youtfast") and "source" not in item]
+               if item["name"].startswith("oddeinr") and "source" not in item]
     for name in members:
         text, count = re.subn(rf'^(name = "{re.escape(name)}"\nversion = )"{re.escape(old)}"$',
                               rf'\1"{new}"', text, flags=re.MULTILINE)
@@ -283,7 +283,7 @@ def publication_notes(checksums, root=ROOT):
         "`curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh`\n"
         "- **Windows** (PowerShell): `irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex`, "
         "or the `x86_64-windows-setup.exe` below\n"
-        "- **macOS** (Apple Silicon): `brew install --cask OddEinR/tap/youtfast`\n"
+        "- **macOS** (Apple Silicon): `brew install --cask OddEinR/tap/oddeinr`\n"
         f"- Every system, step by step: [installation guide]({REPO_URL}/blob/v{current}/docs/install.md)\n\n"
         "## SHA-256 checksums\n\n"
         f"```text\n{digests}\n```\n\n"
@@ -300,7 +300,7 @@ if __name__ == "__main__":
     check_command = commands.add_parser("check", help="Validate version, metadata, changelog and notes")
     check_command.add_argument("--tag")
     check_command.add_argument("--candidate", action="store_true", help="Allow a pending publication date for non-publishing dry runs")
-    commands.add_parser("linux", help="Package target/release/youtfast")
+    commands.add_parser("linux", help="Package target/release/oddeinr")
     commands.add_parser("source", help="Archive the source with locked dependencies")
     prepare_command = commands.add_parser("prepare", help="Bump to a new version and draft its notes")
     prepare_command.add_argument("version")

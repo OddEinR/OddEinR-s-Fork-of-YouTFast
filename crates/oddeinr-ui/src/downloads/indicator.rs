@@ -62,7 +62,11 @@ pub(crate) fn top_bar_indicator(ui: &mut Ui, state: &mut State, actions: &mut Ve
 
     if active_count > 0 {
         let center = button.rect.right_bottom() + vec2(-6.0, -6.0);
-        painter.rect_filled(egui::Rect::from_center_size(center, egui::Vec2::splat(15.0)), egui::CornerRadius::ZERO, ring_color);
+        painter.rect_filled(
+            egui::Rect::from_center_size(center, egui::Vec2::splat(15.0)),
+            egui::CornerRadius::ZERO,
+            ring_color,
+        );
         let badge = match active_count {
             1 => "1",
             2 => "2",

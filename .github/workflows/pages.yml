@@ -9,7 +9,7 @@ on:
       - 'tools/site_locale.py'
       - 'tools/test_site.py'
       - 'assets/screenshots/**'
-      - 'packaging/icons/youtfast.svg'
+      - 'packaging/icons/oddeinr.svg'
       - '.github/workflows/pages.yml'
   pull_request:
     branches: [main]

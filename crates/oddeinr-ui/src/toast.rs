@@ -1,8 +1,7 @@
 //! Notices shown as toasts at the bottom right.
 
 use super::{
-    Action, CornerRadius, Frame, Icon, Margin, RichText, State, Stroke, View, player, theme, tr,
-    vec2, widgets,
+    Action, Frame, Icon, Margin, RichText, State, Stroke, View, player, theme, tr, vec2, widgets,
 };
 
 /// The last notice as a toast at the bottom right: an icon (the alert one
@@ -19,7 +18,7 @@ pub(super) fn notice_toast(ctx: &egui::Context, state: &State, actions: &mut Vec
         return;
     };
     let palette = &state.palette;
-    let spec = state.applied_interface_style.spec();
+    let _spec = state.applied_interface_style.spec();
     let is_error = notice.starts_with("Could not");
     let (icon, tint, border) = if is_error {
         (Icon::Alert, palette.red, palette.red.gamma_multiply(0.55))

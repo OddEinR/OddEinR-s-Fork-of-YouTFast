@@ -18,7 +18,7 @@ $Version = if ($env:YOUTFAST_VERSION) { $env:YOUTFAST_VERSION.Trim().TrimStart('
 
 if (-not $Version) {
     Write-Host 'Checking latest OER-YT release...'
-    $Release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ 'User-Agent' = 'youtfast-installer' }
+    $Release = Invoke-RestMethod -Uri "https://api.github.com/repos/$Repo/releases/latest" -Headers @{ 'User-Agent' = 'oddeinr-installer' }
     $Version = ($Release.tag_name -replace '^v', '').Trim()
 }
 
@@ -27,8 +27,8 @@ if ($Version -notmatch '^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$') {
 }
 
 $BaseUrl = "https://github.com/$Repo/releases/download/v$Version"
-$Asset = "youtfast-v$Version-x86_64-windows-setup.exe"
-$WorkDir = Join-Path ([IO.Path]::GetTempPath()) ("youtfast-install-" + [Guid]::NewGuid().ToString('N'))
+$Asset = "oddeinr-v$Version-x86_64-windows-setup.exe"
+$WorkDir = Join-Path ([IO.Path]::GetTempPath()) ("oddeinr-install-" + [Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $WorkDir -Force | Out-Null
 
 try {

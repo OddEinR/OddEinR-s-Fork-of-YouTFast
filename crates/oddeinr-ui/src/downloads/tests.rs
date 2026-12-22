@@ -1,10 +1,10 @@
 use super::indicator::top_bar_tooltip;
 use super::*;
 use egui::Pos2;
-use std::path::PathBuf;
 use oddeinr_app::DownloadStatus;
 use oddeinr_appearance::theme;
 use oddeinr_core::download::{DownloadError, DownloadQuality, DownloadTools};
+use std::path::PathBuf;
 
 fn sample_record(n: usize, state: DownloadState) -> DownloadRecord {
     let id = format!("{n:011}");

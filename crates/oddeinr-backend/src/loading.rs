@@ -1,10 +1,10 @@
 //! One watched load per slot; replacing the task also aborts its outstanding work.
 
 use crate::{Context, Event, Payload, Request, Slot, recommendations};
-use std::time::Duration;
-use tokio::time::Instant;
 use oddeinr_core::model::PageItems;
 use oddeinr_youtube::innertube;
+use std::time::Duration;
+use tokio::time::Instant;
 
 /// A load may not outlive this: a request that never answers shows the
 /// listing as failed, with a fixed message, rather than a spinner forever.

@@ -10,7 +10,7 @@ from release import ROOT, check, workspace_package
 
 def render(archive, output, root=ROOT):
     current = check(root)
-    expected = f"youtfast-v{current}-source-with-dependencies.tar.gz"
+    expected = f"oddeinr-v{current}-source-with-dependencies.tar.gz"
     if archive.name != expected or not archive.is_file():
         raise ValueError(f"Expected the final {expected} source asset")
     with archive.open("rb") as source:
@@ -34,6 +34,6 @@ if __name__ == "__main__":
     parser.add_argument("archive", type=Path)
     args = parser.parse_args()
     current = check()
-    directory = render(args.archive, ROOT / "dist/aur/youtfast")
-    with tarfile.open(ROOT / f"dist/youtfast-v{current}-aur.tar.gz", "w:gz") as bundle:
-        bundle.add(directory, arcname="youtfast")
+    directory = render(args.archive, ROOT / "dist/aur/oddeinr")
+    with tarfile.open(ROOT / f"dist/oddeinr-v{current}-aur.tar.gz", "w:gz") as bundle:
+        bundle.add(directory, arcname="oddeinr")

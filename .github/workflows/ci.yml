@@ -160,7 +160,7 @@ jobs:
         run: |
           python3 -m unittest discover -s packaging -p 'test_*.py'
           python3 packaging/release.py check
-          desktop-file-validate packaging/applications/youtfast.desktop
+          desktop-file-validate packaging/applications/oddeinr.desktop
           appstreamcli validate --no-net packaging/flatpak/io.github.OddEinR.YouTFast.metainfo.xml
       # A released binary pinned by digest; no third-party action.
       - name: Dependency advisories and licences
@@ -209,7 +209,7 @@ jobs:
       - name: Build and version smoke test
         run: |
           cargo build --locked --profile ci
-          test "$(target/ci/youtfast --version)" = "youtfast $(python3 packaging/release.py check)"
+          test "$(target/ci/oddeinr --version)" = "oddeinr $(python3 packaging/release.py check)"
 
   windows:
     needs: changes
@@ -245,7 +245,7 @@ jobs:
           export LIBRARY_PATH=/ucrt64/lib
           cargo test --locked --profile ci --all-targets --all-features --target x86_64-pc-windows-gnu
           cargo build --locked --profile ci --target x86_64-pc-windows-gnu
-          target/x86_64-pc-windows-gnu/ci/youtfast.exe --version
+          target/x86_64-pc-windows-gnu/ci/oddeinr.exe --version
 
   release-gate:
     name: release-gate

@@ -1,10 +1,10 @@
 use super::files::delete_files;
+use oddeinr_core::download::{DownloadError, DownloadTools};
+use oddeinr_youtube::download::{DownloadArgs, DownloadOutput, Line};
 use std::future::Future;
 use std::path::{Path, PathBuf};
 use std::pin::Pin;
 use tokio::sync::watch;
-use oddeinr_core::download::{DownloadError, DownloadTools};
-use oddeinr_youtube::download::{DownloadArgs, DownloadOutput, Line};
 
 pub(crate) type RunFuture =
     Pin<Box<dyn Future<Output = Result<DownloadOutput, DownloadError>> + Send>>;

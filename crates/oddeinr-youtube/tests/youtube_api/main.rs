@@ -9,8 +9,8 @@ mod live;
 mod lockups;
 mod watch;
 
-use serde_json::Value;
 use oddeinr_youtube::innertube;
+use serde_json::Value;
 
 fn parse_videos(json: &str) -> Vec<oddeinr_core::model::Video> {
     let val: Value = serde_json::from_str(json).unwrap();

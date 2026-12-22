@@ -21,17 +21,17 @@ class ChannelsTests(unittest.TestCase):
             manifest["sdk-extensions"],
             ["org.freedesktop.Sdk.Extension.rust-stable"],
         )
-        youtfast = next(m for m in manifest["modules"] if m["name"] == "youtfast")
+        oddeinr = next(m for m in manifest["modules"] if m["name"] == "oddeinr")
         self.assertEqual(
-            youtfast["build-commands"][0],
+            oddeinr["build-commands"][0],
             "cargo build --release --locked --offline",
         )
         self.assertEqual(
-            youtfast["sources"],
+            oddeinr["sources"],
             [
                 {
                     "type": "archive",
-                    "url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.0/youtfast-v0.2.0-source-with-dependencies.tar.gz",
+                    "url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.0/oddeinr-v0.2.0-source-with-dependencies.tar.gz",
                     "sha256": digest,
                 }
             ],
@@ -57,30 +57,30 @@ class ChannelsTests(unittest.TestCase):
         self.assertIn("Scope: user", installer_yaml)
         self.assertIn("PackageIdentifier: yt-dlp.yt-dlp", installer_yaml)
         self.assertIn("PackageIdentifier: DenoLand.Deno", installer_yaml)
-        self.assertIn("youtfast-v0.2.0-x86_64-windows-setup.exe", installer_yaml)
+        self.assertIn("oddeinr-v0.2.0-x86_64-windows-setup.exe", installer_yaml)
         self.assertIn(f"InstallerSha256: {digest.upper()}", installer_yaml)
         self.assertIn("License: GPL-3.0-only", locale_yaml)
 
     def test_homebrew_cask_declares_dependencies_app_and_binary(self):
         digest = "C" * 64
         cask = channels.render_homebrew_cask("0.2.0", digest)
-        self.assertIn('cask "youtfast" do', cask)
+        self.assertIn('cask "oddeinr" do', cask)
         self.assertIn('version "0.2.0"', cask)
         self.assertIn(f'sha256 "{digest.lower()}"', cask)
         self.assertIn("depends_on macos: :sequoia", cask)
         self.assertIn('depends_on formula: "deno"', cask)
         self.assertIn('depends_on formula: "yt-dlp"', cask)
-        self.assertIn('app "youtfast-v#{version}-aarch64-apple-darwin/OER-YT.app"', cask)
-        self.assertIn('binary "#{appdir}/OER-YT.app/Contents/MacOS/youtfast"', cask)
+        self.assertIn('app "oddeinr-v#{version}-aarch64-apple-darwin/OER-YT.app"', cask)
+        self.assertIn('binary "#{appdir}/OER-YT.app/Contents/MacOS/oddeinr"', cask)
 
     def test_build_channels_writes_all_three_manifests(self):
         current = channels.check()
         with tempfile.TemporaryDirectory() as tmp:
             dist = Path(tmp)
             for name in [
-                f"youtfast-v{current}-source-with-dependencies.tar.gz",
-                f"youtfast-v{current}-x86_64-windows-setup.exe",
-                f"youtfast-v{current}-aarch64-apple-darwin.zip",
+                f"oddeinr-v{current}-source-with-dependencies.tar.gz",
+                f"oddeinr-v{current}-x86_64-windows-setup.exe",
+                f"oddeinr-v{current}-aarch64-apple-darwin.zip",
             ]:
                 (dist / name).write_bytes(name.encode())
             out = channels.build_channels(dist, dist / "channels")
@@ -88,7 +88,7 @@ class ChannelsTests(unittest.TestCase):
             self.assertTrue((out / "winget/OddEinR.OddEinR.yaml").is_file())
             self.assertTrue((out / "winget/OddEinR.OddEinR.installer.yaml").is_file())
             self.assertTrue((out / "winget/OddEinR.OddEinR.locale.en-US.yaml").is_file())
-            self.assertTrue((out / "homebrew/Casks/youtfast.rb").is_file())
+            self.assertTrue((out / "homebrew/Casks/oddeinr.rb").is_file())
 
 
 if __name__ == "__main__":

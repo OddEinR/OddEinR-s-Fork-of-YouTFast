@@ -55,9 +55,9 @@ def collect_dlls(binary, prefix, system, inspect):
 
 def windows(binary, prefix, dist):
     current = check()
-    directory = dist / f"youtfast-v{current}-x86_64-pc-windows-gnu"
+    directory = dist / f"oddeinr-v{current}-x86_64-pc-windows-gnu"
     directory.mkdir(parents=True, exist_ok=False)
-    shutil.copy2(binary, directory / "youtfast.exe")
+    shutil.copy2(binary, directory / "oddeinr.exe")
     system = Path(os.environ["SystemRoot"]) / "System32"
     libraries = collect_dlls(binary, prefix, system,
                             lambda path: run(prefix / "bin/objdump.exe", "-p", path))
@@ -82,7 +82,7 @@ def windows(binary, prefix, dist):
     shutil.copytree(licenses, directory / "native-licenses")
     copy_public_files(directory)
     (directory / "INSTALL.txt").write_text(
-        "OER-YT Windows x86_64 release candidate. Extract the entire ZIP, then run youtfast.exe.\n"
+        "OER-YT Windows x86_64 release candidate. Extract the entire ZIP, then run oddeinr.exe.\n"
         "libmpv 0.42+ and its imported DLLs are included; keep them beside the executable.\n"
         "Install current yt-dlp and Deno separately and make them available on PATH.\n"
         "Browser-session import additionally needs Python with the yt_dlp module.\n"
@@ -168,11 +168,11 @@ def macos(binary, dist):
     current = check()
     if run("uname", "-m").strip() != "arm64":
         raise ValueError("The macOS candidate currently targets Apple Silicon only")
-    directory = dist / f"youtfast-v{current}-aarch64-apple-darwin"
+    directory = dist / f"oddeinr-v{current}-aarch64-apple-darwin"
     app = directory / "OER-YT.app/Contents"
     executable_dir = app / "MacOS"
     executable_dir.mkdir(parents=True, exist_ok=False)
-    executable = executable_dir / "youtfast"
+    executable = executable_dir / "oddeinr"
     shutil.copy2(binary, executable)
     if run("lipo", "-archs", executable).strip() != "arm64":
         raise ValueError("The executable architecture does not match the macOS asset")
@@ -180,15 +180,15 @@ def macos(binary, dist):
         plistlib.dump({
             "CFBundleName": "OER-YT", "CFBundleDisplayName": "OER-YT",
             "CFBundleIdentifier": "io.github.OddEinR.YouTFast",
-            "CFBundleExecutable": "youtfast", "CFBundlePackageType": "APPL",
+            "CFBundleExecutable": "oddeinr", "CFBundlePackageType": "APPL",
             "CFBundleShortVersionString": current, "CFBundleVersion": current,
             "LSMinimumSystemVersion": "15.0", "NSHighResolutionCapable": True,
             # Finder, Launchpad and the Dock before launch show the bundle's icon.
-            "CFBundleIconFile": "youtfast.icns",
+            "CFBundleIconFile": "oddeinr.icns",
             "LSEnvironment": {"PATH": "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"},
         }, output)
     (app / "Resources").mkdir()
-    shutil.copy2(ROOT / "packaging/icons/youtfast.icns", app / "Resources/youtfast.icns")
+    shutil.copy2(ROOT / "packaging/icons/oddeinr.icns", app / "Resources/oddeinr.icns")
     verify_macos_mpv_source(executable, Path(run("brew", "--prefix", "mpv").strip()),
                             lambda path: run("otool", "-L", path),
                             lambda path: run("otool", "-l", path))
@@ -221,7 +221,7 @@ def macos(binary, dist):
         formula_sources = installed / ".brew"
         if formula_sources.is_dir():
             shutil.copytree(formula_sources, destination / "formula")
-    copy_public_files(resources / "youtfast")
+    copy_public_files(resources / "oddeinr")
     copy_public_files(directory)
     (directory / "INSTALL.txt").write_text(
         "OER-YT macOS 15+ Apple Silicon release candidate.\n"
@@ -234,7 +234,7 @@ def macos(binary, dist):
         "Interactive QA and matching native sources remain publication gates.\n"
     )
     # Recover missing notices in both assets before signing the application.
-    sources = dist / "native-sources" / f"youtfast-v{current}-macos-native-sources"
+    sources = dist / "native-sources" / f"oddeinr-v{current}-macos-native-sources"
     sources.mkdir(parents=True, exist_ok=False)
     identities = collect_macos(directory, sources)
     archive_sources(sources, dist / f"{sources.name}.tar.gz", identities)

@@ -240,25 +240,25 @@ do_uninstall() {
     removed=1
   fi
 
-  local_bin="${HOME}/.local/bin/youtfast"
+  local_bin="${HOME}/.local/bin/oddeinr"
   local_desktop="${HOME}/.local/share/applications/${APP_ID}.desktop"
-  local_icon="${HOME}/.local/share/icons/hicolor/scalable/apps/youtfast.svg"
+  local_icon="${HOME}/.local/share/icons/hicolor/scalable/apps/oddeinr.svg"
   if [ -e "$local_bin" ] || [ -e "$local_desktop" ] || [ -e "$local_icon" ]; then
     say "Removing user-local native installation..."
     rm -f "$local_bin" "$local_desktop" "$local_icon"
     removed=1
   fi
 
-  if command -v pacman >/dev/null 2>&1 && pacman -Qi youtfast >/dev/null 2>&1; then
-    if [ "$ASSUME_YES" -eq 1 ] || confirm_prompt "Remove Arch package 'youtfast' via pacman?"; then
+  if command -v pacman >/dev/null 2>&1 && pacman -Qi oddeinr >/dev/null 2>&1; then
+    if [ "$ASSUME_YES" -eq 1 ] || confirm_prompt "Remove Arch package 'oddeinr' via pacman?"; then
       if [ "$ASSUME_YES" -eq 1 ]; then
-        run_root pacman -R --noconfirm youtfast
+        run_root pacman -R --noconfirm oddeinr
       else
-        run_root_prompting pacman -R youtfast
+        run_root_prompting pacman -R oddeinr
       fi
       removed=1
     else
-      say "To remove the Arch package manually, run: sudo pacman -R youtfast"
+      say "To remove the Arch package manually, run: sudo pacman -R oddeinr"
     fi
   fi
 
@@ -292,7 +292,7 @@ if [ -z "$VERSION" ]; then
 fi
 
 BASE_URL="https://github.com/${REPO}/releases/download/v${VERSION}"
-WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/youtfast-install.XXXXXX")"
+WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/oddeinr-install.XXXXXX")"
 trap 'rm -rf "$WORKDIR"' EXIT INT TERM
 
 say "Installing OER-YT ${VERSION} using method '${METHOD}'..."
@@ -301,7 +301,7 @@ download_file "${BASE_URL}/checksums.txt" "${WORKDIR}/checksums.txt"
 case "$METHOD" in
   arch)
     need_cmd pacman
-    ASSET="youtfast-${VERSION}-1-x86_64.pkg.tar.zst"
+    ASSET="oddeinr-${VERSION}-1-x86_64.pkg.tar.zst"
     download_file "${BASE_URL}/${ASSET}" "${WORKDIR}/${ASSET}"
     verify_checksum "${WORKDIR}/checksums.txt" "$ASSET" "${WORKDIR}/${ASSET}"
     if [ "$ASSUME_YES" -eq 1 ]; then
@@ -309,12 +309,12 @@ case "$METHOD" in
     else
       run_root_prompting pacman -U "${WORKDIR}/${ASSET}"
     fi
-    say "Done. Run 'youtfast' or launch OER-YT from your application menu."
+    say "Done. Run 'oddeinr' or launch OER-YT from your application menu."
     ;;
 
   flatpak)
     ensure_flatpak
-    ASSET="youtfast-v${VERSION}-x86_64.flatpak"
+    ASSET="oddeinr-v${VERSION}-x86_64.flatpak"
     download_file "${BASE_URL}/${ASSET}" "${WORKDIR}/${ASSET}"
     verify_checksum "${WORKDIR}/checksums.txt" "$ASSET" "${WORKDIR}/${ASSET}"
     # The app itself installs from the verified GitHub bundle; flathub provides only the shared Freedesktop runtime.
@@ -325,31 +325,31 @@ case "$METHOD" in
 
   native)
     need_cmd tar
-    ASSET="youtfast-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz"
+    ASSET="oddeinr-v${VERSION}-x86_64-unknown-linux-gnu.tar.gz"
     download_file "${BASE_URL}/${ASSET}" "${WORKDIR}/${ASSET}"
     verify_checksum "${WORKDIR}/checksums.txt" "$ASSET" "${WORKDIR}/${ASSET}"
     tar -xzf "${WORKDIR}/${ASSET}" -C "$WORKDIR"
-    bundle_dir="${WORKDIR}/youtfast-v${VERSION}-x86_64-unknown-linux-gnu"
-    [ -f "${bundle_dir}/youtfast" ] || fail "Extracted archive is missing youtfast binary."
+    bundle_dir="${WORKDIR}/oddeinr-v${VERSION}-x86_64-unknown-linux-gnu"
+    [ -f "${bundle_dir}/oddeinr" ] || fail "Extracted archive is missing oddeinr binary."
 
     install -d "${HOME}/.local/bin" \
       "${HOME}/.local/share/applications" \
       "${HOME}/.local/share/icons/hicolor/scalable/apps"
-    install -m 755 "${bundle_dir}/youtfast" "${HOME}/.local/bin/youtfast"
-    install -m 644 "${bundle_dir}/packaging/icons/youtfast.svg" \
-      "${HOME}/.local/share/icons/hicolor/scalable/apps/youtfast.svg"
-    sed "s|^Exec=youtfast|Exec=${HOME}/.local/bin/youtfast|" \
-      "${bundle_dir}/packaging/applications/youtfast.desktop" \
+    install -m 755 "${bundle_dir}/oddeinr" "${HOME}/.local/bin/oddeinr"
+    install -m 644 "${bundle_dir}/packaging/icons/oddeinr.svg" \
+      "${HOME}/.local/share/icons/hicolor/scalable/apps/oddeinr.svg"
+    sed "s|^Exec=oddeinr|Exec=${HOME}/.local/bin/oddeinr|" \
+      "${bundle_dir}/packaging/applications/oddeinr.desktop" \
       > "${HOME}/.local/share/applications/${APP_ID}.desktop"
 
     if command -v update-desktop-database >/dev/null 2>&1; then
       update-desktop-database "${HOME}/.local/share/applications" >/dev/null 2>&1 || true
     fi
 
-    say "Installed binary to ${HOME}/.local/bin/youtfast"
+    say "Installed binary to ${HOME}/.local/bin/oddeinr"
     case ":${PATH}:" in
       *":${HOME}/.local/bin:"*) ;;
-      *) say "Note: add ${HOME}/.local/bin to your PATH to invoke 'youtfast' from a terminal." ;;
+      *) say "Note: add ${HOME}/.local/bin to your PATH to invoke 'oddeinr' from a terminal." ;;
     esac
     say "Runtime requirement: system libmpv 0.42+ (with Lua), yt-dlp, and Deno must be installed."
     say "If video playback fails on older distros, use: curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak"

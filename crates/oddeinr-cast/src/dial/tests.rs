@@ -353,12 +353,10 @@ async fn live_youtube_dial_playback_and_controls() {
         unreachable!()
     };
     let screen = launch(&endpoint, host).await.unwrap();
-    let mut lounge = crate::lounge::Session::connect(
-        &screen,
-        &oddeinr_youtube::backoff::RequestGate::default(),
-    )
-    .await
-    .unwrap();
+    let mut lounge =
+        crate::lounge::Session::connect(&screen, &oddeinr_youtube::backoff::RequestGate::default())
+            .await
+            .unwrap();
     lounge.play("jNQXAC9IVRw", 0).await.unwrap();
     eprintln!("Requested video confirmed playing");
     lounge.control(super::super::Control::Pause).await.unwrap();

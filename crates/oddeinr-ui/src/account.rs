@@ -15,7 +15,7 @@ use super::{results, widgets};
 use oddeinr_app::Action;
 use oddeinr_app::{AccountState, State};
 use oddeinr_appearance::icons::Icon;
-use oddeinr_appearance::theme::{self, Palette, RADIUS};
+use oddeinr_appearance::theme::{self, Palette};
 use oddeinr_core::model::browser_label;
 use oddeinr_i18n::{Locale, format as trf, gettext as tr};
 use oddeinr_storage::library::Account;
@@ -307,11 +307,8 @@ fn active_pill(ui: &mut Ui, palette: &Palette, locale: Locale) {
     let height = 20.0;
     let width = 8.0 + icon + 4.0 + galley.size().x + 10.0;
     let (rect, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
-    ui.painter().rect_filled(
-        rect,
-        CornerRadius::ZERO,
-        palette.accent,
-    );
+    ui.painter()
+        .rect_filled(rect, CornerRadius::ZERO, palette.accent);
     Icon::Check.image(palette.on_accent, icon).paint_at(
         ui,
         Rect::from_min_size(
@@ -520,9 +517,10 @@ fn profile_row(
     let palette = &state.palette;
     let raised = widgets::on_card(palette);
     let spec = profile.spec();
-    let added = state.library.accounts.iter().any(|account| {
-        account.source == oddeinr_core::model::AccountSource::Browser(spec.clone())
-    });
+    let added =
+        state.library.accounts.iter().any(|account| {
+            account.source == oddeinr_core::model::AccountSource::Browser(spec.clone())
+        });
     let title = if profile.name.is_empty() {
         browser_label(profile.browser)
     } else {

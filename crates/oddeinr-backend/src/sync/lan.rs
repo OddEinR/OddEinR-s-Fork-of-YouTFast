@@ -9,11 +9,11 @@
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 use std::time::{Duration, Instant};
 
-use tokio::net::UdpSocket;
 use oddeinr_storage::sync::{
     ANNOUNCE_BYTES, PAIRING_KEY_BYTES, announce_query, announce_reply, is_private_or_mesh_ip,
     read_announce_query, read_announce_reply,
 };
+use tokio::net::UdpSocket;
 
 /// How long a search collects replies.
 const REPLY_WINDOW: Duration = Duration::from_millis(800);

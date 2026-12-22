@@ -25,8 +25,8 @@ def vi_product_version(version: str) -> str:
 
 def collect_bundle_entries(bundle_dir: Path) -> tuple[list[tuple[Path, Path]], list[Path]]:
     """Return sorted (relative_path, source_file) pairs and bottom-up relative directories."""
-    if not (bundle_dir / "youtfast.exe").is_file():
-        raise ValueError(f"Missing youtfast.exe in Windows bundle directory: {bundle_dir}")
+    if not (bundle_dir / "oddeinr.exe").is_file():
+        raise ValueError(f"Missing oddeinr.exe in Windows bundle directory: {bundle_dir}")
     files: list[tuple[Path, Path]] = []
     dirs: set[Path] = set()
     for path in sorted(bundle_dir.rglob("*")):
@@ -76,7 +76,7 @@ def render_nsi(
     out_file: Path,
     root: Path = ROOT,
 ) -> str:
-    template = (root / "packaging/windows/youtfast.nsi.in").read_text(encoding="utf-8")
+    template = (root / "packaging/windows/oddeinr.nsi.in").read_text(encoding="utf-8")
     icon_file = root / "packaging/icons/oddeinr.ico"
     license_file = root / "LICENSE"
     if not icon_file.is_file() or not license_file.is_file():
@@ -114,8 +114,8 @@ def build_installer(bundle_dir: Path, dist: Path | None = None, root: Path = ROO
     current = check(root)
     dist_dir = dist or (root / "dist")
     dist_dir.mkdir(parents=True, exist_ok=True)
-    out_file = (dist_dir / f"youtfast-v{current}-x86_64-windows-setup.exe").resolve()
-    script_path = dist_dir / f"youtfast-v{current}-windows-setup.nsi"
+    out_file = (dist_dir / f"oddeinr-v{current}-x86_64-windows-setup.exe").resolve()
+    script_path = dist_dir / f"oddeinr-v{current}-windows-setup.nsi"
     script_path.write_text(render_nsi(current, bundle_dir.resolve(), out_file, root=root), encoding="utf-8")
     try:
         subprocess.run([str(find_makensis()), "-V2", str(script_path)], check=True)
@@ -128,7 +128,7 @@ def build_installer(bundle_dir: Path, dist: Path | None = None, root: Path = ROO
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("bundle", type=Path, help="Unpacked dist/youtfast-vX.Y.Z-x86_64-pc-windows-gnu directory")
+    parser.add_argument("bundle", type=Path, help="Unpacked dist/oddeinr-vX.Y.Z-x86_64-pc-windows-gnu directory")
     parser.add_argument("--dist", type=Path, default=ROOT / "dist")
     args = parser.parse_args()
     print(build_installer(args.bundle, dist=args.dist))

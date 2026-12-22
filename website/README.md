@@ -59,7 +59,7 @@ The same deployment by hand, after authenticating with Wrangler:
 
 ```sh
 python3 tools/build_site.py
-npm exec --yes --package=wrangler@4.152.0 -- wrangler pages deploy dist/site --project-name youtfast --branch main
+npm exec --yes --package=wrangler@4.152.0 -- wrangler pages deploy dist/site --project-name oddeinr --branch main
 ```
 
 The Cloudflare project uses Direct Upload; there is no Git-based deployment.

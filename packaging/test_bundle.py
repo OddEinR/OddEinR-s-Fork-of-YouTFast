@@ -29,7 +29,7 @@ class BundleTests(unittest.TestCase):
                 bundle.require_mpv_version(version)
 
     def test_macos_rejects_old_linked_mpv_even_when_homebrew_has_new_mpv(self):
-        binary = self.root / "youtfast"
+        binary = self.root / "oddeinr"
         keg = self.root / "Cellar/mpv/0.42.0"
         new_library = keg / "lib/libmpv.2.dylib"
         old_library = self.root / "Cellar/mpv/0.41.0/lib/libmpv.2.dylib"
@@ -55,9 +55,9 @@ class BundleTests(unittest.TestCase):
         for name in ["libmpv-2.dll", "libavcodec.dll"]:
             (prefix / "bin" / name).touch()
         (system / "KERNEL32.dll").touch()
-        binary = self.root / "youtfast.exe"
+        binary = self.root / "oddeinr.exe"
         imports = {
-            "youtfast.exe": "DLL Name: LIBMPV-2.dll\nDLL Name: KERNEL32.dll",
+            "oddeinr.exe": "DLL Name: LIBMPV-2.dll\nDLL Name: KERNEL32.dll",
             "libmpv-2.dll": "DLL Name: libavcodec.dll\nDLL Name: api-ms-win-core-test.dll",
             "libavcodec.dll": "DLL Name: libmpv-2.dll",
         }
@@ -75,7 +75,7 @@ class BundleTests(unittest.TestCase):
         library = executable_dir.parent / "Frameworks/libmpv.dylib"
         library.parent.mkdir()
         library.touch()
-        binary = executable_dir / "youtfast-bin"
+        binary = executable_dir / "oddeinr-bin"
         header = "app:\n"
         suffix = " (compatibility version 1.0.0, current version 2.0.0)\n"
         valid = header + "@executable_path/../Frameworks/libmpv.dylib" + suffix + "/usr/lib/libSystem.B.dylib" + suffix
@@ -91,13 +91,13 @@ class BundleTests(unittest.TestCase):
                                 lambda _: header + "@executable_path/../../../outside.dylib" + suffix)
 
     def test_windows_zip_keeps_full_semver_filename_and_package_tree(self):
-        directory = self.root / "youtfast-v0.1.0-x86_64-pc-windows-gnu"
+        directory = self.root / "oddeinr-v0.1.0-x86_64-pc-windows-gnu"
         directory.mkdir()
-        (directory / "youtfast.exe").write_bytes(b"synthetic executable")
+        (directory / "oddeinr.exe").write_bytes(b"synthetic executable")
         path = bundle.archive(directory)
         self.assertEqual(path.name, directory.name + ".zip")
         with zipfile.ZipFile(path) as archive:
-            self.assertEqual(archive.read(f"{directory.name}/youtfast.exe"), b"synthetic executable")
+            self.assertEqual(archive.read(f"{directory.name}/oddeinr.exe"), b"synthetic executable")
 
     def test_platform_icons_are_the_mark_at_every_size_the_systems_ask_for(self):
         spec = importlib.util.spec_from_file_location("icons", ROOT / "tools/icons.py")
@@ -108,7 +108,7 @@ class BundleTests(unittest.TestCase):
         self.assertEqual((reserved, kind, count), (0, 1, len(icons.ICO_SIZES)))
         sizes = [struct.unpack_from("<B", ico, 6 + 16 * index)[0] or 256 for index in range(count)]
         self.assertEqual(sizes, icons.ICO_SIZES)
-        icns = (ROOT / "packaging/icons/youtfast.icns").read_bytes()
+        icns = (ROOT / "packaging/icons/oddeinr.icns").read_bytes()
         self.assertEqual(icns[:4], b"icns")
         self.assertEqual(struct.unpack_from(">I", icns, 4)[0], len(icns))
         kinds, offset = [], 8
@@ -135,7 +135,7 @@ class BundleTests(unittest.TestCase):
                 self.assertEqual((directory / path).read_bytes(), (ROOT / path).read_bytes())
 
     def test_arch_recipe_hashes_the_exact_source_asset_and_has_valid_shell_syntax(self):
-        archive = self.root / "youtfast-v0.1.0-source-with-dependencies.tar.gz"
+        archive = self.root / "oddeinr-v0.1.0-source-with-dependencies.tar.gz"
         archive.write_bytes(b"synthetic source asset")
         with patch.object(arch, "check", return_value="0.1.0"):
             output = arch.render(archive, self.root / "recipe")
@@ -152,7 +152,7 @@ class BundleTests(unittest.TestCase):
 
     def test_arch_refuses_another_version_or_absent_asset(self):
         with patch.object(arch, "check", return_value="0.1.0"):
-            for name in ["missing.tar.gz", "youtfast-v0.2.0-source-with-dependencies.tar.gz"]:
+            for name in ["missing.tar.gz", "oddeinr-v0.2.0-source-with-dependencies.tar.gz"]:
                 with self.subTest(name=name), self.assertRaises(ValueError):
                     arch.render(self.root / name, self.root / "unused")
 

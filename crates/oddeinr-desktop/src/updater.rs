@@ -26,8 +26,8 @@ pub use install::{
 
 use std::process::Command;
 
-use serde::{Deserialize, Serialize};
 use oddeinr_i18n::{Locale, format as trf, gettext as tr};
+use serde::{Deserialize, Serialize};
 
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const RELEASES_URL: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases";
@@ -125,14 +125,14 @@ pub enum InstallMethod {
 impl InstallMethod {
     pub fn asset_name(self, version: &str) -> Option<String> {
         match self {
-            Self::Flatpak => Some(format!("youtfast-v{version}-x86_64.flatpak")),
-            Self::ArchPacman => Some(format!("youtfast-{version}-1-x86_64.pkg.tar.zst")),
+            Self::Flatpak => Some(format!("oddeinr-v{version}-x86_64.flatpak")),
+            Self::ArchPacman => Some(format!("oddeinr-{version}-1-x86_64.pkg.tar.zst")),
             Self::LinuxNative => Some(format!(
-                "youtfast-v{version}-x86_64-unknown-linux-gnu.tar.gz"
+                "oddeinr-v{version}-x86_64-unknown-linux-gnu.tar.gz"
             )),
-            Self::WindowsSetup => Some(format!("youtfast-v{version}-x86_64-windows-setup.exe")),
-            Self::WindowsPortable => Some(format!("youtfast-v{version}-x86_64-pc-windows-gnu.zip")),
-            Self::MacosBundle => Some(format!("youtfast-v{version}-aarch64-apple-darwin.zip")),
+            Self::WindowsSetup => Some(format!("oddeinr-v{version}-x86_64-windows-setup.exe")),
+            Self::WindowsPortable => Some(format!("oddeinr-v{version}-x86_64-pc-windows-gnu.zip")),
+            Self::MacosBundle => Some(format!("oddeinr-v{version}-aarch64-apple-darwin.zip")),
             Self::ManualOnly => None,
         }
     }
@@ -159,16 +159,18 @@ impl InstallMethod {
 
     pub fn manual_update_command(self) -> Option<&'static str> {
         match self {
-            Self::Flatpak => {
-                Some("curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak")
-            }
-            Self::ArchPacman => {
-                Some("curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method arch")
-            }
-            Self::LinuxNative => {
-                Some("curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method native")
-            }
-            Self::WindowsSetup => Some("irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex"),
+            Self::Flatpak => Some(
+                "curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak",
+            ),
+            Self::ArchPacman => Some(
+                "curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method arch",
+            ),
+            Self::LinuxNative => Some(
+                "curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method native",
+            ),
+            Self::WindowsSetup => Some(
+                "irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex",
+            ),
             Self::WindowsPortable | Self::MacosBundle | Self::ManualOnly => None,
         }
     }

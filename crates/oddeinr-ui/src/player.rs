@@ -171,8 +171,7 @@ pub fn release_speed_hold(ctx: &egui::Context, state: &State, actions: &mut Vec<
     if ctx
         .data(|data| data.get_temp::<PendingClick>(click_id()))
         .is_some_and(|click| {
-            watching != Some(click.video.as_str())
-                || state.view != oddeinr_core::model::View::Watch
+            watching != Some(click.video.as_str()) || state.view != oddeinr_core::model::View::Watch
         })
     {
         ctx.data_mut(|data| data.remove::<PendingClick>(click_id()));

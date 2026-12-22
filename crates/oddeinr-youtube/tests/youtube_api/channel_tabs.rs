@@ -1,10 +1,10 @@
 //! A channel's tabs: sort tokens (`YT-1`), tab params (`YT-3`), podcasts in
 //! the Playlists tab (`YT-4`) and the page header's counts (`YT-5`).
 
-use serde_json::Value;
 use oddeinr_youtube::innertube::{
     ChannelOrder, ChannelVideoTab, channel_header_counts, channel_order_token, channel_tab_params,
 };
+use serde_json::Value;
 
 use super::parse_playlists;
 

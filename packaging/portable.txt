@@ -9,7 +9,7 @@ Check the libmpv package version: Ubuntu's default package may be older than
 0.42+; installing the libraries above alone is not enough for playback.
 Keep yt-dlp current. YouTube extraction also needs a supported JS runtime such
 as Deno and the matching yt-dlp EJS component; see docs/install.md for setup.
-Run ./youtfast from the extracted directory. --version does not open the app.
+Run ./oddeinr from the extracted directory. --version does not open the app.
 Desktop entry and SVG icon are included for optional manual installation.
 
 Use the Flatpak bundle on older compatible distributions instead of assuming

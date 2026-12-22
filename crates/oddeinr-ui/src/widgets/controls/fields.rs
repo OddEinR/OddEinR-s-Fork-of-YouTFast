@@ -238,8 +238,11 @@ fn paint_search_button(ui: &Ui, palette: &Palette, response: &Response, icon: Ic
         ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
     }
     if hover > 0.0 {
-        ui.painter()
-            .rect_filled(response.rect, CornerRadius::ZERO, palette.surface_active.gamma_multiply(hover));
+        ui.painter().rect_filled(
+            response.rect,
+            CornerRadius::ZERO,
+            palette.surface_active.gamma_multiply(hover),
+        );
     }
     focus_outline(ui, response, CornerRadius::ZERO);
     icon.image(mix(palette.secondary, palette.text, hover), size)

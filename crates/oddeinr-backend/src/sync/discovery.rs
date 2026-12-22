@@ -7,10 +7,10 @@ use std::net::IpAddr;
 use std::process::Stdio;
 use std::time::Duration;
 
-use tokio::io::AsyncReadExt;
 use oddeinr_storage::sync::{
     netbird_peer_ips, netbird_self_ips, tailscale_peer_ips, tailscale_self_ips,
 };
+use tokio::io::AsyncReadExt;
 
 const STATUS_TIMEOUT: Duration = Duration::from_secs(3);
 const OUTPUT_LIMIT: u64 = 4 * 1024 * 1024;

@@ -288,9 +288,9 @@ pub(super) fn brand_mark(
     ui: &mut egui::Ui,
     palette: &oddeinr_appearance::theme::Palette,
 ) -> egui::Response {
-    let galley =
-        ui.painter()
-            .layout_no_wrap("OddEinR".to_owned(), theme::bold(17.0), palette.text);
+    let galley = ui
+        .painter()
+        .layout_no_wrap("OddEinR".to_owned(), theme::bold(17.0), palette.text);
     let badge_d = 26.0;
     let gap = 6.0;
     let pad_x = 4.0;
@@ -351,7 +351,11 @@ pub(super) fn search_submit_button(
     );
     let painter = ui.painter();
     painter.rect_filled(rect, CornerRadius::ZERO, fill);
-    painter.rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.0, palette.outline.gamma_multiply(0.75)), egui::StrokeKind::Inside
+    painter.rect_stroke(
+        rect,
+        CornerRadius::ZERO,
+        Stroke::new(1.0, palette.outline.gamma_multiply(0.75)),
+        egui::StrokeKind::Inside,
     );
     widgets::focus_outline(ui, &response, CornerRadius::same(0));
     Icon::Search

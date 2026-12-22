@@ -52,10 +52,10 @@ jobs:
           state=$(gh release view "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" --json isDraft,isPrerelease --jq '"\(.isDraft) \(.isPrerelease)"')
           test "$state" = "false false"
           release="$RUNNER_TEMP/release"
-          gh release download "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" -D "$release" -p checksums.txt -p "youtfast-$RELEASE_TAG-channels.tar.gz"
-          (cd "$release" && grep -F "  youtfast-$RELEASE_TAG-channels.tar.gz" checksums.txt | sha256sum --check --strict)
-          tar -xzf "$release/youtfast-$RELEASE_TAG-channels.tar.gz" -C "$release"
-          grep -qx "  version \"${RELEASE_TAG#v}\"" "$release/channels/homebrew/Casks/youtfast.rb"
+          gh release download "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" -D "$release" -p checksums.txt -p "oddeinr-$RELEASE_TAG-channels.tar.gz"
+          (cd "$release" && grep -F "  oddeinr-$RELEASE_TAG-channels.tar.gz" checksums.txt | sha256sum --check --strict)
+          tar -xzf "$release/oddeinr-$RELEASE_TAG-channels.tar.gz" -C "$release"
+          grep -qx "  version \"${RELEASE_TAG#v}\"" "$release/channels/homebrew/Casks/oddeinr.rb"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: channels
@@ -79,25 +79,25 @@ jobs:
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
           test -n "$GH_TOKEN" || { echo "::error::Set the HOMEBREW_TAP_TOKEN secret of the publish environment (RELEASING.md)"; exit 1; }
-          ruby -c channels/homebrew/Casks/youtfast.rb
+          ruby -c channels/homebrew/Casks/oddeinr.rb
           gh auth setup-git
           tap="$RUNNER_TEMP/homebrew-tap"
           git clone --depth 1 https://github.com/OddEinR/homebrew-tap.git "$tap"
           new="${RELEASE_TAG#v}"
-          old=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$tap/Casks/youtfast.rb")
+          old=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$tap/Casks/oddeinr.rb")
           # Never move the tap backwards when an older tag is re-published.
           if [ "$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -n1)" != "$new" ]; then
             echo "::notice::The tap already offers $old, newer than $new"
             exit 0
           fi
-          cp channels/homebrew/Casks/youtfast.rb "$tap/Casks/youtfast.rb"
+          cp channels/homebrew/Casks/oddeinr.rb "$tap/Casks/oddeinr.rb"
           cd "$tap"
           if git diff --quiet; then
             echo "::notice::The tap already offers $new"
             exit 0
           fi
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -am "youtfast $new"
+            commit -am "oddeinr $new"
           git push origin HEAD
 
   website:
@@ -130,7 +130,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" && test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Set CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID in the publish environment (RELEASING.md)"; exit 1; }
-          npm exec --yes --package=wrangler@4.152.0 -- wrangler pages deploy dist/site --project-name youtfast --branch main
+          npm exec --yes --package=wrangler@4.152.0 -- wrangler pages deploy dist/site --project-name oddeinr --branch main
       - name: Verify the live pages serve this version
         run: |
           for page in install pt/install; do

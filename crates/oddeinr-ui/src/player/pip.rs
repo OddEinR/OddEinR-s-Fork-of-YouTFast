@@ -177,8 +177,11 @@ fn show_pip_contents(
             ))
         };
 
-        over.painter()
-            .rect_filled(egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(48.0)), CornerRadius::ZERO, Color32::from_black_alpha(145));
+        over.painter().rect_filled(
+            egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(48.0)),
+            CornerRadius::ZERO,
+            Color32::from_black_alpha(145),
+        );
         let (icon, hint) = if paused {
             (Icon::Play, tr(locale, "Play"))
         } else {

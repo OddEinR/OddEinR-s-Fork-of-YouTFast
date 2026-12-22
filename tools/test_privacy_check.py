@@ -80,7 +80,7 @@ class RawErrorTests(unittest.TestCase):
         for statement in ('log::warn!("loading {slot:?} failed: {error}");',
                           'log::warn!("mpv: {}", error);',
                           'log::info!("quality set to {quality:?}");',
-                          'log::warn!(target: "youtfast::sync", "{:?} done", state);'):
+                          'log::warn!(target: "oddeinr::sync", "{:?} done", state);'):
             with self.subTest(statement=statement):
                 self.assertEqual(body(statement), [])
 

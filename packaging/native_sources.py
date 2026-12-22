@@ -392,7 +392,7 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path)
     args = parser.parse_args()
     current = check()
-    output = ROOT / f"dist/native-sources/youtfast-v{current}-windows-native-sources"
+    output = ROOT / f"dist/native-sources/oddeinr-v{current}-windows-native-sources"
     output.mkdir(parents=True, exist_ok=False)
     identities = collect_windows(args.candidate, output)
     archive_sources(output, ROOT / f"dist/{output.name}.tar.gz", identities)

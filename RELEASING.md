@@ -122,7 +122,7 @@ released assets as a retry strategy.
 Publishing (not a pre-release) starts the **Publish** workflow. It refuses a
 draft, verifies `channels.tar.gz` against the release's `checksums.txt`, and then:
 
-- commits `Casks/youtfast.rb` to `bcosta19/homebrew-tap` (never to an older
+- commits `Casks/youtfast.rb` to `OddEinR/homebrew-tap` (never to an older
   version than the tap already offers);
 - deploys the website from the tag and waits until `/install` and
   `/pt/install` link to the new version.
@@ -145,7 +145,7 @@ branches and tags to `main` and `v*`, and add these environment secrets:
 
 | Secret | Scope |
 |---|---|
-| `HOMEBREW_TAP_TOKEN` | Fine-grained token for `bcosta19/homebrew-tap` only, Contents read/write |
+| `HOMEBREW_TAP_TOKEN` | Fine-grained token for `OddEinR/homebrew-tap` only, Contents read/write |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API token with Pages edit permission for the account |
 | `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account that owns the `youtfast` Pages project |
 
@@ -169,7 +169,7 @@ package (`youtfast-X.Y.Z-1-x86_64.pkg.tar.zst`) and `checksums.txt`.
 | Arch `.pkg.tar.zst` | Candidate built/installed in a clean Arch container; install locally with `pacman -U` |
 | `windows-native-sources.tar.gz` | Matching full MSYS2 source packages, metadata/notices and manifest |
 | `macos-native-sources.tar.gz` | Matching Homebrew recipes, source/resource/patch downloads, notices and manifest |
-| `channels.tar.gz` | Rendered Flathub source manifest, multi-file Winget manifests (`bcosta19.OER-YT`) and Homebrew Cask (`Casks/youtfast.rb`) with exact asset SHA-256 digests |
+| `channels.tar.gz` | Rendered Flathub source manifest, multi-file Winget manifests (`OddEinR.OER-YT`) and Homebrew Cask (`Casks/youtfast.rb`) with exact asset SHA-256 digests |
 | `linux.png` | Fresh signed-out profile preview from CI |
 
 `checksums.txt` covers assembled candidates. Final publication must also contain

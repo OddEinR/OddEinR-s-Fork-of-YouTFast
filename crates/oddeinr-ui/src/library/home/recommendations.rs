@@ -1,6 +1,6 @@
 //! Home's For you tab: the recommendations grid and the panel that tunes them.
 
-use egui::{Align, Color32, CornerRadius, Layout, RichText, Stroke, Ui, vec2};
+use egui::{Align, Color32, Layout, RichText, Stroke, Ui, vec2};
 use oddeinr_i18n::gettext as tr;
 
 use super::recommendation_fields::{
@@ -13,7 +13,7 @@ use crate::library::CARD_WIDTH;
 use crate::{results, widgets};
 use oddeinr_app::{Action, State};
 use oddeinr_appearance::icons::Icon;
-use oddeinr_appearance::theme::{self, RADIUS};
+use oddeinr_appearance::theme::{self};
 use oddeinr_core::model::{Fetch, Listing, Source};
 use oddeinr_storage::settings::{
     RecommendationChannels as Channels, RecommendationDuration as Duration,

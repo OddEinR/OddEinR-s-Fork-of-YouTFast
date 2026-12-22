@@ -3,10 +3,10 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-use serde::{Deserialize, Serialize};
 use oddeinr_core::download::{DownloadError, DownloadQuality};
 use oddeinr_core::links::is_video_id;
 use oddeinr_core::model::{Chapter, Video};
+use serde::{Deserialize, Serialize};
 
 /// Maximum number of records, including completed and failed downloads.
 pub const MAX_DOWNLOADS: usize = 500;

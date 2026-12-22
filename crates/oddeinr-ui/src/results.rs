@@ -691,8 +691,11 @@ fn loading_placeholders(ui: &mut Ui, state: &State) -> Vec<egui::Rect> {
                 egui::vec2(thumbnail_width, if channels { 48.0 } else { height - 12.0 }),
             );
             if channels {
-                ui.painter()
-                    .rect_filled(egui::Rect::from_center_size(thumb.center(), egui::Vec2::splat(48.0)), CornerRadius::ZERO, state.palette.surface);
+                ui.painter().rect_filled(
+                    egui::Rect::from_center_size(thumb.center(), egui::Vec2::splat(48.0)),
+                    CornerRadius::ZERO,
+                    state.palette.surface,
+                );
             } else {
                 placeholder(ui, state, thumb);
             }

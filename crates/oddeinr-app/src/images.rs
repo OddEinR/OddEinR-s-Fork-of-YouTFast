@@ -7,11 +7,11 @@ pub use animation::install as install_animation_loader;
 pub(crate) use static_texture::install as install_static_loader;
 
 use egui::{Context, Id, Image, Ui};
+use oddeinr_i18n::{Locale, gettext as tr};
+use oddeinr_youtube::thumbs::Failure;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
-use oddeinr_i18n::{Locale, gettext as tr};
-use oddeinr_youtube::thumbs::Failure;
 
 const KEEP: f64 = 60.0;
 // Charge full source RGBA even when the current viewport uses fewer pixels.

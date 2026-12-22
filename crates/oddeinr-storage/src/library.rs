@@ -27,8 +27,8 @@ use std::sync::atomic::{AtomicU64, Ordering};
 use serde::{Deserialize, Serialize};
 
 use crate::sync::SyncMetadata;
-use serialization::RawLibrary;
 use oddeinr_core::model::{AccountSource, Channel, Video};
+use serialization::RawLibrary;
 
 pub use playlists::DevicePlaylist;
 

@@ -2,7 +2,7 @@
 """Regenerates the platform icons from packaging/icons/*.svg.
 
 oddeinr.ico is embedded in the Windows executable (crates/oddeinr/build.rs) and
-youtfast.icns in the macOS bundle (packaging/bundle.py). Both carry PNG
+oddeinr.icns in the macOS bundle (packaging/bundle.py). Both carry PNG
 images; below 40 pixels they draw the flat mark, as the window icon does
 (`SMALL_BELOW` in crates/oddeinr/src/main.rs). Needs rsvg-convert. Run it after changing
 either SVG and commit the results.
@@ -23,7 +23,7 @@ ICNS_TYPES = [
 
 
 def render(size):
-    mark = ICONS / ("youtfast-small.svg" if size < SMALL_BELOW else "youtfast.svg")
+    mark = ICONS / ("oddeinr-small.svg" if size < SMALL_BELOW else "oddeinr.svg")
     return subprocess.run(
         ["rsvg-convert", "--width", str(size), "--height", str(size), str(mark)],
         check=True, capture_output=True,
@@ -50,7 +50,7 @@ def icns(images):
 def main():
     pngs = {size: render(size) for size in {*ICO_SIZES, *(size for _, size in ICNS_TYPES)}}
     (ICONS / "oddeinr.ico").write_bytes(ico([(size, pngs[size]) for size in ICO_SIZES]))
-    (ICONS / "youtfast.icns").write_bytes(icns([(kind, pngs[size]) for kind, size in ICNS_TYPES]))
+    (ICONS / "oddeinr.icns").write_bytes(icns([(kind, pngs[size]) for kind, size in ICNS_TYPES]))
 
 
 if __name__ == "__main__":

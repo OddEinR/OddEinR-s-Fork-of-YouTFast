@@ -26,14 +26,14 @@ class InstallerScriptTests(unittest.TestCase):
         path.chmod(path.stat().st_mode | stat.S_IXUSR)
 
     def make_native_tarball(self, version: str) -> Path:
-        stem = f"youtfast-v{version}-x86_64-unknown-linux-gnu"
+        stem = f"oddeinr-v{version}-x86_64-unknown-linux-gnu"
         bundle = self.tmp / "build" / stem
         (bundle / "packaging/icons").mkdir(parents=True)
         (bundle / "packaging/applications").mkdir(parents=True)
-        self.write_executable(bundle / "youtfast", f"#!/bin/sh\necho youtfast {version}\n")
-        (bundle / "packaging/icons/youtfast.svg").write_text("<svg/>", encoding="utf-8")
-        (bundle / "packaging/applications/youtfast.desktop").write_text(
-            "[Desktop Entry]\nName=OER-YT\nExec=youtfast %u\n",
+        self.write_executable(bundle / "oddeinr", f"#!/bin/sh\necho oddeinr {version}\n")
+        (bundle / "packaging/icons/oddeinr.svg").write_text("<svg/>", encoding="utf-8")
+        (bundle / "packaging/applications/oddeinr.desktop").write_text(
+            "[Desktop Entry]\nName=OER-YT\nExec=oddeinr %u\n",
             encoding="utf-8",
         )
         archive = self.tmp / "server" / f"{stem}.tar.gz"
@@ -96,14 +96,14 @@ esac
         home.mkdir()
         fake_bin = self.tmp / "bin"
         fake_bin.mkdir()
-        # Keep --uninstall away from the host's pacman, where youtfast may be installed.
+        # Keep --uninstall away from the host's pacman, where oddeinr may be installed.
         self.write_executable(fake_bin / "pacman", "#!/bin/sh\nexit 1\n")
         env = self.base_env(archive.parent, home, fake_bin)
 
         subprocess.run(["sh", str(INSTALL_SH), "--method", "native", "--yes"], env=env, capture_output=True, check=True)
-        binary = home / ".local/bin/youtfast"
+        binary = home / ".local/bin/oddeinr"
         desktop = home / ".local/share/applications/io.github.OddEinR.YouTFast.desktop"
-        icon = home / ".local/share/icons/hicolor/scalable/apps/youtfast.svg"
+        icon = home / ".local/share/icons/hicolor/scalable/apps/oddeinr.svg"
         self.assertTrue(binary.is_file())
         self.assertIn(f"Exec={binary} %u", desktop.read_text(encoding="utf-8"))
         self.assertTrue(icon.is_file())
@@ -131,12 +131,12 @@ esac
         )
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("SHA-256 verification failed", result.stderr)
-        self.assertFalse((home / ".local/bin/youtfast").exists())
+        self.assertFalse((home / ".local/bin/oddeinr").exists())
 
     def test_flatpak_method_verifies_checksum_and_installs_user_bundle(self):
         server = self.tmp / "server"
         server.mkdir()
-        bundle = server / "youtfast-v0.6.2-x86_64.flatpak"
+        bundle = server / "oddeinr-v0.6.2-x86_64.flatpak"
         bundle.write_bytes(b"synthetic flatpak bundle")
         digest = hashlib.sha256(bundle.read_bytes()).hexdigest()
         (server / "checksums.txt").write_text(f"{digest}  {bundle.name}\n", encoding="utf-8")
@@ -161,7 +161,7 @@ esac
     def test_arch_method_verifies_checksum_and_invokes_pacman_upgrade(self):
         server = self.tmp / "server"
         server.mkdir()
-        pkg = server / "youtfast-0.6.2-1-x86_64.pkg.tar.zst"
+        pkg = server / "oddeinr-0.6.2-1-x86_64.pkg.tar.zst"
         pkg.write_bytes(b"synthetic arch pkg")
         digest = hashlib.sha256(pkg.read_bytes()).hexdigest()
         (server / "checksums.txt").write_text(f"{digest}  {pkg.name}\n", encoding="utf-8")
@@ -186,7 +186,7 @@ esac
     def make_arch_fixture(self) -> tuple[dict[str, str], Path]:
         server = self.tmp / "server"
         server.mkdir()
-        pkg = server / "youtfast-0.6.2-1-x86_64.pkg.tar.zst"
+        pkg = server / "oddeinr-0.6.2-1-x86_64.pkg.tar.zst"
         pkg.write_bytes(b"synthetic arch pkg")
         digest = hashlib.sha256(pkg.read_bytes()).hexdigest()
         (server / "checksums.txt").write_text(f"{digest}  {pkg.name}\n", encoding="utf-8")

@@ -7,12 +7,12 @@ use crate::{
     Context, Event, ForYouRequest, Payload, RecommendationCacheMode, Slot, TopicSearchConsent,
     YouTubeRequestStatus,
 };
+use oddeinr_core::model::{PageItems, Video};
+use oddeinr_youtube::innertube::{self, Client};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 use tokio::time::Instant;
-use oddeinr_core::model::{PageItems, Video};
-use oddeinr_youtube::innertube::{self, Client};
 
 /// Leave time to rank and deliver the completed candidate batches.
 const RECOMMENDATION_RANK_BUDGET: Duration = Duration::from_secs(1);

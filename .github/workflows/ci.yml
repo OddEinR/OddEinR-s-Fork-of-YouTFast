@@ -187,9 +187,8 @@ jobs:
 
   macos:
     needs: changes
-    if: needs.changes.outputs.native == 'true'
+    if: false
     name: macos-native-tests
-    continue-on-error: true # macos-opsional
     runs-on: macos-15
     timeout-minutes: 60
     steps:

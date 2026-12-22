@@ -341,7 +341,7 @@ fn add_account(ui: &mut Ui, state: &State) {
                         ui,
                         palette,
                         &tr(locale, "Before you sign in"),
-                        &tr(locale, "YouTube offers no sign-in for apps like this, so OER-YT uses your browser session, as yt-dlp does. Google may treat this as automated access and ask for verification, end the session or, in rare cases, suspend the account. A secondary account reduces this risk."),
+                        &tr(locale, "YouTube offers no sign-in for apps like this, so OddEinR uses your browser session, as yt-dlp does. Google may treat this as automated access and ask for verification, end the session or, in rare cases, suspend the account. A secondary account reduces this risk."),
                     );
                 });
             });
@@ -383,7 +383,7 @@ fn browser_sign_in(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     "",
                     &tr(
                         locale,
-                        "Sign in to youtube.com in your browser, then select its profile here. OER-YT reads that profile's YouTube session through yt-dlp and reads it again when it expires.",
+                        "Sign in to youtube.com in your browser, then select its profile here. OddEinR reads that profile's YouTube session through yt-dlp and reads it again when it expires.",
                     ),
                 );
                 ui.add_space(12.0);

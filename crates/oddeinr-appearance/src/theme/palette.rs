@@ -1,4 +1,4 @@
-//! The built-in palettes: OER-YT's own dark and light, and each
+//! The built-in palettes: OddEinR's own dark and light, and each
 //! interface style's tailored pair.
 
 use egui::Color32;
@@ -586,7 +586,7 @@ impl Palette {
         self
     }
 
-    /// OER-YT's classic dark colours.
+    /// OddEinR's classic dark colours.
     pub fn dark() -> Self {
         Self {
             dark: true,
@@ -615,7 +615,7 @@ impl Palette {
         }
     }
 
-    /// OER-YT's light colours.
+    /// OddEinR's light colours.
     pub fn light() -> Self {
         Self {
             dark: false,

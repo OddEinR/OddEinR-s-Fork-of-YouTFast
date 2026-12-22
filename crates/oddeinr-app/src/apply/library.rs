@@ -100,7 +100,7 @@ impl App {
             ))
             .set_file_name("oddeinr-library.json")
             .add_filter(
-                oddeinr_i18n::gettext(self.state.settings.language, "OER-YT library backup"),
+                oddeinr_i18n::gettext(self.state.settings.language, "OddEinR library backup"),
                 &["json"],
             )
             .save_file();
@@ -136,7 +136,7 @@ impl App {
                 "Import backup",
             ))
             .add_filter(
-                oddeinr_i18n::gettext(self.state.settings.language, "OER-YT library backup"),
+                oddeinr_i18n::gettext(self.state.settings.language, "OddEinR library backup"),
                 &["json"],
             )
             .pick_file();

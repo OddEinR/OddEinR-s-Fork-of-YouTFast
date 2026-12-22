@@ -39,8 +39,8 @@ sitemap use. Keep `install.html` and `docs/install.md` saying the same steps.
 
 ## Publication
 
-The production address is https://youtfast.pages.dev/ (English) and
-https://youtfast.pages.dev/pt/ (Brazilian Portuguese). Publish only `dist/site`,
+The production address is https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/ (English) and
+https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/pt/ (Brazilian Portuguese). Publish only `dist/site`,
 which contains the explicit public allowlist; previews in `dist/designs` are
 never uploaded.
 

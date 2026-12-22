@@ -43,10 +43,10 @@ impl Report {
 
     fn body(&self) -> String {
         let mut lines = vec![
-            "OER-YT could not load the system's interface font, so it draws with Inter."
+            "OddEinR could not load the system's interface font, so it draws with Inter."
                 .to_owned(),
             String::new(),
-            format!("- OER-YT: {}", field(&self.version)),
+            format!("- OddEinR: {}", field(&self.version)),
             format!("- OS: {}", field(&self.os)),
         ];
         if let Some(desktop) = &self.desktop {
@@ -189,7 +189,7 @@ mod tests {
         assert!(!query_part.contains([' ', '\n', '"']));
         assert_eq!(query_part.matches('&').count(), 1);
         let body = &query(&url)["body"];
-        assert!(body.contains("- OER-YT: 0.4.0\n"));
+        assert!(body.contains("- OddEinR: 0.4.0\n"));
         assert!(body.contains("- OS: Linux, Arch Linux\n"));
         assert!(body.contains("- Desktop session: Hyprland\n"));
         assert!(body.contains("- Desktop's configured interface font: Adwaita Sans\n"));

@@ -42,7 +42,7 @@ pub fn run(cli: &crate::Cli) -> eframe::Result {
     let capture = cli.demo_capture.clone();
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title(tr(locale, "OER-YT — demo").into_owned())
+            .with_title(tr(locale, "OddEinR — demo").into_owned())
             .with_app_id("youtfast-demo")
             .with_inner_size(size)
             .with_maximized(maximized),
@@ -55,7 +55,7 @@ pub fn run(cli: &crate::Cli) -> eframe::Result {
         ..Default::default()
     };
     eframe::run_native(
-        "OER-YT Demo",
+        "OddEinR Demo",
         options,
         Box::new(move |cc| {
             theme::install_fonts(&cc.egui_ctx);
@@ -383,7 +383,7 @@ impl eframe::App for Demo {
                 Action::SetLanguage(locale) => {
                     self.state.settings.language = locale;
                     ui.ctx().send_viewport_cmd(egui::ViewportCommand::Title(
-                        tr(locale, "OER-YT — demo").into_owned(),
+                        tr(locale, "OddEinR — demo").into_owned(),
                     ));
                 }
                 Action::VisitNotifications => {

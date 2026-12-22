@@ -43,16 +43,16 @@ class ChannelsTests(unittest.TestCase):
         self.assertEqual(
             set(manifests),
             {
-                "bcosta19.OER-YT.yaml",
-                "bcosta19.OER-YT.installer.yaml",
-                "bcosta19.OER-YT.locale.en-US.yaml",
+                "OddEinR.OddEinR.yaml",
+                "OddEinR.OddEinR.installer.yaml",
+                "OddEinR.OddEinR.locale.en-US.yaml",
             },
         )
-        version_yaml = manifests["bcosta19.OER-YT.yaml"]
-        installer_yaml = manifests["bcosta19.OER-YT.installer.yaml"]
-        locale_yaml = manifests["bcosta19.OER-YT.locale.en-US.yaml"]
+        version_yaml = manifests["OddEinR.OddEinR.yaml"]
+        installer_yaml = manifests["OddEinR.OddEinR.installer.yaml"]
+        locale_yaml = manifests["OddEinR.OddEinR.locale.en-US.yaml"]
         self.assertIn("ManifestType: version", version_yaml)
-        self.assertIn("PackageIdentifier: bcosta19.OER-YT", installer_yaml)
+        self.assertIn("PackageIdentifier: OddEinR.OddEinR", installer_yaml)
         self.assertIn("InstallerType: nullsoft", installer_yaml)
         self.assertIn("Scope: user", installer_yaml)
         self.assertIn("PackageIdentifier: yt-dlp.yt-dlp", installer_yaml)
@@ -85,9 +85,9 @@ class ChannelsTests(unittest.TestCase):
                 (dist / name).write_bytes(name.encode())
             out = channels.build_channels(dist, dist / "channels")
             self.assertTrue((out / f"flathub/{channels.APP_ID}.json").is_file())
-            self.assertTrue((out / "winget/bcosta19.OER-YT.yaml").is_file())
-            self.assertTrue((out / "winget/bcosta19.OER-YT.installer.yaml").is_file())
-            self.assertTrue((out / "winget/bcosta19.OER-YT.locale.en-US.yaml").is_file())
+            self.assertTrue((out / "winget/OddEinR.OddEinR.yaml").is_file())
+            self.assertTrue((out / "winget/OddEinR.OddEinR.installer.yaml").is_file())
+            self.assertTrue((out / "winget/OddEinR.OddEinR.locale.en-US.yaml").is_file())
             self.assertTrue((out / "homebrew/Casks/youtfast.rb").is_file())
 
 

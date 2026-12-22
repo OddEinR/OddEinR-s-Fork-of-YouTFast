@@ -89,7 +89,7 @@ PRs, merge queues and site-related pushes to `main` run the same validation.
 The workflow has read-only permissions and does not publish to GitHub Pages
 or Cloudflare. Its only Action is GitHub-owned and SHA-pinned.
 
-Production is https://youtfast.pages.dev/, with Portuguese at `/pt/`.
+Production is https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/, with Portuguese at `/pt/`.
 Cloudflare Pages uses Direct Upload of the explicit `dist/site` allowlist.
 Publication is the Publish workflow's `website` job: on a published release it
 deploys the tag, and a manual run deploys its branch once that branch's

@@ -1,4 +1,4 @@
-//! One running OER-YT per user, through fastframe-instance.
+//! One running OddEinR per user, through fastframe-instance.
 //!
 //! The crate holds a lock in the per-user runtime directory and serves the
 //! private channel a later launch hands its request over. The handler runs

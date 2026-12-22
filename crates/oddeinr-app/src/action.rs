@@ -269,11 +269,11 @@ pub enum Action {
     ClosePip,
     /// Close the pop-out picture-in-picture window and return to the app.
     ReturnFromPip,
-    /// Check GitHub Releases for a newer version of OER-YT.
+    /// Check GitHub Releases for a newer version of OddEinR.
     CheckForUpdates,
     /// Download, verify and install the available update.
     InstallUpdate,
-    /// Close OER-YT, finish any staged update, and launch the new version.
+    /// Close OddEinR, finish any staged update, and launch the new version.
     RestartToUpdate,
     /// Copy a terminal update command to the clipboard.
     CopyUpdateCommand(String),

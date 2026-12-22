@@ -1,4 +1,4 @@
-//! What OER-YT keeps on this computer, with or without an account:
+//! What OddEinR keeps on this computer, with or without an account:
 //! subscriptions, watch history (with where each video was left), and
 //! Watch later. One JSON file, written atomically off the interface thread.
 

@@ -2,7 +2,7 @@
 //! extractor there is: playback hands the watch link to mpv, whose ytdl
 //! hook runs yt-dlp for the streams (its answer comes back here through
 //! [`ytdl_loaded`]). When YouTube changes something, updating yt-dlp
-//! fixes OER-YT without a release. Search and everything else go
+//! fixes OddEinR without a release. Search and everything else go
 //! through InnerTube instead (`src/innertube.rs`).
 
 use std::cmp::Reverse;

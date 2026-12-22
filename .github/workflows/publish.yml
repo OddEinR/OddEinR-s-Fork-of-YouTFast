@@ -74,7 +74,7 @@ jobs:
         with:
           name: channels
           path: channels
-      - name: Commit the cask to bcosta19/homebrew-tap
+      - name: Commit the cask to OddEinR/homebrew-tap
         env:
           GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
         run: |
@@ -82,7 +82,7 @@ jobs:
           ruby -c channels/homebrew/Casks/youtfast.rb
           gh auth setup-git
           tap="$RUNNER_TEMP/homebrew-tap"
-          git clone --depth 1 https://github.com/bcosta19/homebrew-tap.git "$tap"
+          git clone --depth 1 https://github.com/OddEinR/homebrew-tap.git "$tap"
           new="${RELEASE_TAG#v}"
           old=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$tap/Casks/youtfast.rb")
           # Never move the tap backwards when an older tag is re-published.
@@ -135,11 +135,11 @@ jobs:
         run: |
           for page in install pt/install; do
             for attempt in 1 2 3 4 5 6 7 8 9 10; do
-              if curl -fsSL "https://youtfast.pages.dev/$page" | grep -qF "releases/download/v$SITE_VERSION/"; then
+              if curl -fsSL "https://oddeinr.github.io/OddEinR-s-Fork-of-YouTFast/$page" | grep -qF "releases/download/v$SITE_VERSION/"; then
                 continue 2
               fi
               sleep 15
             done
-            echo "::error::https://youtfast.pages.dev/$page does not serve $SITE_VERSION"
+            echo "::error::https://oddeinr.github.io/OddEinR-s-Fork-of-YouTFast/$page does not serve $SITE_VERSION"
             exit 1
           done

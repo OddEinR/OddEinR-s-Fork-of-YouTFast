@@ -149,11 +149,11 @@ fn parse_line_handles_progress_meta_done_merger_and_errors() {
     assert_eq!(offline.chapters[1].name, "Main");
 
     let done =
-        parse_line(r#"yf:done "/home/user/Videos/OER-YT/My Video [dQw4w9WgXcQ].mp4""#).unwrap();
+        parse_line(r#"yf:done "/home/user/Videos/OddEinR/My Video [dQw4w9WgXcQ].mp4""#).unwrap();
     assert_eq!(
         done,
         Line::Done(PathBuf::from(
-            "/home/user/Videos/OER-YT/My Video [dQw4w9WgXcQ].mp4"
+            "/home/user/Videos/OddEinR/My Video [dQw4w9WgXcQ].mp4"
         ))
     );
 

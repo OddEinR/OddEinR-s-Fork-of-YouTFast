@@ -160,15 +160,15 @@ impl InstallMethod {
     pub fn manual_update_command(self) -> Option<&'static str> {
         match self {
             Self::Flatpak => {
-                Some("curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh -s -- --method flatpak")
+                Some("curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak")
             }
             Self::ArchPacman => {
-                Some("curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh -s -- --method arch")
+                Some("curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method arch")
             }
             Self::LinuxNative => {
-                Some("curl -fsSL https://oddeinrYT.pages.dev/install.sh | sh -s -- --method native")
+                Some("curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method native")
             }
-            Self::WindowsSetup => Some("irm https://oddeinrYT.pages.dev/install.ps1 | iex"),
+            Self::WindowsSetup => Some("irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex"),
             Self::WindowsPortable | Self::MacosBundle | Self::ManualOnly => None,
         }
     }

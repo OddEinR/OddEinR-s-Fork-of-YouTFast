@@ -42,7 +42,7 @@ pub enum InterfaceStyle {
     MaterialTonal,
     /// Low-stimulation warm paper and ink tones for comfortable long reading.
     Paper,
-    /// Original OER-YT look (v0.9.x): 56 px top bar, 8 px corners, 120 ms fades.
+    /// Original OddEinR look (v0.9.x): 56 px top bar, 8 px corners, 120 ms fades.
     Classic,
 }
 
@@ -143,7 +143,7 @@ impl InterfaceStyle {
             Self::Paper => {
                 "Low-stimulation warm paper and ink tones designed for comfortable long reading sessions."
             }
-            Self::Classic => "The original OER-YT appearance and timing.",
+            Self::Classic => "The original OddEinR appearance and timing.",
         }
     }
 

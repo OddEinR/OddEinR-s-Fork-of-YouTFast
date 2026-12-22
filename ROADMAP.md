@@ -15,8 +15,8 @@ the 0.6.1 tag/draft is preserved. Before publishing a version or promoting one t
   the new candidate.
 - Complete the [platform review](RELEASING.md#platform-review). Interactive
   clean-machine qualification remains open on Windows
-  ([#5](https://github.com/bcosta19/youtfast/issues/5)), macOS
-  ([#6](https://github.com/bcosta19/youtfast/issues/6)) and Flatpak on a second
+  ([#5](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/5)), macOS
+  ([#6](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues/6)) and Flatpak on a second
   supported Linux distribution. A documented patch-release exception does not
   close any of that work or certify playback or keyring behaviour.
 
@@ -28,7 +28,7 @@ the 0.6.1 tag/draft is preserved. Before publishing a version or promoting one t
 | Flathub | Not pursued directly; Linux users install the standalone `.flatpak` bundle directly or via `install.sh` | Optional future decision |
 | Signed pacman / Flatpak repository | Signing-key ownership, repository hosting and update policy | Verified repository install/update |
 | Windows | Publisher signing (Authenticode) and acceptance of the `microsoft/winget-pkgs` pull request that the Publish workflow opens from each release's manifests (needs the `WINGET_TOKEN` secret) | Clean-machine install/update/uninstall, Winget validation, and signature verification |
-| macOS | Developer ID, hardened runtime/notarization, DMG installer and Intel/universal support. The Publish workflow syncs the `bcosta19/homebrew-tap` cask per release (needs the `HOMEBREW_TAP_TOKEN` secret) | Clean-machine Gatekeeper/playback tests and `brew install --cask bcosta19/tap/youtfast` verification |
+| macOS | Developer ID, hardened runtime/notarization, DMG installer and Intel/universal support. The Publish workflow syncs the `OddEinR/homebrew-tap` cask per release (needs the `HOMEBREW_TAP_TOKEN` secret) | Clean-machine Gatekeeper/playback tests and `brew install --cask OddEinR/tap/youtfast` verification |
 | Linux ARM64 | Native and Flatpak builds plus GPU validation | Published architecture-specific packages and tested playback |
 
 ## Product follow-ups

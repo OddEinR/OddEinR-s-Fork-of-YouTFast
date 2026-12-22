@@ -13,15 +13,15 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Install OER-YT — Linux, Windows and macOS">
   <meta property="og:description" content="Step-by-step install, update and removal of OER-YT on Linux (Flatpak, Arch, Ubuntu, Debian, Fedora), Windows and macOS.">
-  <meta property="og:url" content="https://youtfast.pages.dev/install">
-  <meta property="og:image" content="https://youtfast.pages.dev/assets/player.webp">
+  <meta property="og:url" content="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install">
+  <meta property="og:image" content="https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/assets/player.webp">
   <meta name="twitter:title" content="Install OER-YT — Linux, Windows and macOS">
   <meta name="twitter:description" content="Step-by-step install, update and removal of OER-YT on Linux (Flatpak, Arch, Ubuntu, Debian, Fedora), Windows and macOS.">
   <meta name="twitter:card" content="summary">
-  <link rel="canonical" href="https://youtfast.pages.dev/install">
-  <link rel="alternate" hreflang="en" href="https://youtfast.pages.dev/install">
-  <link rel="alternate" hreflang="pt-BR" href="https://youtfast.pages.dev/pt/install">
-  <link rel="alternate" hreflang="x-default" href="https://youtfast.pages.dev/install">
+  <link rel="canonical" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install">
+  <link rel="alternate" hreflang="en" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install">
+  <link rel="alternate" hreflang="pt-BR" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/pt/install">
+  <link rel="alternate" hreflang="x-default" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install">
   <link rel="icon" href="assets/youtfast.svg" type="image/svg+xml">
   <script>try{const theme=localStorage.getItem('youtfast-theme');if(theme==='light'||theme==='dark')document.documentElement.dataset.theme=theme}catch{}</script>
   <link rel="preload" href="assets/fonts/NotoSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -72,7 +72,7 @@
         <h2 id="install-linux-quick-title" data-en="Linux: Quick installer (1 command)" data-pt="Linux: Instalador rápido (1 comando)">Linux: Quick installer (1 command)</h2>
       </div>
       <p class="requirement" data-en="Downloads the latest GitHub release, verifies its SHA-256 checksum against checksums.txt, and installs the Arch package (via pacman -U) on Arch-based systems or the Flatpak bundle (--user) on other distributions—without needing Flathub or AUR." data-pt="Baixa a versão mais recente no GitHub, verifica o SHA-256 pelo checksums.txt e instala o pacote Arch (via pacman -U) em sistemas baseados em Arch ou o pacote Flatpak (--user) nas outras distribuições—sem precisar de Flathub nem AUR.">Downloads the latest GitHub release, verifies its SHA-256 checksum against checksums.txt, and installs the Arch package (via pacman -U) on Arch-based systems or the Flatpak bundle (--user) on other distributions—without needing Flathub or AUR.</p>
-      <pre tabindex="0"><code>curl -fsSL https://youtfast.pages.dev/install.sh | sh</code></pre>
+      <pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh</code></pre>
       <p class="inline-links"><span data-en="Optional flags:" data-pt="Opções:">Optional flags:</span> <code class="inline-code">--method flatpak</code>, <code class="inline-code">--method arch</code>, <code class="inline-code">--uninstall</code></p>
     </section>
 
@@ -217,7 +217,7 @@ sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/yo
         <li data-en="Download the Windows installer (.exe), or run the verified PowerShell command below:" data-pt="Baixe o instalador do Windows (.exe), ou execute o comando verificado no PowerShell abaixo:">Download the Windows installer (.exe), or run the verified PowerShell command below:</li>
       </ol>
       <p><a class="button primary" href="https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{{VERSION}}/youtfast-v{{VERSION}}-x86_64-windows-setup.exe" data-en="Download installer (.exe)" data-pt="Baixar instalador (.exe)">Download installer (.exe)</a></p>
-      <pre tabindex="0"><code>irm https://youtfast.pages.dev/install.ps1 | iex</code></pre>
+      <pre tabindex="0"><code>irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex</code></pre>
       <ol class="steps" start="2">
         <li data-en="When SmartScreen warns about apps without a publisher signature, choose More info and Run anyway. Follow the wizard; if it installs yt-dlp and Deno for the first time, sign out of Windows and back in." data-pt="Quando o SmartScreen alertar sobre aplicativos sem assinatura de editor, escolha Mais informações e Executar assim mesmo. Siga o assistente; se ele instalar o yt-dlp e o Deno pela primeira vez, saia da conta do Windows e entre de novo.">When SmartScreen warns about apps without a publisher signature, choose More info and Run anyway. Follow the wizard; if it installs yt-dlp and Deno for the first time, sign out of Windows and back in.</li>
         <li data-en="Prefer a portable folder instead of an installer? Install yt-dlp and Deno via winget, then extract the portable ZIP keeping all DLLs together:" data-pt="Prefere uma pasta portátil em vez de instalador? Instale o yt-dlp e o Deno via winget e extraia o ZIP portátil mantendo todas as DLLs juntas:">Prefer a portable folder instead of an installer? Install yt-dlp and Deno via winget, then extract the portable ZIP keeping all DLLs together:</li>
@@ -237,11 +237,11 @@ sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/yo
         <span class="recommended" hidden data-en="Recommended for your system" data-pt="Recomendado para o seu sistema">Recommended for your system</span>
       </div>
       <p class="requirement" data-en="For Macs with Apple Silicon (M1 or newer) on macOS 15 or newer; Intel Macs are not supported. You also need Homebrew." data-pt="Para Macs com Apple Silicon (M1 ou mais novo) e macOS 15 ou mais novo; Macs Intel não são suportados. Você também precisa do Homebrew.">For Macs with Apple Silicon (M1 or newer) on macOS 15 or newer; Intel Macs are not supported. You also need Homebrew.</p>
-      <p class="inline-links"><a href="https://brew.sh/">Homebrew ↗</a> <a href="https://github.com/bcosta19/homebrew-tap">Homebrew tap ↗</a></p>
+      <p class="inline-links"><a href="https://brew.sh/">Homebrew ↗</a> <a href="https://github.com/OddEinR/homebrew-tap">Homebrew tap ↗</a></p>
       <ol class="steps">
         <li data-en="Option A (recommended): install OER-YT, yt-dlp and Deno in one command via the personal Homebrew tap:" data-pt="Opção A (recomendada): instale o OER-YT, yt-dlp e Deno em um comando pelo tap pessoal do Homebrew:">Option A (recommended): install OER-YT, yt-dlp and Deno in one command via the personal Homebrew tap:</li>
       </ol>
-      <pre tabindex="0"><code>brew install --cask bcosta19/tap/youtfast</code></pre>
+      <pre tabindex="0"><code>brew install --cask OddEinR/tap/youtfast</code></pre>
       <ol class="steps" start="2">
         <li data-en="Option B (manual ZIP): install yt-dlp and Deno first, then download OER-YT:" data-pt="Opção B (ZIP manual): instale primeiro o yt-dlp e o Deno e depois baixe o OER-YT:">Option B (manual ZIP): install yt-dlp and Deno first, then download OER-YT:</li>
       </ol>

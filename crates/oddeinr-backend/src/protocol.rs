@@ -388,7 +388,7 @@ pub enum Command {
     },
     /// Scan installed browsers and their profile lists off the interface thread.
     LoadBrowserProfiles,
-    /// Check GitHub Releases for a newer version of OER-YT.
+    /// Check GitHub Releases for a newer version of OddEinR.
     CheckForUpdates {
         manual: bool,
     },

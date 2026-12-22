@@ -30,7 +30,7 @@ pub enum Failure {
     RateLimited,
     Extraction,
     /// yt-dlp could not be started: it is not installed, not on the `PATH`
-    /// OER-YT was started with, or not allowed to run.
+    /// OddEinR was started with, or not allowed to run.
     YtdlMissing,
     /// yt-dlp ran but handed back no streams, for a reason not classified
     /// above. mpv then opens the watch page itself, which is no video.

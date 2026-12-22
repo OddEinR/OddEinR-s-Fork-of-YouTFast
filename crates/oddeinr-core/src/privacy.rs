@@ -35,13 +35,13 @@ pub fn safe_error(error: &str) -> String {
         "Generate a new pairing key and copy it to both devices.",
         "Enter the other device's Tailscale, NetBird, or local network address.",
         "Device sync only connects to private network, Tailscale, or NetBird addresses.",
-        "Could not reach the other device. Check that OER-YT is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network.",
+        "Could not reach the other device. Check that OddEinR is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network.",
         "The other device rejected the pairing key. Check that both devices use the same key.",
-        "The other device uses an incompatible sync version. Update OER-YT on both devices.",
+        "The other device uses an incompatible sync version. Update OddEinR on both devices.",
         "The library exceeds the 64 MiB sync limit.",
         "Could not read the sync response from the other device.",
         "Could not start the device sync listener on the selected port.",
-        "No other device with this pairing key was found. Check that OER-YT is open with Device sync and the same key on your other computer, or enter its address.",
+        "No other device with this pairing key was found. Check that OddEinR is open with Device sync and the same key on your other computer, or enter its address.",
     ]
     .contains(&error)
     {

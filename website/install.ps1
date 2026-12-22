@@ -1,6 +1,6 @@
 # One-command verified installer for OER-YT on Windows (x86_64).
 # Usage:
-#   irm https://youtfast.pages.dev/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex
 # Optional environment variables:
 #   $env:YOUTFAST_VERSION = '0.6.2'   # install a specific version
 #   $env:YOUTFAST_SILENT  = '1'       # run silent per-user installation

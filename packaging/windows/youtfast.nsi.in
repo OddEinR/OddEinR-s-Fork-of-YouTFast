@@ -18,7 +18,7 @@ ShowUnInstDetails show
 
 VIProductVersion "@VI_VERSION@"
 VIAddVersionKey "ProductName" "OER-YT"
-VIAddVersionKey "CompanyName" "bcosta19"
+VIAddVersionKey "CompanyName" "OddEinR"
 VIAddVersionKey "FileDescription" "OER-YT unofficial native desktop client for YouTube"
 VIAddVersionKey "FileVersion" "@VERSION@"
 VIAddVersionKey "ProductVersion" "@VERSION@"
@@ -76,7 +76,7 @@ Section "OER-YT (required)" SecCore
   WriteRegStr HKCU "Software\OER-YT" "InstallDir" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "OER-YT"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "@VERSION@"
-  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "bcosta19"
+  WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "OddEinR"
   WriteRegStr HKCU "${UNINST_KEY}" "URLInfoAbout" "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\youtfast.exe"
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"

@@ -1,4 +1,4 @@
-//! The interface's colours: OER-YT's own dark and light, the palettes
+//! The interface's colours: OddEinR's own dark and light, the palettes
 //! the themes folder and the shared presets add, and Omarchy's live
 //! palette.
 //! fastframe-theme reads the files; [`Palette`] is what a file can set and

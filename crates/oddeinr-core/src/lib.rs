@@ -1,4 +1,4 @@
-//! The vocabulary every OER-YT crate shares: videos, channels, listings
+//! The vocabulary every OddEinR crate shares: videos, channels, listings
 //! and the other types of [`model`], formatting helpers ([`util`]), YouTube
 //! link parsing ([`links`]) and the fixed messages external errors become
 //! ([`privacy`]). Nothing here performs IO or draws.

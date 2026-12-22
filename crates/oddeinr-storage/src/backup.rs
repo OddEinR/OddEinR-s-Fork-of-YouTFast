@@ -264,7 +264,7 @@ fn parse_limited<R: Read>(reader: R, limit: u64) -> Result<Import, String> {
 
     if backup.version != BACKUP_VERSION {
         return Err(
-            "This backup version is not supported. Update OER-YT to import it.".to_owned(),
+            "This backup version is not supported. Update OddEinR to import it.".to_owned(),
         );
     }
 
@@ -443,7 +443,7 @@ mod tests {
         assert_eq!(import.history[0].position, Some(123.5));
         assert_eq!(import.watch_later, library.watch_later());
 
-        // Takeout reader also accepts a OER-YT JSON backup.
+        // Takeout reader also accepts a OddEinR JSON backup.
         let via_takeout =
             crate::takeout::parse_reader(std::io::BufReader::new(json.as_bytes())).unwrap();
         assert_eq!(via_takeout, import);
@@ -574,7 +574,7 @@ mod tests {
             r#"{"version": 99, "subscriptions": [], "history": [], "watch_later": []}"#;
         assert_eq!(
             parse_reader(wrong_version.as_bytes()).unwrap_err(),
-            "This backup version is not supported. Update OER-YT to import it."
+            "This backup version is not supported. Update OddEinR to import it."
         );
 
         let trailing = r#"{"version": 1} trailing"#;

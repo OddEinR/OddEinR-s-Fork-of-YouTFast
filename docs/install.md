@@ -1,7 +1,7 @@
 # Installing OER-YT
 
 [Back to the overview](../README.md) · [User guide](user-guide.md) ·
-[Platform details](distribution.md) · [This guide on the website](https://youtfast.pages.dev/install)
+[Platform details](distribution.md) · [This guide on the website](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install)
 
 **English** · [Português (Brasil)](i18n/pt-BR/install.md) · [Español](i18n/es/install.md) ·
 [Français](i18n/fr/install.md) · [Deutsch](i18n/de/install.md) · [Italiano](i18n/it/install.md)
@@ -14,7 +14,7 @@ Every file comes from the
 [latest GitHub release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 Flathub and the AUR are not used at this time (use the Flatpak bundle or Arch
 package directly instead). On macOS, a personal Homebrew tap is available at
-`bcosta19/homebrew-tap`; Winget (`microsoft/winget-pkgs`) has prepared
+`OddEinR/homebrew-tap`; Winget (`microsoft/winget-pkgs`) has prepared
 manifests pending PR acceptance.
 
 ## 1. Find your route
@@ -50,16 +50,16 @@ the SHA-256 digest against `checksums.txt`, and installs the Arch package (via
 everywhere else):
 
 ```sh
-curl -fsSL https://youtfast.pages.dev/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh
 ```
 
 You can also choose the method explicitly or remove a Flatpak / user-local
 installation:
 
 ```sh
-curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method flatpak
-curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method arch
-curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak
+curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method arch
+curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --uninstall
 ```
 
 ## Linux: Flatpak
@@ -239,7 +239,7 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
    run the verified one-command PowerShell installer:
 
    ```powershell
-   irm https://youtfast.pages.dev/install.ps1 | iex
+   irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex
    ```
 
 2. When opening the `.exe`, Windows SmartScreen warns about apps without a
@@ -296,7 +296,7 @@ You need: a Mac with Apple Silicon (M1 or newer) on macOS 15 or newer, and
 ### Option A: Homebrew tap — recommended
 
 ```sh
-brew install --cask bcosta19/tap/youtfast
+brew install --cask OddEinR/tap/youtfast
 ```
 
 The cask installs `OER-YT.app`, links the `youtfast` command, installs

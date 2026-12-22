@@ -56,7 +56,7 @@ pub(super) async fn run(program: &Path, args: &[String]) -> Result<Vec<u8>, Erro
 
 /// Folders where pip (`pip install --user`) and pipx put console scripts on
 /// Windows. The `PATH` a desktop application inherits usually lacks them, so
-/// a catt the user installed looked missing to a GUI OER-YT. Pure so the
+/// a catt the user installed looked missing to a GUI OddEinR. Pure so the
 /// layout is testable on every platform.
 #[cfg(any(windows, test))]
 pub(super) fn helper_candidates(appdata: &Path, home: &Path) -> Vec<PathBuf> {

@@ -12,7 +12,7 @@ from site_locale import PAGES, page_url, portuguese_page
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "site"
-ORIGIN = "https://youtfast.pages.dev"
+ORIGIN = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
 VERSION = tomllib.loads((ROOT / "Cargo.toml").read_text())["workspace"]["package"]["version"]
 _released = re.search(rf"^## \[{re.escape(VERSION)}\] - (\d{{4}}-\d{{2}}-\d{{2}})$",
                       (ROOT / "CHANGELOG.md").read_text(), re.M)

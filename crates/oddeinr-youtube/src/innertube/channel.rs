@@ -36,7 +36,7 @@ impl ChannelVideoTab {
     }
 }
 
-/// The `params` values OER-YT sends for each channel tab (`YT-3`).
+/// The `params` values OddEinR sends for each channel tab (`YT-3`).
 pub fn channel_tab_params() -> Vec<(&'static str, String)> {
     vec![
         ("videos", TAB_VIDEOS_PARAMS.to_owned()),

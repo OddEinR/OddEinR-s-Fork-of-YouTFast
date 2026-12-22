@@ -1,9 +1,9 @@
-# OER-YT Spanish translations. GPL-3.0-only.
+# OddEinR Spanish translations. GPL-3.0-only.
 msgid ""
 msgstr ""
-"Project-Id-Version: OER-YT\n"
+"Project-Id-Version: OddEinR\n"
 "PO-Revision-Date: 2026-10-20 00:00+0000\n"
-"Last-Translator: OER-YT contributors\n"
+"Last-Translator: OddEinR contributors\n"
 "Language-Team: Spanish\n"
 "Language: es\n"
 "MIME-Version: 1.0\n"
@@ -107,8 +107,8 @@ msgstr "Automático"
 msgid "Automatic follows your Omarchy theme."
 msgstr "El modo automático sigue el tema de Omarchy."
 
-msgid "Automatic uses OER-YT's dark theme."
-msgstr "El modo automático usa el tema oscuro de OER-YT."
+msgid "Automatic uses OddEinR's dark theme."
+msgstr "El modo automático usa el tema oscuro de OddEinR."
 
 msgid "Autoplay"
 msgstr "Reproducción automática"
@@ -911,8 +911,8 @@ msgstr "Inicia sesión para valorar vídeos"
 msgid "Sign in to save to the account's playlists"
 msgstr "Inicia sesión para guardar en las listas de la cuenta"
 
-msgid "Sign in to youtube.com in your browser, then select its profile here. OER-YT reads that profile's YouTube session through yt-dlp and reads it again when it expires."
-msgstr "Inicia sesión en youtube.com en tu navegador y selecciona su perfil aquí. OER-YT lee la sesión de YouTube de ese perfil mediante yt-dlp y vuelve a leerla cuando caduca."
+msgid "Sign in to youtube.com in your browser, then select its profile here. OddEinR reads that profile's YouTube session through yt-dlp and reads it again when it expires."
+msgstr "Inicia sesión en youtube.com en tu navegador y selecciona su perfil aquí. OddEinR lee la sesión de YouTube de ese perfil mediante yt-dlp y vuelve a leerla cuando caduca."
 
 msgid "Sign in with cookies.txt"
 msgstr "Iniciar sesión con cookies.txt"
@@ -1196,14 +1196,14 @@ msgstr "Sin cuenta"
 msgid "Yesterday"
 msgstr "Ayer"
 
-msgid "OER-YT could not start yt-dlp, which it needs to play videos. Install yt-dlp and Deno, then restart OER-YT (sign out and back in first if you just installed them)."
-msgstr "OER-YT no pudo iniciar yt-dlp, que necesita para reproducir vídeos. Instala yt-dlp y Deno y reinicia OER-YT (si acabas de instalarlos, cierra la sesión y vuelve a entrar antes)."
+msgid "OddEinR could not start yt-dlp, which it needs to play videos. Install yt-dlp and Deno, then restart OddEinR (sign out and back in first if you just installed them)."
+msgstr "OddEinR no pudo iniciar yt-dlp, que necesita para reproducir vídeos. Instala yt-dlp y Deno y reinicia OddEinR (si acabas de instalarlos, cierra la sesión y vuelve a entrar antes)."
 
-msgid "OER-YT — demo"
-msgstr "OER-YT — demo"
+msgid "OddEinR — demo"
+msgstr "OddEinR — demo"
 
-msgid "OER-YT needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration."
-msgstr "OER-YT necesita OpenGL 2.0 o posterior para dibujar su ventana. Actualiza el controlador gráfico; en una máquina virtual, activa la aceleración 3D."
+msgid "OddEinR needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration."
+msgstr "OddEinR necesita OpenGL 2.0 o posterior para dibujar su ventana. Actualiza el controlador gráfico; en una máquina virtual, activa la aceleración 3D."
 
 msgid "YouTube did not accept this session. Sign in again on youtube.com and retry."
 msgstr "YouTube no aceptó esta sesión. Inicia sesión de nuevo en youtube.com y reinténtalo."
@@ -1220,8 +1220,8 @@ msgstr "YouTube está limitando las solicitudes. Inténtalo más tarde."
 msgid "YouTube needs a valid session. Sign in again."
 msgstr "YouTube necesita una sesión válida. Inicia sesión de nuevo."
 
-msgid "YouTube offers no sign-in for apps like this, so OER-YT uses your browser session, as yt-dlp does. Google may treat this as automated access and ask for verification, end the session or, in rare cases, suspend the account. A secondary account reduces this risk."
-msgstr "YouTube no ofrece inicio de sesión para aplicaciones como esta, por lo que OER-YT usa la sesión de tu navegador, al igual que yt-dlp. Google puede interpretar esto como acceso automatizado y solicitar una verificación, cerrar la sesión o, en casos excepcionales, suspender la cuenta. Usar una cuenta secundaria reduce este riesgo."
+msgid "YouTube offers no sign-in for apps like this, so OddEinR uses your browser session, as yt-dlp does. Google may treat this as automated access and ask for verification, end the session or, in rare cases, suspend the account. A secondary account reduces this risk."
+msgstr "YouTube no ofrece inicio de sesión para aplicaciones como esta, por lo que OddEinR usa la sesión de tu navegador, al igual que yt-dlp. Google puede interpretar esto como acceso automatizado y solicitar una verificación, cerrar la sesión o, en casos excepcionales, suspender la cuenta. Usar una cuenta secundaria reduce este riesgo."
 
 msgid "YouTube refused access to the stream (HTTP 403). The stream link may have expired or access may be restricted. Try reopening the video."
 msgstr "YouTube denegó el acceso a la transmisión (HTTP 403). El enlace puede haber caducado o el acceso puede estar restringido. Intenta volver a abrir el vídeo."
@@ -1244,8 +1244,8 @@ msgstr "Tu feed está vacío"
 msgid "Your rating could not be read"
 msgstr "No se pudo leer tu valoración"
 
-msgid "Your system's interface font couldn't be loaded, so OER-YT uses Inter."
-msgstr "No se pudo cargar la fuente de interfaz del sistema, así que OER-YT usa Inter."
+msgid "Your system's interface font couldn't be loaded, so OddEinR uses Inter."
+msgstr "No se pudo cargar la fuente de interfaz del sistema, así que OddEinR usa Inter."
 
 msgid "a cookies.txt file"
 msgstr "un archivo cookies.txt"
@@ -1472,8 +1472,8 @@ msgstr "Sincronización del historial"
 msgid "Separate"
 msgstr "Por separado"
 
-msgid "Merged in OER-YT"
-msgstr "Combinado en OER-YT"
+msgid "Merged in OddEinR"
+msgstr "Combinado en OddEinR"
 
 msgid "Merged and sent to YouTube"
 msgstr "Combinado y enviado a YouTube"
@@ -1481,8 +1481,8 @@ msgstr "Combinado y enviado a YouTube"
 msgid "Keep account and device history separate. Nothing is sent to YouTube."
 msgstr "Mantén separados los historiales de la cuenta y del dispositivo. No se envía nada a YouTube."
 
-msgid "Combine account and device history in OER-YT. Nothing is sent to YouTube."
-msgstr "Combina los historiales de la cuenta y del dispositivo en OER-YT. No se envía nada a YouTube."
+msgid "Combine account and device history in OddEinR. Nothing is sent to YouTube."
+msgstr "Combina los historiales de la cuenta y del dispositivo en OddEinR. No se envía nada a YouTube."
 
 msgid "Combine history and send playback reports to Google from your account. Google may treat this as automated access."
 msgstr "Combina los historiales y envía informes de reproducción a Google desde tu cuenta. Google puede considerar que se trata de un acceso automatizado."
@@ -1520,8 +1520,8 @@ msgstr "Grande almacena hasta 60 s por adelantado (límite de 150 MiB delante y 
 msgid "Small buffers up to 30s ahead (capped at 50 MiB ahead, 20 MiB back) to keep RAM and data usage low when skipping videos, re-downloading sooner on longer seeks. Large buffers up to 60s ahead (150 / 50 MiB)."
 msgstr "Pequeño almacena hasta 30 s por adelantado (límite de 50 MiB delante y 20 MiB detrás) para mantener bajo el uso de RAM y datos al cambiar de vídeo, volviendo a descargar antes en saltos largos. Grande almacena hasta 60 s (150 / 50 MiB)."
 
-msgid "OER-YT {version}"
-msgstr "OER-YT {version}"
+msgid "OddEinR {version}"
+msgstr "OddEinR {version}"
 
 msgid "Small, unofficial native desktop client for YouTube built with Rust, egui, and libmpv (GPL-3.0-only). Not affiliated with YouTube or Google."
 msgstr "Cliente de escritorio nativo, ligero y no oficial para YouTube creado con Rust, egui y libmpv (GPL-3.0-only). Sin vínculo con YouTube ni Google."
@@ -1529,8 +1529,8 @@ msgstr "Cliente de escritorio nativo, ligero y no oficial para YouTube creado co
 msgid "Checking for updates…"
 msgstr "Buscando actualizaciones…"
 
-msgid "OER-YT is up to date."
-msgstr "OER-YT está actualizado."
+msgid "OddEinR is up to date."
+msgstr "OddEinR está actualizado."
 
 msgid "Major version v{version} is available. Major updates require manual installation."
 msgstr "La versión mayor v{version} está disponible. Las actualizaciones mayores requieren instalación manual."
@@ -1538,14 +1538,14 @@ msgstr "La versión mayor v{version} está disponible. Las actualizaciones mayor
 msgid "Version v{version} is available."
 msgstr "La versión v{version} está disponible."
 
-msgid "Downloading and installing OER-YT v{version}…"
-msgstr "Descargando e instalando OER-YT v{version}…"
+msgid "Downloading and installing OddEinR v{version}…"
+msgstr "Descargando e instalando OddEinR v{version}…"
 
-msgid "Automatically updated to v{version}. Restart OER-YT to use the new version."
-msgstr "Actualizado automáticamente a v{version}. Reinicia OER-YT para usar la nueva versión."
+msgid "Automatically updated to v{version}. Restart OddEinR to use the new version."
+msgstr "Actualizado automáticamente a v{version}. Reinicia OddEinR para usar la nueva versión."
 
-msgid "Updated to v{version}. Restart OER-YT to use the new version."
-msgstr "Actualizado a v{version}. Reinicia OER-YT para usar la nueva versión."
+msgid "Updated to v{version}. Restart OddEinR to use the new version."
+msgstr "Actualizado a v{version}. Reinicia OddEinR para usar la nueva versión."
 
 msgid "Update to v{version}"
 msgstr "Actualizar a v{version}"
@@ -1583,32 +1583,32 @@ msgstr "Ver cambios"
 msgid "Releases on GitHub"
 msgstr "Versiones en GitHub"
 
-msgid "OER-YT updated to v{version}"
-msgstr "OER-YT actualizado a v{version}"
+msgid "OddEinR updated to v{version}"
+msgstr "OddEinR actualizado a v{version}"
 
 msgid "A minor or patch update was installed automatically. See what changed in Settings → About."
 msgstr "Se instaló automáticamente una actualización minor o patch. Consulta los cambios en Configuración → Información."
 
-msgid "New major version: OER-YT v{version}"
-msgstr "Nueva versión mayor: OER-YT v{version}"
+msgid "New major version: OddEinR v{version}"
+msgstr "Nueva versión mayor: OddEinR v{version}"
 
 msgid "Major updates require manual confirmation. Open Settings → About to review the changelog and install."
 msgstr "Las actualizaciones mayores requieren confirmación manual. Abre Configuración → Información para revisar los cambios e instalar."
 
-msgid "OER-YT v{version} is available"
-msgstr "OER-YT v{version} está disponible"
+msgid "OddEinR v{version} is available"
+msgstr "OddEinR v{version} está disponible"
 
 msgid "A new version is ready to install. Open Settings → About to see what changed and update."
 msgstr "Hay una nueva versión lista para instalar. Abre Configuración → Información para ver los cambios y actualizar."
 
-msgid "A new major version of OER-YT is available."
-msgstr "Hay una nueva versión mayor de OER-YT disponible."
+msgid "A new major version of OddEinR is available."
+msgstr "Hay una nueva versión mayor de OddEinR disponible."
 
-msgid "A new version of OER-YT is available."
-msgstr "Hay una nueva versión de OER-YT disponible."
+msgid "A new version of OddEinR is available."
+msgstr "Hay una nueva versión de OddEinR disponible."
 
-msgid "Update installed. Restart OER-YT to use the new version."
-msgstr "Actualización instalada. Reinicia OER-YT para usar la nueva versión."
+msgid "Update installed. Restart OddEinR to use the new version."
+msgstr "Actualización instalada. Reinicia OddEinR para usar la nueva versión."
 
 msgid "Could not check for updates. Retry later."
 msgstr "No se pudieron buscar actualizaciones. Inténtalo más tarde."
@@ -1765,8 +1765,8 @@ msgstr "Bajar {name}"
 msgid "Restore default"
 msgstr "Restaurar valores predeterminados"
 
-msgid "{font} couldn't be loaded, so OER-YT uses Inter."
-msgstr "No se pudo cargar {font}, así que OER-YT usa Inter."
+msgid "{font} couldn't be loaded, so OddEinR uses Inter."
+msgstr "No se pudo cargar {font}, así que OddEinR usa Inter."
 
 msgid "Search fonts"
 msgstr "Buscar fuentes"
@@ -1865,8 +1865,8 @@ msgstr "El directorio de instalación no tiene permisos de escritura."
 msgid "Update command copied"
 msgstr "Comando de actualización copiado"
 
-msgid "Update ready. Restart OER-YT to finish installing."
-msgstr "Actualización lista. Reinicia OER-YT para completar la instalación."
+msgid "Update ready. Restart OddEinR to finish installing."
+msgstr "Actualización lista. Reinicia OddEinR para completar la instalación."
 
 msgid "Restart now"
 msgstr "Reiniciar ahora"
@@ -1877,8 +1877,8 @@ msgstr "La versión v{version} está disponible. Las actualizaciones de Flatpak 
 msgid "Version v{version} is available. In-app updates are not available for this installation method; update from GitHub Releases."
 msgstr "La versión v{version} está disponible. Las actualizaciones dentro de la aplicación no están disponibles para este método de instalación; actualiza desde GitHub Releases."
 
-msgid "Update to v{version} is ready. Restart OER-YT to finish installing."
-msgstr "La actualización a v{version} está lista. Reinicia OER-YT para completar la instalación."
+msgid "Update to v{version} is ready. Restart OddEinR to finish installing."
+msgstr "La actualización a v{version} está lista. Reinicia OddEinR para completar la instalación."
 
 msgid "Copy update command"
 msgstr "Copiar comando de actualización"
@@ -1910,8 +1910,8 @@ msgstr "Exportar OPML"
 msgid "Export library"
 msgstr "Exportar biblioteca"
 
-msgid "OER-YT library backup"
-msgstr "Respaldo de biblioteca de OER-YT"
+msgid "OddEinR library backup"
+msgstr "Respaldo de biblioteca de OddEinR"
 
 msgid "OPML subscriptions"
 msgstr "Suscripciones OPML"
@@ -1943,8 +1943,8 @@ msgstr "Este archivo de respaldo supera el límite de 64 MiB."
 msgid "The backup file has invalid or oversized trailing data."
 msgstr "El archivo de respaldo tiene datos finales no válidos o demasiado grandes."
 
-msgid "This backup version is not supported. Update OER-YT to import it."
-msgstr "Esta versión de respaldo no es compatible. Actualiza OER-YT para importarlo."
+msgid "This backup version is not supported. Update OddEinR to import it."
+msgstr "Esta versión de respaldo no es compatible. Actualiza OddEinR para importarlo."
 
 msgid "This backup file exceeds 20,000 subscriptions."
 msgstr "Este archivo de respaldo supera las 20.000 suscripciones."
@@ -2232,14 +2232,14 @@ msgstr "Introduce la dirección del otro dispositivo en Tailscale, NetBird o red
 msgid "Device sync only connects to private network, Tailscale, or NetBird addresses."
 msgstr "La sincronización entre dispositivos solo se conecta a direcciones de red privada, Tailscale o NetBird."
 
-msgid "Could not reach the other device. Check that OER-YT is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network."
-msgstr "No se pudo conectar con el otro dispositivo. Comprueba que OER-YT esté abierto con la sincronización entre dispositivos activada y que ambos dispositivos estén en la misma red Tailscale, NetBird o local."
+msgid "Could not reach the other device. Check that OddEinR is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network."
+msgstr "No se pudo conectar con el otro dispositivo. Comprueba que OddEinR esté abierto con la sincronización entre dispositivos activada y que ambos dispositivos estén en la misma red Tailscale, NetBird o local."
 
 msgid "The other device rejected the pairing key. Check that both devices use the same key."
 msgstr "El otro dispositivo rechazó la clave de emparejamiento. Comprueba que ambos dispositivos usen la misma clave."
 
-msgid "The other device uses an incompatible sync version. Update OER-YT on both devices."
-msgstr "El otro dispositivo usa una versión de sincronización incompatible. Actualiza OER-YT en ambos dispositivos."
+msgid "The other device uses an incompatible sync version. Update OddEinR on both devices."
+msgstr "El otro dispositivo usa una versión de sincronización incompatible. Actualiza OddEinR en ambos dispositivos."
 
 msgid "The library exceeds the 64 MiB sync limit."
 msgstr "La biblioteca supera el límite de sincronización de 64 MiB."
@@ -2250,8 +2250,8 @@ msgstr "No se pudo leer la respuesta de sincronización del otro dispositivo."
 msgid "Could not start the device sync listener on the selected port."
 msgstr "No se pudo iniciar la escucha de sincronización entre dispositivos en el puerto seleccionado."
 
-msgid "No other device with this pairing key was found. Check that OER-YT is open with Device sync and the same key on your other computer, or enter its address."
-msgstr "No se encontró ningún otro dispositivo con esta clave de emparejamiento. Comprueba que OER-YT esté abierto con la sincronización entre dispositivos y la misma clave en tu otro ordenador, o introduce su dirección."
+msgid "No other device with this pairing key was found. Check that OddEinR is open with Device sync and the same key on your other computer, or enter its address."
+msgstr "No se encontró ningún otro dispositivo con esta clave de emparejamiento. Comprueba que OddEinR esté abierto con la sincronización entre dispositivos y la misma clave en tu otro ordenador, o introduce su dirección."
 
 msgid "Local recommendation settings"
 msgstr "Ajustes de recomendaciones locales"
@@ -2367,8 +2367,8 @@ msgstr "Marco compacto, esquinas precisas y transiciones rápidas y fluidas cent
 msgid "Warm graphite and alabaster tones with generous spacing, softer corners, and tactile feedback."
 msgstr "Tonos cálidos de grafito y alabastro con espaciado generoso, esquinas suaves y respuesta táctil."
 
-msgid "The original OER-YT appearance and timing."
-msgstr "La apariencia y el ritmo originales de OER-YT."
+msgid "The original OddEinR appearance and timing."
+msgstr "La apariencia y el ritmo originales de OddEinR."
 
 msgid "Clean Linux desktop look with boxed cards, balanced contrast, and soft corners."
 msgstr "Aspecto limpio de escritorio Linux con tarjetas delimitadas, contraste equilibrado y esquinas suaves."

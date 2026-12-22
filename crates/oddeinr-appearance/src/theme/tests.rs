@@ -226,7 +226,7 @@ fn the_system_choice_builds_fonts_with_the_same_families() {
 
 #[test]
 fn a_family_that_is_not_installed_draws_with_inter_and_says_so() {
-    let choice = InterfaceFont::Family("OER-YT test family nobody installs".into());
+    let choice = InterfaceFont::Family("OddEinR test family nobody installs".into());
     // Before the search: Inter, and nothing to say yet.
     let (fonts, missing) = looked_up(&choice, false);
     assert!(draws_with_inter(&fonts));

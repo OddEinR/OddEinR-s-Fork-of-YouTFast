@@ -1,9 +1,9 @@
 #!/bin/sh
 # One-command verified installer for OER-YT on Linux (x86_64).
 # Usage:
-#   curl -fsSL https://youtfast.pages.dev/install.sh | sh
-#   curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method flatpak
-#   curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --uninstall
+#   curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak
+#   curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --uninstall
 
 set -eu
 
@@ -102,7 +102,7 @@ fi
 
 OS="$(uname -s)"
 ARCH="$(uname -m)"
-[ "$OS" = "Linux" ] || fail "This script supports Linux only (detected $OS). See https://youtfast.pages.dev/install.html"
+[ "$OS" = "Linux" ] || fail "This script supports Linux only (detected $OS). See https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/install.html"
 [ "$ARCH" = "x86_64" ] || fail "Prebuilt Linux packages currently target x86_64 only (detected $ARCH)."
 
 run_root() {
@@ -352,6 +352,6 @@ case "$METHOD" in
       *) say "Note: add ${HOME}/.local/bin to your PATH to invoke 'youtfast' from a terminal." ;;
     esac
     say "Runtime requirement: system libmpv 0.42+ (with Lua), yt-dlp, and Deno must be installed."
-    say "If video playback fails on older distros, use: curl -fsSL https://youtfast.pages.dev/install.sh | sh -s -- --method flatpak"
+    say "If video playback fails on older distros, use: curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak"
     ;;
 esac

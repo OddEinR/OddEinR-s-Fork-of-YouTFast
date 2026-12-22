@@ -62,7 +62,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     upper_sha = windows_sha256.upper()
     version_yaml = (
         "# yaml-language-server: $schema=https://aka.ms/winget-manifest.version.1.6.0.schema.json\n"
-        "PackageIdentifier: bcosta19.OER-YT\n"
+        "PackageIdentifier: OddEinR.OddEinR\n"
         f"PackageVersion: {version}\n"
         "DefaultLocale: en-US\n"
         "ManifestType: version\n"
@@ -70,7 +70,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     )
     installer_yaml = (
         "# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.6.0.schema.json\n"
-        "PackageIdentifier: bcosta19.OER-YT\n"
+        "PackageIdentifier: OddEinR.OddEinR\n"
         f"PackageVersion: {version}\n"
         "InstallerType: nullsoft\n"
         "Scope: user\n"
@@ -91,11 +91,11 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     )
     locale_yaml = (
         "# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json\n"
-        "PackageIdentifier: bcosta19.OER-YT\n"
+        "PackageIdentifier: OddEinR.OddEinR\n"
         f"PackageVersion: {version}\n"
         "PackageLocale: en-US\n"
-        "Publisher: bcosta19\n"
-        "PublisherUrl: https://github.com/bcosta19\n"
+        "Publisher: OddEinR\n"
+        "PublisherUrl: https://github.com/OddEinR\n"
         "PublisherSupportUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues\n"
         "PackageName: OER-YT\n"
         "PackageUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast\n"
@@ -115,9 +115,9 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
         "ManifestVersion: 1.6.0\n"
     )
     return {
-        "bcosta19.OER-YT.yaml": version_yaml,
-        "bcosta19.OER-YT.installer.yaml": installer_yaml,
-        "bcosta19.OER-YT.locale.en-US.yaml": locale_yaml,
+        "OddEinR.OddEinR.yaml": version_yaml,
+        "OddEinR.OddEinR.installer.yaml": installer_yaml,
+        "OddEinR.OddEinR.locale.en-US.yaml": locale_yaml,
     }
 
 

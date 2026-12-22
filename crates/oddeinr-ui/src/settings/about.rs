@@ -19,7 +19,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
         widgets::card(ui, palette, |ui| {
             let version_title = trf(
                 locale,
-                "OER-YT {version}",
+                "OddEinR {version}",
                 &[("version", updater::CURRENT_VERSION)],
             );
             let status_description = match &state.update {
@@ -29,7 +29,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                 )
                 .into_owned(),
                 UpdateState::Checking => tr(locale, "Checking for updates…").into_owned(),
-                UpdateState::UpToDate => tr(locale, "OER-YT is up to date.").into_owned(),
+                UpdateState::UpToDate => tr(locale, "OddEinR is up to date.").into_owned(),
                 UpdateState::Available(release) if !release.can_self_update() => {
                     if release.method == InstallMethod::Flatpak {
                         trf(
@@ -57,7 +57,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                 ),
                 UpdateState::Installing(release) => trf(
                     locale,
-                    "Downloading and installing OER-YT v{version}…",
+                    "Downloading and installing OddEinR v{version}…",
                     &[("version", &release.version)],
                 ),
                 UpdateState::Installed {
@@ -66,7 +66,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     ..
                 } => trf(
                     locale,
-                    "Update to v{version} is ready. Restart OER-YT to finish installing.",
+                    "Update to v{version} is ready. Restart OddEinR to finish installing.",
                     &[("version", version)],
                 ),
                 UpdateState::Installed {
@@ -75,7 +75,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     ..
                 } => trf(
                     locale,
-                    "Automatically updated to v{version}. Restart OER-YT to use the new version.",
+                    "Automatically updated to v{version}. Restart OddEinR to use the new version.",
                     &[("version", version)],
                 ),
                 UpdateState::Installed {
@@ -84,7 +84,7 @@ pub(super) fn about(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     ..
                 } => trf(
                     locale,
-                    "Updated to v{version}. Restart OER-YT to use the new version.",
+                    "Updated to v{version}. Restart OddEinR to use the new version.",
                     &[("version", version)],
                 ),
                 UpdateState::Failed(error) => oddeinr_i18n::message(locale, error).into_owned(),
@@ -351,7 +351,7 @@ mod tests {
                 _ => None,
             })
             .collect();
-        let expected_version = format!("OER-YT {CURRENT_VERSION}");
+        let expected_version = format!("OddEinR {CURRENT_VERSION}");
         assert!(labels.contains(&"About".to_owned()));
         assert!(labels.contains(&expected_version));
         assert!(labels.contains(&"Restart now".to_owned()));

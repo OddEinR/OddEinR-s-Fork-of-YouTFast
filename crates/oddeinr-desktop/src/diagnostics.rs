@@ -13,7 +13,7 @@ pub fn init(filter: &str) -> Result<(), log::SetLoggerError> {
         Rotating::open(state.join("logs"), MAX_BYTES).ok()
     });
     if file.is_none() {
-        eprintln!("OER-YT could not open its local diagnostic log.");
+        eprintln!("OddEinR could not open its local diagnostic log.");
     }
     let mut builder = logger(
         &std::env::var("RUST_LOG").unwrap_or_else(|_| filter.to_owned()),
@@ -149,7 +149,7 @@ impl Write for Output {
             && file.write_all(bytes).is_err()
         {
             self.file = None;
-            eprintln!("OER-YT stopped writing its diagnostic log.");
+            eprintln!("OddEinR stopped writing its diagnostic log.");
         }
         Ok(bytes.len())
     }

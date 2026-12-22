@@ -40,7 +40,7 @@ depend on credential stores. Storage may use egui directly in tests only.
 
 ```mermaid
 flowchart TB
-    L7["7 · youtfast<br/>CLI entry point & offline demo harness"]
+    L7["7 · oddeinr<br/>CLI entry point & offline demo harness"]
     L6["6 · oddeinr-ui<br/>egui views, watch layout & player presentation"]
     L5["5 · oddeinr-app<br/>Application state reducer, action queue & MPRIS"]
     L4["4 · oddeinr-backend & oddeinr-cast<br/>Tokio async runtime, SaveGate & TV casting"]
@@ -61,7 +61,7 @@ All paths below are relative to [`crates/`](../crates/).
 
 | Crate | Entry points and responsibility |
 |---|---|
-| `youtfast` | `src/main.rs`: startup; `src/cli.rs`: production arguments; `src/demo.rs`: offline harness and extended Clap options behind `demo`; `build.rs`: Windows icon embedding and PNG extraction from the packaged ICO |
+| `oddeinr` | `src/main.rs`: startup; `src/cli.rs`: production arguments; `src/demo.rs`: offline harness and extended Clap options behind `demo`; `build.rs`: Windows icon embedding and PNG extraction from the packaged ICO |
 | `oddeinr-http` | Public downloads on blocking workers, using pooled reqwest clients and a shared single-worker I/O runtime. Bounded metadata reads and streaming archive verification. |
 | `oddeinr-ui` | `frame`: shell with `topbar`, `sidebar`, `shortcuts` and `toast`; `palette`: command palette modal; `player`, `watch`, `downloads`, `library`, `widgets`, `settings`, `account`: presentation; `bench`: frame-cost harness |
 | `oddeinr-app` | `App`: runtime handles; `state`, `snapshots`, `history_cache`, `listing_caches`: view state; `lifecycle`, `frame`, `events`, `apply`: startup, frame loop, backend events and actions; `loading`, `watch`, `downloads`, `selection`, `accounts`, `notifications`, `player`, `images`, `dearrow`, `device_sync`, `now_playing` |
@@ -130,7 +130,7 @@ distinguishes account and device listings.
 | Exit | `App::on_exit` performs the final save, through the same `SaveGate` as background writers |
 | FFI | Production `unsafe` is confined to `oddeinr-mpv`; the UI benchmark's test-only allocator is the exception |
 | Logging | External errors become fixed `privacy` messages; every log record passes `diagnostics::redact_log`, including verbose mode |
-| Log targets | Every crate starts with `youtfast`, matching application log filters/redaction |
+| Log targets | Every crate starts with `oddeinr`, matching application log filters/redaction |
 
 ## Playback and the video surface
 
@@ -601,7 +601,7 @@ flowchart LR
 | Command palette | `ui::palette` (`Ctrl+K` / `Cmd+K`) fuzzy-matches in-memory commands without network requests. When nothing matches, only an explicit search button or Ctrl/Cmd+Enter submits the query to YouTube. Command key events are reserved before drawing the background, then applied to the matching items after the palette editor processes its text input. |
 | Updater | GitHub Releases → install-method detection (`LinuxNative`, `ArchPacman`, `WindowsSetup`, `WindowsPortable`, `MacosBundle`, `Flatpak`) → validated redirects, retries, SHA-256 check against `checksums.txt`, and pre-swap binary/package verification → atomic install (or Windows post-exit apply) and one-click restart; unattended minor/patch updates apply only when non-interactive |
 | Offline demo | `demo` has no backend, keyring, user files, network, media controls or single-instance channel |
-| Desktop icons | `tools/icons.py` generates Windows/macOS icons from SVG; Windows `build.rs` invokes windres directly, including MSVC-host/GNU-target runners. The window icon reuses the 24 and 128 px PNGs stored in `packaging/icons/youtfast.ico` |
+| Desktop icons | `tools/icons.py` generates Windows/macOS icons from SVG; Windows `build.rs` invokes windres directly, including MSVC-host/GNU-target runners. The window icon reuses the 24 and 128 px PNGs stored in `packaging/icons/oddeinr.ico` |
 
 `watch::heights` shares up to 2,048 measured heights between comments and
 replies. A width or content-signature change invalidates the measurement.

@@ -230,13 +230,7 @@ fn draw_row(
             pos2(right - pill_w / 2.0, rect.center().y),
             vec2(pill_w, pill_h),
         );
-        let key_radius = if spec.sharp_borders {
-            CornerRadius::same(spec.ctrl_radius)
-        } else if spec.hairline_dividers {
-            CornerRadius::same(0)
-        } else {
-            CornerRadius::same(0)
-        };
+        let key_radius = CornerRadius::ZERO;
         ui.painter()
             .rect_filled(pill_rect, key_radius, raised.surface);
         if spec.sharp_borders || spec.hairline_dividers {

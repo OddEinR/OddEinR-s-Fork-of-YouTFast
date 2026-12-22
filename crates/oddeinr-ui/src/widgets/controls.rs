@@ -13,7 +13,7 @@ use oddeinr_i18n::gettext as tr;
 use super::{focus_outline, hairline_color, hover_fade, mix, press_fade, style_spec};
 use oddeinr_app::{Action, State};
 use oddeinr_appearance::icons::Icon;
-use oddeinr_appearance::theme::{self, Palette, RADIUS, RADIUS_SMALL};
+use oddeinr_appearance::theme::{self, Palette, RADIUS_SMALL};
 use oddeinr_core::model::Channel;
 
 /// A frameless button that is just the icon, a round tint under it that fades
@@ -253,7 +253,7 @@ pub fn nav_item(
         egui::emath::easing::cubic_out,
     );
     let spec = style_spec(ui);
-    let item_radius = CornerRadius::same(spec.ctrl_radius.max(RADIUS));
+    let item_radius = CornerRadius::same(spec.ctrl_radius);
     let lit = hover.max(on);
     if lit > 0.0 {
         let fill = mix(palette.surface_hover, palette.surface, on);

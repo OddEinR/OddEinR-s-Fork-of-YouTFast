@@ -128,7 +128,7 @@ fn video_tab(
         selected,
         egui::emath::easing::cubic_out,
     );
-    let radius = CornerRadius::same(spec.ctrl_radius.max(RADIUS));
+    let radius = CornerRadius::same(spec.ctrl_radius);
     let base_fill = if spec.hairline_dividers {
         egui::Color32::TRANSPARENT
     } else {

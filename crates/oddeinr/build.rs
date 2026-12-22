@@ -1,46 +1,8 @@
-use std::env::var;
 use std::path::Path;
 use std::process::Command;
 
 fn main() {
-    // window_icons();
     windows_icon();
-}
-
-// tools/icons.py stores the rasterized PNGs in the ICO directory. Extract only
-// the sizes the native window needs, without requiring an SVG tool on the host.
-fn window_icons() {
-    let path = Path::new(&var("CARGO_MANIFEST_DIR").unwrap())
-        .join("../../packaging/icons/oddeinr.ico")
-        .to_string_lossy()
-        .to_string();
-    println!("cargo:rerun-if-changed={path}");
-    let ico = std::fs::read(path).expect("packaged icon");
-    let count = u16::from_le_bytes([ico[4], ico[5]]) as usize;
-    let out =
-        std::path::PathBuf::from(std::env::var_os("OUT_DIR").expect("Cargo output directory"));
-    for size in [0u8] {
-        let entry = ico[6..]
-            .as_chunks::<16>()
-            .0
-            .iter()
-            .take(count)
-            .find(|e| e[0] == size && e[1] == size)
-            .expect("missing window icon");
-        let field = |offset| {
-            u32::from_le_bytes(
-                entry[offset..offset + 4]
-                    .try_into()
-                    .expect("ICO directory field"),
-            ) as usize
-        };
-        let start = field(12);
-        std::fs::write(
-            out.join(format!("icon-{size}.png")),
-            &ico[start..start + field(8)],
-        )
-        .expect("write window icon");
-    }
 }
 
 /// Embeds packaging/icons/oddeinr.ico in the Windows executable: Explorer,

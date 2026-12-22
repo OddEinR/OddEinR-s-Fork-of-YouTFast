@@ -184,9 +184,7 @@ fn saved_language() -> oddeinr_i18n::Locale {
 
 /// The same pre-rendered artwork used by the desktop package.
 fn app_icon(size: u32) -> egui::IconData {
-    let png: &[u8] = match size {
-        _ => include_bytes!("../../../packaging/icons/oddeinr-256.png"),
-    };
+    let png: &[u8] = include_bytes!("../../../packaging/icons/oddeinr-256.png");
     let Ok(image) = image::load_from_memory_with_format(png, image::ImageFormat::Png) else {
         return egui::IconData::default();
     };

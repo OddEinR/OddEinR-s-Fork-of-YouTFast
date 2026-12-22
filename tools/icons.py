@@ -14,7 +14,7 @@ from pathlib import Path
 ICONS = Path(__file__).resolve().parent.parent / "packaging/icons"
 SMALL_BELOW = 40
 
-ICO_SIZES = [16, 20, 24, 32, 40, 48, 64, 128, 256]
+ICO_SIZES = [256, 128, 64, 48, 32, 16]
 # Apple's PNG icon types by pixel size; the @2x types share sizes with others.
 ICNS_TYPES = [
     (b"icp4", 16), (b"icp5", 32), (b"ic11", 32), (b"ic12", 64), (b"ic07", 128),

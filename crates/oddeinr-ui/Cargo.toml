@@ -1,0 +1,32 @@
+[package]
+name = "oddeinr-ui"
+description = "OER-YT's views, drawn with egui from the application's state"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+demo = []
+
+[dependencies]
+oddeinr-app.workspace = true
+oddeinr-appearance.workspace = true
+oddeinr-cast.workspace = true
+oddeinr-core.workspace = true
+oddeinr-desktop.workspace = true
+oddeinr-i18n.workspace = true
+oddeinr-logic.workspace = true
+oddeinr-mpv.workspace = true
+oddeinr-storage.workspace = true
+oddeinr-youtube.workspace = true
+egui.workspace = true
+image.workspace = true
+fastframe-scroll.workspace = true
+fastframe-theme.workspace = true
+jiff.workspace = true
+
+[lints]
+workspace = true

@@ -4,15 +4,15 @@ import re
 
 from rust_scan import line, mask, matching
 
-BENCH = 'crates/youtfast-ui/src/bench.rs'
-UI = 'crates/youtfast-ui/src/lib.rs'
+BENCH = 'crates/oddeinr-ui/src/bench.rs'
+UI = 'crates/oddeinr-ui/src/lib.rs'
 OVERRIDE = re.compile(r'\b(?:allow|expect|warn)\s*\([^)]*\bunsafe_code\b')
 ALLOCATOR = re.compile(r'\bunsafe\s+impl\s+GlobalAlloc\s+for\s+Counting\s*\{')
 
 
 def check(root, sources):
     for path, text in sources.items():
-        if path.startswith('crates/youtfast-mpv/src/'):
+        if path.startswith('crates/oddeinr-mpv/src/'):
             continue
         code = mask(text)
         for match in OVERRIDE.finditer(code):
@@ -26,4 +26,4 @@ def check(root, sources):
                 end = matching(code, allocator.end() - 1)
                 code = code[:allocator.start()] + ' ' * (end - allocator.start()) + code[end:]
         for match in re.finditer(r'\bunsafe\b', code):
-            yield f'{path}:{line(text, match.start())}: keep unsafe in youtfast-mpv or the test allocator'
+            yield f'{path}:{line(text, match.start())}: keep unsafe in oddeinr-mpv or the test allocator'

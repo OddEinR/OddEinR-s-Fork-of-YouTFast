@@ -39,10 +39,10 @@ foo = "2"
             self.assertTrue(any('declare foo' in m for m in messages))
 
     def test_aliases_cannot_bypass_capability_rules(self):
-        package = {'manifest_path': ROOT / 'crates/youtfast-ui/Cargo.toml', 'name': 'youtfast-ui',
+        package = {'manifest_path': ROOT / 'crates/oddeinr-ui/Cargo.toml', 'name': 'oddeinr-ui',
                    'dependencies': [{'name': 'reqwest', 'rename': 'client', 'kind': None, 'req': '^1'}]}
         self.assertIn('reqwest', next(boundaries_check.check(ROOT, [package], {})))
-        sources = {'crates/youtfast-ui/src/lib.rs': 'use client::Client;'}
+        sources = {'crates/oddeinr-ui/src/lib.rs': 'use client::Client;'}
         self.assertEqual(list(dependency_check.check(ROOT, [package], sources)), [])
         package['dependencies'].append({'name': 'reqwest', 'kind': None, 'req': '^2'})
         errors = list(dependency_check.check(ROOT, [package], sources))
@@ -51,9 +51,9 @@ foo = "2"
         self.assertTrue(any(msg.startswith('warning:') for msg in errors))
 
     def test_serde_paths_count_as_uses_but_labels_and_comments_do_not(self):
-        package = {'manifest_path': ROOT / 'crates/youtfast-storage/Cargo.toml',
+        package = {'manifest_path': ROOT / 'crates/oddeinr-storage/Cargo.toml',
                    'dependencies': [{'name': 'theme-reader', 'req': '^1'}]}
-        path = 'crates/youtfast-storage/src/settings.rs'
+        path = 'crates/oddeinr-storage/src/settings.rs'
         attr = '#[serde(default, deserialize_with = "theme_reader::read")]'
         self.assertEqual(list(dependency_check.check(ROOT, [package], {path: attr})), [])
         label = '// ' + attr + '\n#[serde(rename = "theme_reader::read")]'
@@ -79,7 +79,7 @@ fn live() { unsafe {} }'''
     def test_unsafe_in_tests_or_after_allocator_is_not_exempt(self):
         sources = {unsafe_check.UI: '#[cfg(test)] mod bench;',
                    unsafe_check.BENCH: 'unsafe impl GlobalAlloc for Counting { unsafe fn alloc() {} }',
-                   'crates/youtfast-core/src/lib.rs': '// unsafe\nconst MSG: &str = "unsafe";'}
+                   'crates/oddeinr-core/src/lib.rs': '// unsafe\nconst MSG: &str = "unsafe";'}
         self.assertEqual(list(unsafe_check.check(ROOT, sources)), [])
         sources[unsafe_check.BENCH] += '\nunsafe fn misplaced() {}'
         sources[unsafe_check.UI] = 'mod bench; #[test] #[expect(unsafe_code)] fn bad() { unsafe {} }'
@@ -116,33 +116,33 @@ fn live_on_linux() { unsafe {} }
         self.assertIn('live_on_linux', visible)
         self.assertEqual(production('#![cfg(test)]\nfn only_tests() { unsafe {} }\n').strip(), '')
         sources = {
-            'crates/youtfast-app/src/lib.rs': '#[cfg(test)]\n#[allow(clippy::unwrap_used)]\nmod helpers;\n',
-            'crates/youtfast-app/src/helpers.rs': 'fn h() {}\n',
-            'crates/youtfast-app/src/helpers/sub.rs': 'fn s() {}\n',
+            'crates/oddeinr-app/src/lib.rs': '#[cfg(test)]\n#[allow(clippy::unwrap_used)]\nmod helpers;\n',
+            'crates/oddeinr-app/src/helpers.rs': 'fn h() {}\n',
+            'crates/oddeinr-app/src/helpers/sub.rs': 'fn s() {}\n',
         }
         skipped = test_only_paths(sources)
-        self.assertEqual(skipped, {'crates/youtfast-app/src/helpers.rs',
-                                   'crates/youtfast-app/src/helpers/sub.rs'})
+        self.assertEqual(skipped, {'crates/oddeinr-app/src/helpers.rs',
+                                   'crates/oddeinr-app/src/helpers/sub.rs'})
 
     def test_boundaries_cover_app_credentials_and_grouped_std_io(self):
         packages = [
-            {'manifest_path': ROOT / 'crates/youtfast-app/Cargo.toml', 'name': 'youtfast-app',
+            {'manifest_path': ROOT / 'crates/oddeinr-app/Cargo.toml', 'name': 'oddeinr-app',
              'dependencies': [{'name': 'tokio', 'kind': None, 'req': '^1'},
                               {'name': 'notify-rust', 'kind': None, 'req': '^4'}]},
-            {'manifest_path': ROOT / 'crates/youtfast-desktop/Cargo.toml', 'name': 'youtfast-desktop',
+            {'manifest_path': ROOT / 'crates/oddeinr-desktop/Cargo.toml', 'name': 'oddeinr-desktop',
              'dependencies': [{'name': 'keyring-core', 'kind': None, 'req': '^1'}]},
         ]
-        sources = {'crates/youtfast-core/src/lib.rs': 'use std::{collections::HashMap, fs};\n'}
+        sources = {'crates/oddeinr-core/src/lib.rs': 'use std::{collections::HashMap, fs};\n'}
         errors = list(boundaries_check.check(ROOT, packages, sources))
-        self.assertTrue(any('youtfast-app must not depend directly on tokio' in e for e in errors), errors)
-        self.assertTrue(any('youtfast-app must not depend directly on notify-rust' in e for e in errors), errors)
-        self.assertTrue(any('youtfast-desktop must not depend directly on keyring-core' in e for e in errors), errors)
-        self.assertTrue(any('crates/youtfast-core/src/lib.rs:1:' in e for e in errors), errors)
+        self.assertTrue(any('oddeinr-app must not depend directly on tokio' in e for e in errors), errors)
+        self.assertTrue(any('oddeinr-app must not depend directly on notify-rust' in e for e in errors), errors)
+        self.assertTrue(any('oddeinr-desktop must not depend directly on keyring-core' in e for e in errors), errors)
+        self.assertTrue(any('crates/oddeinr-core/src/lib.rs:1:' in e for e in errors), errors)
 
     def test_standalone_test_module_reports_zero_production_lines(self):
         sources = {
-            'crates/youtfast-ui/src/player.rs': '#[cfg(test)]\nmod tests;\n',
-            'crates/youtfast-ui/src/player/tests.rs': 'fn t() {}\n' * 805,
+            'crates/oddeinr-ui/src/player.rs': '#[cfg(test)]\nmod tests;\n',
+            'crates/oddeinr-ui/src/player/tests.rs': 'fn t() {}\n' * 805,
         }
         warnings = list(file_size_check.check(ROOT, sources, {}))
         self.assertEqual(len(warnings), 1)

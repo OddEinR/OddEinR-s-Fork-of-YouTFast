@@ -8,7 +8,7 @@ symbols and the faces of kaomoji (ʕ•ᴥ•ʔ, ᕕ( ᐛ )ᕗ, ༼ つ ◕_◕ 
 (╯°□°)╯︵ ┻━┻, ⸜(｡˃ ᵕ ˂ )⸝). Without a face for them egui draws
 the replacement box. This takes those blocks from Noto fonts, at
 regular weight, and merges them into one small file the app bundles
-(crates/youtfast-appearance/src/emoji.rs).
+(crates/oddeinr-appearance/src/emoji.rs).
 
 The sources are pinned to a google/fonts commit and checked by SHA-256.
 Needs fontTools (`pip install fonttools`) and network access. Run it after

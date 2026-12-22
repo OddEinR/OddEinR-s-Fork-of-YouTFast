@@ -2,7 +2,7 @@
 
 AGENTS.md and docs/ARCHITECTURE.md keep the session (cookies, SAPISID,
 authorization), pairing secrets, request URLs and raw dependency errors out
-of logs: external errors become fixed `youtfast_core::privacy` messages and
+of logs: external errors become fixed `oddeinr_core::privacy` messages and
 every record also passes `diagnostics::redact_log`. The redactor is the last
 line, not the policy, so this check flags log statements that hand it such
 values in the first place, `dbg!` left in production, and `#[derive(Debug)]`
@@ -92,7 +92,7 @@ def _values(code, start, end):
                    "log a fixed message or a non-identifying summary")
     if chain := ERROR_CHAIN.search(code, offset, end):
         yield (f"a raw error chain (`{chain[0].strip('.( ')}`); map external errors to a fixed "
-               "youtfast_core::privacy message before logging")
+               "oddeinr_core::privacy message before logging")
 
 
 def _formats(clean, code, arguments):
@@ -130,7 +130,7 @@ def _formats(clean, code, arguments):
         if ("?" in spec or "#" in spec) and head and ERROR_NAME.match(head[1]):
             yield (f"`{head[1]}` with `{{:{spec}}}`, a raw external error's debug text (URLs, "
                    "causes, platform data); log its Display after mapping to a fixed "
-                   "youtfast_core::privacy message")
+                   "oddeinr_core::privacy message")
 
 
 def _debug_types(path, text, code):

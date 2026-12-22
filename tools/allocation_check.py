@@ -1,25 +1,25 @@
 """Guards the per-frame paths against costly allocations and rebuilds.
 
 Not a ban on allocating: egui views allocate labels and layouts every frame,
-and the frame-cost benchmark (`youtfast-ui`'s `bench`) measures that. This
+and the frame-cost benchmark (`oddeinr-ui`'s `bench`) measures that. This
 check reports the patterns that turn a frame into a rebuild or a copy of the
 user's data, in the code that runs every frame:
 
-- the views (`youtfast-ui` production code) and `App::logic` / `App::ui`
-  (`youtfast-app/src/frame.rs`, eframe's frame loop) must not upload textures,
+- the views (`oddeinr-ui` production code) and `App::logic` / `App::ui`
+  (`oddeinr-app/src/frame.rs`, eframe's frame loop) must not upload textures,
   decode images or rebuild the font atlas: textures are cached by
-  `youtfast_app::images`, fonts installed through `youtfast_appearance`;
+  `oddeinr_app::images`, fonts installed through `oddeinr_appearance`;
   nor build widget `Id`s from formatted or owned strings (`Id`s hash any
   value: pass `("row", index)` or a `&str`);
 - the views must not clone the state's growing data (listings, the library,
   downloads, settings, maps and sets, vectors of videos, channels, playlists,
   history, comments or strings, read from `pub struct State` in
-  `youtfast-app/src/state.rs`): borrow it, or keep derived data in the state's
+  `oddeinr-app/src/state.rs`): borrow it, or keep derived data in the state's
   caches (`listing_caches`, `history_cache`) keyed by what they depend on;
 - the views must not call `request_repaint()` unconditionally at the top of a
   function: that redraws forever; repaint when something changed, or use
   `request_repaint_after`;
-- the video surface's render pass (`draw` in `youtfast-mpv/src/render.rs`,
+- the video surface's render pass (`draw` in `oddeinr-mpv/src/render.rs`,
   called on every painted frame) does not allocate at all; error logging is
   exempt.
 
@@ -34,12 +34,12 @@ import re
 from blocking_check import functions, hits, scanned
 from rust_scan import arguments, line, matching, test_only_paths
 
-VIEWS = "crates/youtfast-ui/src/"
-APP = "crates/youtfast-app/src/state.rs"
-FRAME = "crates/youtfast-app/src/frame.rs"
+VIEWS = "crates/oddeinr-ui/src/"
+APP = "crates/oddeinr-app/src/state.rs"
+FRAME = "crates/oddeinr-app/src/frame.rs"
 # Functions that run every frame, outside the views: (path, impl type, name).
 FRAME_LOOP = {(FRAME, "App", "logic"), (FRAME, "App", "ui")}
-RENDER_PASS = {("crates/youtfast-mpv/src/render.rs", "Inner", "draw")}
+RENDER_PASS = {("crates/oddeinr-mpv/src/render.rs", "Inner", "draw")}
 
 UPLOADS = [
     (re.compile(r"\bload_texture\s*\("), "uploads a texture"),
@@ -78,7 +78,7 @@ def _split_fields(body):
 
 
 def bulk_fields(sources):
-    """Fields of `youtfast_app::State` holding data that grows with the user's."""
+    """Fields of `oddeinr_app::State` holding data that grows with the user's."""
     if APP not in sources:
         return None
     _, code = scanned(sources[APP])
@@ -198,7 +198,7 @@ def scan_file(path, text, view, clone, seen):
         for pattern, reason in UPLOADS:
             for match in hits(pattern, prod, code, start, end):
                 yield match.start(), (f"`{match[0].strip()}` {reason} while drawing a frame; cache it "
-                                      "outside the frame (youtfast_app::images, youtfast_appearance)")
+                                      "outside the frame (oddeinr_app::images, oddeinr_appearance)")
         for match in hits(ID, prod, code, start, end):
             owned = owned_id(code, match)
             if owned:

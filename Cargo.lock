@@ -3515,19 +3515,245 @@ dependencies = [
  "egui_extras",
  "image",
  "log",
+ "oddeinr-app",
+ "oddeinr-appearance",
+ "oddeinr-cast",
+ "oddeinr-core",
+ "oddeinr-desktop",
+ "oddeinr-i18n",
+ "oddeinr-mpv",
+ "oddeinr-storage",
+ "oddeinr-ui",
+ "oddeinr-youtube",
  "rfd",
  "serde_json",
  "url",
- "youtfast-app",
- "youtfast-appearance",
- "youtfast-cast",
- "youtfast-core",
- "youtfast-desktop",
- "youtfast-i18n",
- "youtfast-mpv",
- "youtfast-storage",
- "youtfast-ui",
- "youtfast-youtube",
+]
+
+[[package]]
+name = "oddeinr-app"
+version = "0.14.0"
+dependencies = [
+ "anyhow",
+ "eframe",
+ "egui",
+ "egui_extras",
+ "fastframe-now-playing",
+ "fastframe-scroll",
+ "fastframe-theme",
+ "image",
+ "log",
+ "oddeinr-appearance",
+ "oddeinr-backend",
+ "oddeinr-cast",
+ "oddeinr-core",
+ "oddeinr-desktop",
+ "oddeinr-i18n",
+ "oddeinr-logic",
+ "oddeinr-mpv",
+ "oddeinr-storage",
+ "oddeinr-youtube",
+ "raw-window-handle",
+ "rfd",
+]
+
+[[package]]
+name = "oddeinr-appearance"
+version = "0.14.0"
+dependencies = [
+ "egui",
+ "fastframe-emoji",
+ "fastframe-fonts",
+ "fastframe-icons",
+ "fastframe-text",
+ "fastframe-theme",
+ "image",
+ "log",
+ "resvg",
+ "serde",
+ "skrifa",
+ "url",
+]
+
+[[package]]
+name = "oddeinr-backend"
+version = "0.14.0"
+dependencies = [
+ "anyhow",
+ "egui",
+ "if-addrs",
+ "image",
+ "log",
+ "notify-rust",
+ "oddeinr-core",
+ "oddeinr-desktop",
+ "oddeinr-i18n",
+ "oddeinr-logic",
+ "oddeinr-storage",
+ "oddeinr-youtube",
+ "rfd",
+ "snow",
+ "tokio",
+]
+
+[[package]]
+name = "oddeinr-cast"
+version = "0.14.0"
+dependencies = [
+ "egui",
+ "if-addrs",
+ "mdns-sd",
+ "oddeinr-core",
+ "oddeinr-youtube",
+ "quick-xml 0.42.0",
+ "rand",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "socket2",
+ "tokio",
+ "url",
+]
+
+[[package]]
+name = "oddeinr-core"
+version = "0.14.0"
+dependencies = [
+ "jiff",
+ "oddeinr-i18n",
+ "serde",
+]
+
+[[package]]
+name = "oddeinr-desktop"
+version = "0.14.0"
+dependencies = [
+ "directories",
+ "egui",
+ "env_logger",
+ "fastframe-instance",
+ "log",
+ "oddeinr-core",
+ "oddeinr-http",
+ "oddeinr-i18n",
+ "reqwest",
+ "serde",
+ "serde_json",
+ "sha2",
+ "url",
+]
+
+[[package]]
+name = "oddeinr-http"
+version = "0.14.0"
+dependencies = [
+ "reqwest",
+ "rustls",
+ "tokio",
+ "webpki-roots",
+]
+
+[[package]]
+name = "oddeinr-i18n"
+version = "0.14.0"
+dependencies = [
+ "fastframe-i18n",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "oddeinr-logic"
+version = "0.14.0"
+dependencies = [
+ "jiff",
+ "oddeinr-core",
+ "oddeinr-i18n",
+ "oddeinr-storage",
+]
+
+[[package]]
+name = "oddeinr-mpv"
+version = "0.14.0"
+dependencies = [
+ "eframe",
+ "egui",
+ "log",
+ "serde_json",
+]
+
+[[package]]
+name = "oddeinr-storage"
+version = "0.14.0"
+dependencies = [
+ "anyhow",
+ "apple-native-keyring-store",
+ "directories",
+ "egui",
+ "fastframe-theme",
+ "hmac",
+ "if-addrs",
+ "jiff",
+ "keyring-core",
+ "log",
+ "oddeinr-appearance",
+ "oddeinr-core",
+ "oddeinr-i18n",
+ "rand",
+ "roxmltree 0.21.2",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tokio",
+ "windows-native-keyring-store",
+ "zbus-secret-service-keyring-store",
+]
+
+[[package]]
+name = "oddeinr-ui"
+version = "0.14.0"
+dependencies = [
+ "egui",
+ "fastframe-scroll",
+ "fastframe-theme",
+ "image",
+ "jiff",
+ "oddeinr-app",
+ "oddeinr-appearance",
+ "oddeinr-cast",
+ "oddeinr-core",
+ "oddeinr-desktop",
+ "oddeinr-i18n",
+ "oddeinr-logic",
+ "oddeinr-mpv",
+ "oddeinr-storage",
+ "oddeinr-youtube",
+]
+
+[[package]]
+name = "oddeinr-youtube"
+version = "0.14.0"
+dependencies = [
+ "base64 0.23.1",
+ "egui",
+ "image",
+ "jiff",
+ "log",
+ "oddeinr-core",
+ "oddeinr-http",
+ "oddeinr-storage",
+ "rand",
+ "reqwest",
+ "roxmltree 0.21.2",
+ "rustix 1.1.6",
+ "rustls",
+ "rustls-platform-verifier",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "tokio",
+ "url",
 ]
 
 [[package]]
@@ -6259,232 +6485,6 @@ dependencies = [
  "quote",
  "syn 3.0.6",
  "synstructure",
-]
-
-[[package]]
-name = "youtfast-app"
-version = "0.14.0"
-dependencies = [
- "anyhow",
- "eframe",
- "egui",
- "egui_extras",
- "fastframe-now-playing",
- "fastframe-scroll",
- "fastframe-theme",
- "image",
- "log",
- "raw-window-handle",
- "rfd",
- "youtfast-appearance",
- "youtfast-backend",
- "youtfast-cast",
- "youtfast-core",
- "youtfast-desktop",
- "youtfast-i18n",
- "youtfast-logic",
- "youtfast-mpv",
- "youtfast-storage",
- "youtfast-youtube",
-]
-
-[[package]]
-name = "youtfast-appearance"
-version = "0.14.0"
-dependencies = [
- "egui",
- "fastframe-emoji",
- "fastframe-fonts",
- "fastframe-icons",
- "fastframe-text",
- "fastframe-theme",
- "image",
- "log",
- "resvg",
- "serde",
- "skrifa",
- "url",
-]
-
-[[package]]
-name = "youtfast-backend"
-version = "0.14.0"
-dependencies = [
- "anyhow",
- "egui",
- "if-addrs",
- "image",
- "log",
- "notify-rust",
- "rfd",
- "snow",
- "tokio",
- "youtfast-core",
- "youtfast-desktop",
- "youtfast-i18n",
- "youtfast-logic",
- "youtfast-storage",
- "youtfast-youtube",
-]
-
-[[package]]
-name = "youtfast-cast"
-version = "0.14.0"
-dependencies = [
- "egui",
- "if-addrs",
- "mdns-sd",
- "quick-xml 0.42.0",
- "rand",
- "reqwest",
- "serde",
- "serde_json",
- "socket2",
- "tokio",
- "url",
- "youtfast-core",
- "youtfast-youtube",
-]
-
-[[package]]
-name = "youtfast-core"
-version = "0.14.0"
-dependencies = [
- "jiff",
- "serde",
- "youtfast-i18n",
-]
-
-[[package]]
-name = "youtfast-desktop"
-version = "0.14.0"
-dependencies = [
- "directories",
- "egui",
- "env_logger",
- "fastframe-instance",
- "log",
- "reqwest",
- "serde",
- "serde_json",
- "sha2",
- "url",
- "youtfast-core",
- "youtfast-http",
- "youtfast-i18n",
-]
-
-[[package]]
-name = "youtfast-http"
-version = "0.14.0"
-dependencies = [
- "reqwest",
- "rustls",
- "tokio",
- "webpki-roots",
-]
-
-[[package]]
-name = "youtfast-i18n"
-version = "0.14.0"
-dependencies = [
- "fastframe-i18n",
- "serde",
- "serde_json",
-]
-
-[[package]]
-name = "youtfast-logic"
-version = "0.14.0"
-dependencies = [
- "jiff",
- "youtfast-core",
- "youtfast-i18n",
- "youtfast-storage",
-]
-
-[[package]]
-name = "youtfast-mpv"
-version = "0.14.0"
-dependencies = [
- "eframe",
- "egui",
- "log",
- "serde_json",
-]
-
-[[package]]
-name = "youtfast-storage"
-version = "0.14.0"
-dependencies = [
- "anyhow",
- "apple-native-keyring-store",
- "directories",
- "egui",
- "fastframe-theme",
- "hmac",
- "if-addrs",
- "jiff",
- "keyring-core",
- "log",
- "rand",
- "roxmltree 0.21.2",
- "serde",
- "serde_json",
- "sha2",
- "tokio",
- "windows-native-keyring-store",
- "youtfast-appearance",
- "youtfast-core",
- "youtfast-i18n",
- "zbus-secret-service-keyring-store",
-]
-
-[[package]]
-name = "youtfast-ui"
-version = "0.14.0"
-dependencies = [
- "egui",
- "fastframe-scroll",
- "fastframe-theme",
- "image",
- "jiff",
- "youtfast-app",
- "youtfast-appearance",
- "youtfast-cast",
- "youtfast-core",
- "youtfast-desktop",
- "youtfast-i18n",
- "youtfast-logic",
- "youtfast-mpv",
- "youtfast-storage",
- "youtfast-youtube",
-]
-
-[[package]]
-name = "youtfast-youtube"
-version = "0.14.0"
-dependencies = [
- "base64 0.23.1",
- "egui",
- "image",
- "jiff",
- "log",
- "rand",
- "reqwest",
- "roxmltree 0.21.2",
- "rustix 1.1.6",
- "rustls",
- "rustls-platform-verifier",
- "serde",
- "serde_json",
- "sha1",
- "sha2",
- "tokio",
- "url",
- "youtfast-core",
- "youtfast-http",
- "youtfast-storage",
 ]
 
 [[package]]

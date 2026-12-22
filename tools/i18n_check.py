@@ -4,7 +4,7 @@ The interface's catalogs are `assets/i18n/<language>.po`; a message missing
 from one, left empty or marked fuzzy shows in English in that language
 (fastframe-i18n compiles only finished messages). The check holds that:
 
-- every literal passed to `youtfast_i18n`'s `gettext`, `format` or `ngettext`
+- every literal passed to `oddeinr_i18n`'s `gettext`, `format` or `ngettext`
   (under any `use … as` alias, such as `tr` and `trf`) in production code is
   translated in every catalog, with the same plural for `ngettext`;
 - every catalog translates every message any catalog has, which also covers
@@ -23,7 +23,7 @@ import re
 from rust_scan import arguments, line, mask, production, production_files
 
 CATALOGS = "assets/i18n"
-I18N_CRATE = "crates/youtfast-i18n/src/"
+I18N_CRATE = "crates/oddeinr-i18n/src/"
 
 # Words a widget may show untranslated: names and keyboard keys.
 UNTRANSLATED_WORDS = frozenset({
@@ -49,9 +49,9 @@ WIDGET_CONSTRUCTORS = {
     "SelectableLabel::new": 1, "RadioButton::new": 1, "WidgetInfo::labeled": 2,
 }
 
-USE = re.compile(r"\buse\s+youtfast_i18n::(?:\{([^}]*)\}|(\*|\w+(?:\s+as\s+\w+)?))\s*;")
+USE = re.compile(r"\buse\s+oddeinr_i18n::(?:\{([^}]*)\}|(\*|\w+(?:\s+as\s+\w+)?))\s*;")
 GLOB_SUPER = re.compile(r"\buse\s+super\s*::\s*\*\s*;")
-QUALIFIED = re.compile(r"\byoutfast_i18n::(gettext|format|ngettext)\s*\(")
+QUALIFIED = re.compile(r"\boddeinr_i18n::(gettext|format|ngettext)\s*\(")
 WIDGET = re.compile(
     r"\.\s*(" + "|".join(WIDGET_METHODS) + r")\s*\("
     r"|\b(" + "|".join(name.replace("::", r"\s*::\s*") for name in WIDGET_CONSTRUCTORS) + r")\s*\(")
@@ -184,7 +184,7 @@ def argument_line(text, prod, span):
 def i18n_functions(path, sources, cache):
     """Maps local names to the i18n function they call in this file.
 
-    Names come from `use youtfast_i18n::…` and, through `use super::*;`,
+    Names come from `use oddeinr_i18n::…` and, through `use super::*;`,
     from the parent module.
     """
     if path in cache:
@@ -314,4 +314,4 @@ def check(root, sources):
                        "translate it so the language does not fall back to English")
     for path, at, shown in widget_literals(sources):
         yield (f"{path}:{at}: the widget shows {shown.strip()!r} untranslated; "
-               "pass it through youtfast_i18n (tr/trf) and add it to the catalogs")
+               "pass it through oddeinr_i18n (tr/trf) and add it to the catalogs")

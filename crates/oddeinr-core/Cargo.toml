@@ -1,0 +1,17 @@
+[package]
+name = "oddeinr-core"
+description = "OER-YT's shared types, formatting helpers, link parsing and error messages"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+oddeinr-i18n.workspace = true
+jiff.workspace = true
+serde.workspace = true
+
+[lints]
+workspace = true

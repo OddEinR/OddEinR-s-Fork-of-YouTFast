@@ -5,7 +5,7 @@ from unittest import mock
 import cache_check
 from cache_check import Cache
 
-LRU = 'crates/youtfast-app/src/lru.rs'
+LRU = 'crates/oddeinr-app/src/lru.rs'
 SOURCE = '''
 /// Bounded.
 pub const LRU_LIMIT: usize = 4 * 1_024;
@@ -73,7 +73,7 @@ class CacheCheckTests(unittest.TestCase):
                                    'move its CACHES entry in tools/cache_check.py'])
 
     def test_unregistered_cache_candidates_are_reported(self):
-        path = 'crates/youtfast-ui/src/views.rs'
+        path = 'crates/oddeinr-ui/src/views.rs'
         source = '''pub struct RowCache(Mutex<HashMap<Id, f32>>);
 struct View {
     pub(crate) height_cache: RefCell<BTreeMap<Id, f32>>,
@@ -92,7 +92,7 @@ thread_local! {
                           f'{path}:7: FeedCache', f'{path}:8: SEEN', f'{path}:10: MEMO'])
 
     def test_non_growing_or_decoded_state_is_not_a_candidate(self):
-        path = 'crates/youtfast-app/src/state.rs'
+        path = 'crates/oddeinr-app/src/state.rs'
         source = '''struct CachedStreams { urls: Vec<String> }
 struct ListingCaches { feed: Option<Indices> }
 struct Player { cached_until: f64, theme_cache: Option<Theme>, cache_mode: Mode }
@@ -109,13 +109,13 @@ struct TestCache(Mutex<Vec<u8>>);
         self.assertEqual(run({LRU: SOURCE, path: source}), [])
 
     def test_external_test_modules_are_skipped(self):
-        sources = {LRU: SOURCE, 'crates/youtfast-backend/src/lib.rs': '#[cfg(test)]\npub(crate) mod test_support;\n',
-                   'crates/youtfast-backend/src/test_support.rs': 'struct FakeCache(Vec<u8>);',
-                   'crates/youtfast-backend/tests/api.rs': 'struct ApiCache(Vec<u8>);'}
+        sources = {LRU: SOURCE, 'crates/oddeinr-backend/src/lib.rs': '#[cfg(test)]\npub(crate) mod test_support;\n',
+                   'crates/oddeinr-backend/src/test_support.rs': 'struct FakeCache(Vec<u8>);',
+                   'crates/oddeinr-backend/tests/api.rs': 'struct ApiCache(Vec<u8>);'}
         self.assertEqual(run(sources), [])
 
     def test_recent_needs_a_fixed_capacity(self):
-        path = 'crates/youtfast-app/src/accounts.rs'
+        path = 'crates/oddeinr-app/src/accounts.rs'
         source = (
             'fn a() { Recent::new(DETAILS_KEPT); Recent::new(super::DETAILS_KEPT); Recent::new(16); }\n'
             'fn b() { util::Recent::new(n * 2); }\n'
@@ -128,7 +128,7 @@ struct TestCache(Mutex<Vec<u8>>);
         self.assertIn('capacity 50000 must be in', diagnostics[2])
 
     def test_cache_struct_with_fn_trait_where_clause_is_detected(self):
-        path = 'crates/youtfast-ui/src/views.rs'
+        path = 'crates/oddeinr-ui/src/views.rs'
         source = 'struct HookCache<F> where F: Fn() -> usize {\n    entries: HashMap<String, F>,\n}\n'
         diagnostics = run({LRU: SOURCE, path: source})
         self.assertEqual(len(diagnostics), 1, diagnostics)

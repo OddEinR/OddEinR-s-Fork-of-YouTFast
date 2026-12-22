@@ -2,7 +2,7 @@
 
 docs/ARCHITECTURE.md ("Network" invariants) and AGENTS.md fix how OER-YT
 reaches the network: reqwest clients are built in three places only (the
-public pool in youtfast-http, InnerTube's OS-verified builder, the plain DIAL
+public pool in oddeinr-http, InnerTube's OS-verified builder, the plain DIAL
 LAN client); the session's headers go out from the InnerTube client alone;
 TLS is never weakened; public responses are read with a size bound. This
 check flags code that steps outside those paths. It reads production code
@@ -17,7 +17,7 @@ from rust_scan import item_boundary, line, matching, production_files
 # File -> (pattern on masked code, what it guarantees). Each file is the one
 # place a kind of reqwest client is built; dropping a guarantee is an error.
 ESTABLISHED = {
-    "crates/youtfast-http/src/lib.rs": (
+    "crates/oddeinr-http/src/lib.rs": (
         (r"webpki_roots::TLS_SERVER_ROOTS", "the public pool trusts Mozilla's roots"),
         (r"\.with_root_certificates\(", "the public pool trusts Mozilla's roots"),
         (r"\.with_safe_default_protocol_versions\(", "TLS keeps rustls' safe protocol versions"),
@@ -28,13 +28,13 @@ ESTABLISHED = {
         (r"\.connect_timeout\(", "public requests have a connect timeout"),
         (r"\.read_timeout\(", "public requests have a read timeout"),
     ),
-    "crates/youtfast-youtube/src/innertube.rs": (
+    "crates/oddeinr-youtube/src/innertube.rs": (
         (r"\.with_platform_verifier\(", "InnerTube checks certificates with the OS verifier"),
         (r"\.with_safe_default_protocol_versions\(", "TLS keeps rustls' safe protocol versions"),
         (r"\.use_preconfigured_tls\(", "InnerTube uses the platform TLS configuration"),
         (r"\bis_sorry\b", "InnerTube stops at Google's /sorry redirect"),
     ),
-    "crates/youtfast-cast/src/dial.rs": (
+    "crates/oddeinr-cast/src/dial.rs": (
         (r"\.no_proxy\(\)", "LAN DIAL requests bypass proxies"),
         (r"Policy::none\(\)", "LAN DIAL requests follow no redirects"),
         (r"\.timeout\(", "LAN DIAL requests have a total timeout"),
@@ -43,15 +43,15 @@ ESTABLISHED = {
 }
 
 # The only file that may attach the signed-in session to a request.
-SESSION_CLIENT = "crates/youtfast-youtube/src/innertube/client.rs"
+SESSION_CLIENT = "crates/oddeinr-youtube/src/innertube/client.rs"
 # InnerTube answers come from Google over the OS-verified client, under its
 # request timeout; they are read whole. Every other response is bounded.
-WHOLE_BODY_ALLOWED = "crates/youtfast-youtube/src/innertube/"
+WHOLE_BODY_ALLOWED = "crates/oddeinr-youtube/src/innertube/"
 # Automatic redirects: thumbnails (ARCHITECTURE.md) and InnerTube's builder,
 # which wraps the default policy to stop at /sorry.
 REDIRECTS_ALLOWED = {
-    "crates/youtfast-youtube/src/thumbs.rs",
-    "crates/youtfast-youtube/src/innertube.rs",
+    "crates/oddeinr-youtube/src/thumbs.rs",
+    "crates/oddeinr-youtube/src/innertube.rs",
 }
 
 CONSTRUCTION = re.compile(
@@ -85,7 +85,7 @@ WHOLE_BODY = re.compile(
 CHUNK = re.compile(r"\.\s*chunk\s*\(\s*\)")
 WHILE = re.compile(r"\bwhile\b")
 LOOP = re.compile(r"\bloop\s*\{")
-CONSUME = re.compile(r"\byoutfast_http\s*::\s*consume\s*\(")
+CONSUME = re.compile(r"\boddeinr_http\s*::\s*consume\s*\(")
 LIMIT_CHECK = re.compile(r"(?i)[<>]=?\s*\(?\s*[\w.:]*(?:limit|max)|(?:limit|max)\w*\s*\)?\s*[<>]")
 PLAIN_HTTP = re.compile(r'"http://(\[[^\]"]*\]|[^/"{:\s\[]+)')
 LOCAL_HOSTS = re.compile(r"(?i)^(localhost|127(?:\.\d{1,3}){3}|\[::1\]|www\.w3\.org)$")
@@ -121,8 +121,8 @@ def _construction(path, text, code):
     if path not in ESTABLISHED:
         for match in constructions:
             yield (f"{path}:{line(text, match.start())}: reqwest client built outside the "
-                   "established transports; use youtfast_http::client/metadata for public "
-                   "downloads or youtfast_youtube::innertube::http() for YouTube")
+                   "established transports; use oddeinr_http::client/metadata for public "
+                   "downloads or oddeinr_youtube::innertube::http() for YouTube")
     elif len(constructions) > 1:
         for match in constructions[1:]:
             yield (f"{path}:{line(text, match.start())}: extra reqwest client built inside "
@@ -134,7 +134,7 @@ def _construction(path, text, code):
                    "rp.fresh_session()")
     for match in OTHER_CLIENT.finditer(code):
         yield (f"{path}:{line(text, match.start())}: HTTP client crate `{match[1]}` bypasses "
-               "the workspace's reqwest transports; go through youtfast-http or innertube::http()")
+               "the workspace's reqwest transports; go through oddeinr-http or innertube::http()")
     rules = ESTABLISHED.get(path, ())
     for pattern, guarantee in rules:
         if not re.search(pattern, code):
@@ -165,8 +165,8 @@ def _transport(path, text, clean, code):
 
 
 def _consume_span(path, code):
-    """The body span of `youtfast_http::consume`, whose callers enforce the size check."""
-    if path != "crates/youtfast-http/src/lib.rs":
+    """The body span of `oddeinr_http::consume`, whose callers enforce the size check."""
+    if path != "crates/oddeinr-http/src/lib.rs":
         return None
     fn = re.search(r"\bfn\s+consume\b", code)
     if not fn:
@@ -180,7 +180,7 @@ def _bounds(path, text, code):
         for match in WHOLE_BODY.finditer(code):
             reader = match[1] or match[2]
             yield (f"{path}:{line(text, match.start())}: `{reader}` reads a response without a "
-                   "size bound; use youtfast_http::bounded or a chunk loop checked against a limit")
+                   "size bound; use oddeinr_http::bounded or a chunk loop checked against a limit")
     for match in WHILE.finditer(code):
         opening, end = _loop_body(code, match.end())
         if CHUNK.search(code, match.end(), opening) and not LIMIT_CHECK.search(code, opening, end):
@@ -198,5 +198,5 @@ def _bounds(path, text, code):
     for match in CONSUME.finditer(code):
         end = matching(code, match.end() - 1)
         if not LIMIT_CHECK.search(code, match.end(), end):
-            yield (f"{path}:{line(text, match.start())}: youtfast_http::consume without a size "
+            yield (f"{path}:{line(text, match.start())}: oddeinr_http::consume without a size "
                    "check in its consumer; reject bytes beyond a LIMIT/MAX before writing them")

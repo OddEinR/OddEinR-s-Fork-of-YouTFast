@@ -1,20 +1,20 @@
 [workspace]
 resolver = "3"
 members = [
-    "crates/youtfast",
-    "crates/youtfast-i18n",
-    "crates/youtfast-mpv",
-    "crates/youtfast-core",
-    "crates/youtfast-http",
-    "crates/youtfast-appearance",
-    "crates/youtfast-storage",
-    "crates/youtfast-logic",
-    "crates/youtfast-youtube",
-    "crates/youtfast-cast",
-    "crates/youtfast-desktop",
-    "crates/youtfast-backend",
-    "crates/youtfast-app",
-    "crates/youtfast-ui",
+    "crates/oddeinr",
+    "crates/oddeinr-i18n",
+    "crates/oddeinr-mpv",
+    "crates/oddeinr-core",
+    "crates/oddeinr-http",
+    "crates/oddeinr-appearance",
+    "crates/oddeinr-storage",
+    "crates/oddeinr-logic",
+    "crates/oddeinr-youtube",
+    "crates/oddeinr-cast",
+    "crates/oddeinr-desktop",
+    "crates/oddeinr-backend",
+    "crates/oddeinr-app",
+    "crates/oddeinr-ui",
 ]
 
 [workspace.package]
@@ -27,19 +27,19 @@ publish = false
 
 [workspace.dependencies]
 # Inter-crate dependencies.
-youtfast-i18n = { path = "crates/youtfast-i18n" }
-youtfast-mpv = { path = "crates/youtfast-mpv" }
-youtfast-core = { path = "crates/youtfast-core" }
-youtfast-http = { path = "crates/youtfast-http" }
-youtfast-appearance = { path = "crates/youtfast-appearance" }
-youtfast-storage = { path = "crates/youtfast-storage" }
-youtfast-logic = { path = "crates/youtfast-logic" }
-youtfast-youtube = { path = "crates/youtfast-youtube" }
-youtfast-cast = { path = "crates/youtfast-cast" }
-youtfast-desktop = { path = "crates/youtfast-desktop" }
-youtfast-backend = { path = "crates/youtfast-backend" }
-youtfast-app = { path = "crates/youtfast-app" }
-youtfast-ui = { path = "crates/youtfast-ui" }
+oddeinr-i18n = { path = "crates/oddeinr-i18n" }
+oddeinr-mpv = { path = "crates/oddeinr-mpv" }
+oddeinr-core = { path = "crates/oddeinr-core" }
+oddeinr-http = { path = "crates/oddeinr-http" }
+oddeinr-appearance = { path = "crates/oddeinr-appearance" }
+oddeinr-storage = { path = "crates/oddeinr-storage" }
+oddeinr-logic = { path = "crates/oddeinr-logic" }
+oddeinr-youtube = { path = "crates/oddeinr-youtube" }
+oddeinr-cast = { path = "crates/oddeinr-cast" }
+oddeinr-desktop = { path = "crates/oddeinr-desktop" }
+oddeinr-backend = { path = "crates/oddeinr-backend" }
+oddeinr-app = { path = "crates/oddeinr-app" }
+oddeinr-ui = { path = "crates/oddeinr-ui" }
 
 anyhow = "1"
 # Only the optional screenshot harness needs the full argument parser.
@@ -145,7 +145,7 @@ apple-native-keyring-store = { version = "1.0.2", features = ["keychain"] }
 windows-native-keyring-store = { version = "1.1", default-features = false }
 
 [workspace.lints.rust]
-# libmpv's C API (crates/youtfast-mpv) is the one place for unsafe code; the
+# libmpv's C API (crates/oddeinr-mpv) is the one place for unsafe code; the
 # frame-cost benchmark's counting allocator is the one test-only exception.
 unsafe_code = "deny"
 

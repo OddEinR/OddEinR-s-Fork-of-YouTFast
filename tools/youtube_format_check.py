@@ -25,8 +25,8 @@ import re
 from rust_scan import line, mask
 
 DOC = "docs/youtube-api-format.md"
-DEFAULT_HOMES = ("crates/youtfast-youtube/tests/youtube_api/",
-                 "crates/youtfast-youtube/src/innertube/")
+DEFAULT_HOMES = ("crates/oddeinr-youtube/tests/youtube_api/",
+                 "crates/oddeinr-youtube/src/innertube/")
 REQUIRED = ("Symptom", "Old format", "New format", "Fix")
 
 HEADING = re.compile(r"^### (.*)$", re.M)

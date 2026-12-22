@@ -155,7 +155,7 @@ class PrepareTests(unittest.TestCase):
         (root / "Cargo.toml").write_text('[workspace.package]\nversion = "0.1.0"\n\n[workspace.dependencies]\nfoo = { version = "0.1.0" }\n')
         (root / "Cargo.lock").write_text(
             'version = 4\n\n[[package]]\nname = "other"\nversion = "0.1.0"\nsource = "registry+https://github.com/rust-lang/crates.io-index"\n\n'
-            '[[package]]\nname = "youtfast"\nversion = "0.1.0"\n\n[[package]]\nname = "youtfast-core"\nversion = "0.1.0"\n')
+            '[[package]]\nname = "youtfast"\nversion = "0.1.0"\n\n[[package]]\nname = "oddeinr-core"\nversion = "0.1.0"\n')
         (root / "CHANGELOG.md").write_text(CHANGELOG)
         (root / f"packaging/flatpak/{release.APP_ID}.metainfo.xml").write_text(
             '<component>\n  <releases>\n    <release version="0.1.0" date="2026-10-17"/>\n  </releases>\n</component>\n')
@@ -169,7 +169,7 @@ class PrepareTests(unittest.TestCase):
         self.assertIn('foo = { version = "0.1.0" }', (root / "Cargo.toml").read_text())
         lock = tomllib.loads((root / "Cargo.lock").read_text())
         self.assertEqual({item["name"]: item["version"] for item in lock["package"]},
-                         {"other": "0.1.0", "youtfast": "0.2.0", "youtfast-core": "0.2.0"})
+                         {"other": "0.1.0", "youtfast": "0.2.0", "oddeinr-core": "0.2.0"})
         metadata = ET.parse(root / f"packaging/flatpak/{release.APP_ID}.metainfo.xml").getroot()
         self.assertEqual(metadata.find("releases/release").attrib, {"version": "0.2.0", "date": "2026-11-01"})
         changelog = (root / "CHANGELOG.md").read_text()

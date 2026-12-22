@@ -3,7 +3,7 @@ from pathlib import Path
 
 import privacy_check
 
-FEATURE = "crates/youtfast-backend/src/feature.rs"
+FEATURE = "crates/oddeinr-backend/src/feature.rs"
 
 
 def check(code, path=FEATURE, **files):
@@ -105,10 +105,10 @@ mod tests {
 }
 #[cfg(test)]
 mod fake;
-""", path="crates/youtfast-cast/src/lib.rs", **{
-            "crates/youtfast-cast/src/fake.rs": 'fn f() { log::warn!("{cookie}"); }\n',
-            "crates/youtfast-cast/tests/lounge.rs": 'fn f() { println!("{token}"); }\n',
-            "crates/youtfast/build.rs": 'fn main() { println!("cargo:rerun-if-changed={path_url}"); }\n',
+""", path="crates/oddeinr-cast/src/lib.rs", **{
+            "crates/oddeinr-cast/src/fake.rs": 'fn f() { log::warn!("{cookie}"); }\n',
+            "crates/oddeinr-cast/tests/lounge.rs": 'fn f() { println!("{token}"); }\n',
+            "crates/oddeinr/build.rs": 'fn main() { println!("cargo:rerun-if-changed={path_url}"); }\n',
         })
         self.assertEqual(diagnostics, [])
 

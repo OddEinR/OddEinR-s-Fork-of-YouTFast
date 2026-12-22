@@ -1,9 +1,9 @@
 """Durable state is written atomically, and the managed files only through their SaveGate.
 
 The library, settings and downloads files live behind one `SaveGate` each in
-youtfast-backend: the debounced writer task saves with `write(false, ..)`, the
+oddeinr-backend: the debounced writer task saves with `write(false, ..)`, the
 exit path closes the gate with `write(true, ..)`, and nothing may land after
-that final save. Every byte reaches disk through `youtfast_storage::paths`,
+that final save. Every byte reaches disk through `oddeinr_storage::paths`,
 which writes a private temporary file, syncs it and renames it over the old one.
 """
 
@@ -11,17 +11,17 @@ import re
 
 from rust_scan import item_boundary, line, mask, matching, production, production_sources
 
-PATHS = 'crates/youtfast-storage/src/paths.rs'
-BACKEND = 'crates/youtfast-backend/src/persistence.rs'
-RUNTIME = 'crates/youtfast-backend/src/runtime.rs'
-INSTALL = 'crates/youtfast-desktop/src/updater/install.rs'
-STORAGE = 'crates/youtfast-storage/src/'
+PATHS = 'crates/oddeinr-storage/src/paths.rs'
+BACKEND = 'crates/oddeinr-backend/src/persistence.rs'
+RUNTIME = 'crates/oddeinr-backend/src/runtime.rs'
+INSTALL = 'crates/oddeinr-desktop/src/updater/install.rs'
+STORAGE = 'crates/oddeinr-storage/src/'
 MANAGED = ('library', 'settings', 'downloads')
 MODELS = {f'{STORAGE}{name}.rs': name.capitalize() for name in MANAGED}
 # write_atomic_cache skips fsync: only disposable files under Dirs::cache may use it.
-CACHE_WRITERS = {PATHS, f'{STORAGE}recommendations.rs', 'crates/youtfast-youtube/src/thumbs.rs'}
+CACHE_WRITERS = {PATHS, f'{STORAGE}recommendations.rs', 'crates/oddeinr-youtube/src/thumbs.rs'}
 # The updater and diagnostics log own their file handling (verified binary swap, rotation).
-RAW_EXEMPT = ('crates/youtfast-desktop/src/diagnostics.rs', 'crates/youtfast-desktop/src/updater/')
+RAW_EXEMPT = ('crates/oddeinr-desktop/src/diagnostics.rs', 'crates/oddeinr-desktop/src/updater/')
 
 # (regex, what it keeps) inside each atomic writer, in the order they must run.
 ATOMIC = {
@@ -149,7 +149,7 @@ def raw_writes(path, text, code):
         return
     for match in RAW_WRITE.finditer(code):
         yield (f'{path}:{line(text, match.start())}: raw file write {match[0].strip()!r} can leave a torn file; '
-               'use youtfast_storage::paths::write_atomic (durable) or write_atomic_cache (disposable cache)')
+               'use oddeinr_storage::paths::write_atomic (durable) or write_atomic_cache (disposable cache)')
     for match in re.finditer(r'\bwrite_atomic_cache\s*\(', code):
         if path not in CACHE_WRITERS:
             yield (f'{path}:{line(text, match.start())}: write_atomic_cache skips fsync; use it only for '
@@ -292,7 +292,7 @@ def exports(path, text, code, fns):
     for match in re.finditer(r'\bwrite_atomic\s*\(', code):
         fn = enclosing_fn(fns, match.start())
         if not fn or not re.search(r'\bexport_path\s*\(', code[fn[2]:match.start()]):
-            yield (f'{path}:{line(text, match.start())}: write_atomic outside youtfast-storage is for '
+            yield (f'{path}:{line(text, match.start())}: write_atomic outside oddeinr-storage is for '
                    'user-chosen exports; resolve the destination with Dirs::export_path first so it cannot '
                    'replace a managed file, and save state through the storage models')
 

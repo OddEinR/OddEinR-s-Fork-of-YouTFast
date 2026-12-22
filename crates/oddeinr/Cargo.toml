@@ -1,0 +1,44 @@
+[package]
+name = "oddeinr"
+description = "Unofficial native desktop client for YouTube built with Rust, egui and libmpv"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "../../README.md"
+keywords = ["youtube", "video", "egui", "mpv", "player"]
+categories = ["multimedia::video"]
+
+[[bin]]
+name = "oddeinr"
+path = "src/main.rs"
+
+[features]
+# The offline UI harness (src/demo.rs) and the synthetic images it draws.
+demo = ["dep:clap", "egui_extras/svg", "oddeinr-app/demo", "oddeinr-ui/demo"]
+
+[dependencies]
+oddeinr-app.workspace = true
+oddeinr-ui.workspace = true
+oddeinr-desktop.workspace = true
+oddeinr-cast.workspace = true
+oddeinr-youtube.workspace = true
+oddeinr-storage.workspace = true
+oddeinr-appearance.workspace = true
+oddeinr-core.workspace = true
+oddeinr-mpv.workspace = true
+oddeinr-i18n.workspace = true
+clap = { workspace = true, optional = true }
+serde_json.workspace = true
+log.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_extras.workspace = true
+image.workspace = true
+url.workspace = true
+rfd.workspace = true
+
+[lints]
+workspace = true

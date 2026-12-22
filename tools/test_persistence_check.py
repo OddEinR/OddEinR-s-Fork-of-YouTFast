@@ -177,20 +177,20 @@ def tree():
     return {
         persistence_check.PATHS: PATHS,
         persistence_check.INSTALL: INSTALL,
-        'crates/youtfast-backend/src/lib.rs': '#[cfg(test)]\npub(crate) mod test_support;',
+        'crates/oddeinr-backend/src/lib.rs': '#[cfg(test)]\npub(crate) mod test_support;',
         persistence_check.BACKEND: BACKEND,
         persistence_check.RUNTIME: '''
             let writers = Writers::subscribe(&backend);
             std::thread::Builder::new().spawn(move || { writers.spawn(&context); });
         ''',
-        'crates/youtfast-backend/src/test_support.rs': TEST_SUPPORT,
-        'crates/youtfast-storage/src/library.rs': model('Library'),
-        'crates/youtfast-storage/src/settings.rs': model('Settings'),
-        'crates/youtfast-storage/src/downloads.rs': model('Downloads'),
-        'crates/youtfast-storage/src/recommendations.rs':
+        'crates/oddeinr-backend/src/test_support.rs': TEST_SUPPORT,
+        'crates/oddeinr-storage/src/library.rs': model('Library'),
+        'crates/oddeinr-storage/src/settings.rs': model('Settings'),
+        'crates/oddeinr-storage/src/downloads.rs': model('Downloads'),
+        'crates/oddeinr-storage/src/recommendations.rs':
             'pub fn save(path: &Path, bytes: &[u8]) -> std::io::Result<()> {\n'
             '    crate::paths::write_atomic_cache(path, bytes)\n}\n',
-        'crates/youtfast-app/tests/flows.rs': 'fn x() { std::fs::write("a", "b").unwrap(); }',
+        'crates/oddeinr-app/tests/flows.rs': 'fn x() { std::fs::write("a", "b").unwrap(); }',
     }
 
 
@@ -227,13 +227,13 @@ class PersistenceCheckTests(unittest.TestCase):
         self.assertReports(diagnostics, 'paths.rs:2: write_atomic must sync durable writes')
 
     def test_model_save_must_use_save_json(self):
-        path = 'crates/youtfast-storage/src/settings.rs'
+        path = 'crates/oddeinr-storage/src/settings.rs'
         diagnostics = edit(path, 'crate::paths::save_json(path, self)', 'crate::paths::write_atomic_cache(path, b"")')
         self.assertReports(diagnostics, 'Settings::save must write through paths::save_json',
                            'settings.rs:3: write_atomic_cache skips fsync')
 
     def test_raw_production_writes_are_reported_with_their_line(self):
-        path = 'crates/youtfast-ui/src/lib.rs'
+        path = 'crates/oddeinr-ui/src/lib.rs'
         sources = tree()
         sources[path] = 'fn a() {}\nfn b() { let f = std::fs::File::create(p); }\nfn c() { o.truncate(true); }\n'
         diagnostics = list(persistence_check.check(Path('.'), sources))
@@ -303,13 +303,13 @@ class PersistenceCheckTests(unittest.TestCase):
 
     def test_exports_must_resolve_the_destination_first(self):
         diagnostics = edit(persistence_check.BACKEND, 'let path = dirs.export_path(&path)?;\n', '')
-        self.assertReports(diagnostics, 'write_atomic outside youtfast-storage is for user-chosen exports')
+        self.assertReports(diagnostics, 'write_atomic outside oddeinr-storage is for user-chosen exports')
         self.assertReports(edit(persistence_check.PATHS, 'self.downloads()', 'self.data()'),
                            'export_path must refuse the managed downloads file')
 
     def test_cache_writer_is_limited_to_disposable_files(self):
         sources = tree()
-        sources['crates/youtfast-backend/src/sync.rs'] = 'fn f() { paths::write_atomic_cache(&p, b"") }'
+        sources['crates/oddeinr-backend/src/sync.rs'] = 'fn f() { paths::write_atomic_cache(&p, b"") }'
         self.assertReports(list(persistence_check.check(Path('.'), sources)), 'sync.rs:1: write_atomic_cache skips fsync')
 
     def test_missing_guarded_function_is_reported(self):
@@ -318,14 +318,14 @@ class PersistenceCheckTests(unittest.TestCase):
 
     def test_create_new_write_true_desktop_scope_and_cross_file_gate_close_are_reported(self):
         sources = tree()
-        sources['crates/youtfast-desktop/src/instance.rs'] = (
+        sources['crates/oddeinr-desktop/src/instance.rs'] = (
             'fn a() { let _ = std::fs::File::create_new(p); }\n'
             'fn b() { let _ = std::fs::OpenOptions::new().write(true).open(p); }\n'
         )
-        sources['crates/youtfast-desktop/src/diagnostics.rs'] = (
+        sources['crates/oddeinr-desktop/src/diagnostics.rs'] = (
             'fn rotate() { let _ = std::fs::OpenOptions::new().write(true).open(p); }\n'
         )
-        sources['crates/youtfast-backend/src/extra.rs'] = (
+        sources['crates/oddeinr-backend/src/extra.rs'] = (
             'fn oops(backend: &Backend) { let _ = backend.library_gate.write(true, || Ok(())); }\n'
         )
         diagnostics = list(persistence_check.check(Path('.'), sources))

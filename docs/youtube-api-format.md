@@ -1,21 +1,21 @@
 # YouTube response formats
 
 OER-YT reads YouTube through InnerTube, the internal JSON API that
-youtube.com itself calls, implemented in `crates/youtfast-youtube/src/innertube/`.
+youtube.com itself calls, implemented in `crates/oddeinr-youtube/src/innertube/`.
 InnerTube has no public contract: YouTube changes request parameters and
 response layouts without notice. This file records every such change that broke
 OER-YT, so the next one is recognised quickly and none of them comes back.
 
 Regression tests are named after their entry (`yt<n>_…`) in
 the modules of
-[`crates/youtfast-youtube/tests/youtube_api/`](../crates/youtfast-youtube/tests/youtube_api/)
-and in the `crates/youtfast-youtube/src/innertube/` modules.
+[`crates/oddeinr-youtube/tests/youtube_api/`](../crates/oddeinr-youtube/tests/youtube_api/)
+and in the `crates/oddeinr-youtube/src/innertube/` modules.
 Parser fixtures cover the current format and any supported older format;
 request routing and live latency are not inferred from parser tests.
 
 The entries below are dated records: the older ones name RustyPipe and its
 fork because that was the implementation then. Today the same readers and
-token builders live in `crates/youtfast-youtube/src/innertube/`.
+token builders live in `crates/oddeinr-youtube/src/innertube/`.
 
 ## How a format change shows up
 
@@ -23,7 +23,7 @@ token builders live in `crates/youtfast-youtube/src/innertube/`.
   `BadRequest("Request contains an invalid argument.")`, and the page shows
   "Could not complete the YouTube request".
 - **Silently empty or wrong page.** YouTube accepts the request, but an item no
-  longer fits the readers in `crates/youtfast-youtube/src/innertube/`, which
+  longer fits the readers in `crates/oddeinr-youtube/src/innertube/`, which
   skip it, so a tab can come back empty ("No playlists"), or a field can take
   another field's value, with no error. Renderers in an item list that no
   reader recognises are logged (`items::UnrecognisedItems`), with a warning
@@ -31,13 +31,13 @@ token builders live in `crates/youtfast-youtube/src/innertube/`.
   with another tab than the one asked for.
 
 Recorded responses keep passing after YouTube changes. Only a live request
-shows a new format: `cargo test -p youtfast-youtube -- --ignored` covers the
+shows a new format: `cargo test -p oddeinr-youtube -- --ignored` covers the
 public endpoints.
 
 ## How to investigate
 
 1. Reproduce outside the app with a small test in
-   a `crates/youtfast-youtube/tests/youtube_api/` module (or a unit test next to the
+   a `crates/oddeinr-youtube/tests/youtube_api/` module (or a unit test next to the
    reader): call the function that loads the page, and print the raw response
    of `Client::post_raw` for the same endpoint. Keep raw responses out of the
    repository.
@@ -140,7 +140,7 @@ public endpoints.
   Our own reader of the first Home page never read an avatar, and rustypipe's
   lockup type had no `image` field, so serde dropped it on every later page.
 - **Fix:** `from_lockup` and `from_renderer` in
-  `crates/youtfast-youtube/src/innertube/home.rs`; `LockupViewModelMetadataInner` and
+  `crates/oddeinr-youtube/src/innertube/home.rs`; `LockupViewModelMetadataInner` and
   `map_lockup` in the fork's `src/client/response/video_item.rs`.
 - **Tests:** `yt6_a_video_lockup_keeps_its_channels_avatar`,
   `yt6_a_video_lockup_with_another_image_is_still_read`.
@@ -180,7 +180,7 @@ public endpoints.
   next token. rustypipe's playlist mapper fails, and its `InvalidData`
   extraction error is retryable even though the response layout will not change.
 - **Fix:** `liked` and `watch_later` in
-  `crates/youtfast-youtube/src/innertube.rs` call `playlist::videos` directly,
+  `crates/oddeinr-youtube/src/innertube.rs` call `playlist::videos` directly,
   bypassing rustypipe's playlist mapper and its extraction retries. The
   first successful authenticated `browse` (`VLLL` / `VLWL`) supplies the
   videos and continuation in one request. `playlist::more` continues with
@@ -188,7 +188,7 @@ public endpoints.
   Public playlist details use the same reader.
 - **Tests:** `yt8_account_playlist_lockups_keep_their_videos_and_authenticated_continuation`
   and `yt8_account_playlists_still_read_older_first_pages` in
-  `crates/youtfast-youtube/src/innertube/playlist.rs` use trimmed synthetic
+  `crates/oddeinr-youtube/src/innertube/playlist.rs` use trimmed synthetic
   pages to cover both layouts and authenticated continuation directions.
   These offline parser tests do not measure request count or latency.
 - **Live comparison:** run `youtfast --verbose`, open Liked videos, count
@@ -213,13 +213,13 @@ public endpoints.
   and `206` after waiting. The ytdl hook of mpv 0.42 waits for that time
   ([mpv#18193](https://github.com/mpv-player/mpv/pull/18193)); older hooks
   open the stream at once, ffmpeg gets the 403 and mpv selects no stream.
-- **Fix:** `STREAM_OPTIONS` in `crates/youtfast-mpv/src/lib.rs` sets mpv's
+- **Fix:** `STREAM_OPTIONS` in `crates/oddeinr-mpv/src/lib.rs` sets mpv's
   `stream-lavf-o` so ffmpeg retries a 403 after 0, 1, 3 and 7 seconds
   (`reconnect_on_http_error=403`, `reconnect_delay_max=7`). The stream opens
   once it is available; with mpv 0.42 nothing changes, because the hook has
   already waited. A 403 that never clears surfaces about 11 seconds later.
 - **Tests:** `yt9_a_stream_refused_until_it_is_available_still_loads` in
-  `crates/youtfast-mpv/src/tests.rs`: a local server answers 403 to the first
+  `crates/oddeinr-mpv/src/tests.rs`: a local server answers 403 to the first
   two requests for a stream, and it must load at ffmpeg's next attempt. The
   `lavf://` prefix forces the ffmpeg path on every libmpv version (0.42 opens
   `http` with libcurl). The test is there and not in `tests/youtube_api/`
@@ -240,7 +240,7 @@ public endpoints.
   no view count. The old reader assumed the second row was `[views, age]`, so
   it parsed the age's number as views and lost the age.
 - **Fix:** `lockup_channel_row` in
-  `crates/youtfast-youtube/src/innertube/items.rs` finds the channel row by
+  `crates/oddeinr-youtube/src/innertube/items.rs` finds the channel row by
   its `UC…` browse endpoint, falling back to a single-part first row when a
   later row carries stats and the first part is neither an age/schedule nor a
   labeled view count. `lockup_stats` scans up to 32 non-channel metadata parts
@@ -254,7 +254,7 @@ public endpoints.
   `yt10_an_unlinked_channel_name_is_not_read_as_a_view_count`,
   `yt10_unlinked_channel_names_like_premier_league_and_tech_reviews_are_preserved`,
   and `yt10_oversized_relative_age_does_not_overflow` in
-  `crates/youtfast-youtube/tests/youtube_api/lockups.rs`; the live check on
+  `crates/oddeinr-youtube/tests/youtube_api/lockups.rs`; the live check on
   @SamayRainaOfficial's Videos tab reads 11 of the first 30 cards as
   members-only, each with its age and without a view count.
 
@@ -270,13 +270,13 @@ public endpoints.
   HTTP 403 or `/playabilityStatus/reason` on HTTP 200 (with a status such as
   `LOGIN_REQUIRED`). That status alone also occurs for ordinary age checks.
 - **Fix:** `response_reports_limit` in
-  `crates/youtfast-youtube/src/innertube/client.rs` checks the wording in
+  `crates/oddeinr-youtube/src/innertube/client.rs` checks the wording in
   both fields. The HTTP reader maps a bot check to a controlled rate-limit
   error and opens the shared circuit, without reporting an expired session.
 - **Tests:** `yt11_a_bot_check_in_http_200_playability_reason_is_a_request_limit`,
   `yt11_a_bot_check_in_http_403_error_message_is_not_an_account_rejection`,
   and `yt11_a_sign_in_reason_without_bot_check_wording_is_not_a_request_limit`
-  in `crates/youtfast-youtube/tests/youtube_api/watch.rs`; the client module's
+  in `crates/oddeinr-youtube/tests/youtube_api/watch.rs`; the client module's
   loopback HTTP test also checks that the 200 and 403 cases open the circuit.
   No live check was run for this change.
 
@@ -291,5 +291,5 @@ Copy this outline. Number entries in order, and never reuse a number.
 - **Old format:** what YouTube used to send or accept.
 - **New format:** what it sends or accepts now, and why the old code failed.
 - **Fix:** file and function.
-- **Tests:** `ytn_…` in a crates/youtfast-youtube/tests/youtube_api/ module.
+- **Tests:** `ytn_…` in a crates/oddeinr-youtube/tests/youtube_api/ module.
 ```

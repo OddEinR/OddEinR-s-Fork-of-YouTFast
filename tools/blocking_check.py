@@ -3,14 +3,14 @@
 docs/ARCHITECTURE.md: the interface thread does no network, imports,
 credential-store calls or notifications; slow or blocking work runs on the
 backend or its blocking workers. The interface thread runs the production
-code of `youtfast-app` and `youtfast-ui` (test-only modules excluded). In it
+code of `oddeinr-app` and `oddeinr-ui` (test-only modules excluded). In it
 this check reports:
 
 - direct blocking primitives: child processes, sockets and HTTP clients,
   file reads and writes, the credential store, desktop notifications,
   synchronous file dialogs, sleeping, joining threads, blocking channel
   receives, condition-variable waits and `block_on`;
-- in the views (`youtfast-ui`), which run every frame, file-system queries
+- in the views (`oddeinr-ui`), which run every frame, file-system queries
   (`exists`, `is_file`, `metadata`, …) as well;
 - calls to free or associated functions of the lower crates that block,
   directly or through a function of their own crate (for example
@@ -29,7 +29,7 @@ crate's function is followed into others of its crate only when called by bare
 name in its file or through `Self`, its type or its module; macros are not
 expanded; a primitive renamed through `use … as …` is not recognized; and a
 function called both from a worker and from the interface thread counts as
-the worker's. Cheap single file-system queries in `youtfast-app` (on an
+the worker's. Cheap single file-system queries in `oddeinr-app` (on an
 action, not per frame) are allowed.
 """
 
@@ -38,11 +38,11 @@ from pathlib import PurePosixPath
 
 from rust_scan import item_boundary, line, mask, matching, production, test_only_paths
 
-INTERFACE = ("crates/youtfast-app/src/", "crates/youtfast-ui/src/")
-VIEWS = ("crates/youtfast-ui/src/",)
+INTERFACE = ("crates/oddeinr-app/src/", "crates/oddeinr-ui/src/")
+VIEWS = ("crates/oddeinr-ui/src/",)
 # Startup and shutdown of `App` may load and save synchronously.
-LIFECYCLE = {("crates/youtfast-app/src/lifecycle.rs", "App", "new"),
-             ("crates/youtfast-app/src/frame.rs", "App", "on_exit")}
+LIFECYCLE = {("crates/oddeinr-app/src/lifecycle.rs", "App", "new"),
+             ("crates/oddeinr-app/src/frame.rs", "App", "on_exit")}
 OFF_THREAD = "move it to the backend (a `Command`) or a worker thread"
 
 # (pattern, what it does, remediation when not OFF_THREAD)

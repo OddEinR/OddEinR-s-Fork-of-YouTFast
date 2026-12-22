@@ -3,9 +3,9 @@ from pathlib import Path
 
 import blocking_check
 
-APP = "crates/youtfast-app/src/lib.rs"
-VIEW = "crates/youtfast-ui/src/lib.rs"
-STORAGE = "crates/youtfast-storage/src/paths.rs"
+APP = "crates/oddeinr-app/src/lib.rs"
+VIEW = "crates/oddeinr-ui/src/lib.rs"
+STORAGE = "crates/oddeinr-storage/src/paths.rs"
 
 
 def run(**files):
@@ -50,11 +50,11 @@ fn d(path: &Path) -> PathBuf { path.join("x") }
         self.assertEqual(run(
             view="#[cfg(test)]\nmod bench;\nmod watch;\n#[cfg(test)]\nmod tests {\n"
                  "    fn t() { std::fs::write(\"x\", \"\").unwrap(); }\n}\n",
-            **{"crates/youtfast-ui/src/bench.rs": "fn b() { std::thread::sleep(D); }\n",
-               "crates/youtfast-ui/src/bench/inner.rs": "fn b() { std::thread::sleep(D); }\n",
-               "crates/youtfast-ui/src/watch.rs": "#[test]\nfn t() { std::thread::sleep(D); }\n"}), [])
+            **{"crates/oddeinr-ui/src/bench.rs": "fn b() { std::thread::sleep(D); }\n",
+               "crates/oddeinr-ui/src/bench/inner.rs": "fn b() { std::thread::sleep(D); }\n",
+               "crates/oddeinr-ui/src/watch.rs": "#[test]\nfn t() { std::thread::sleep(D); }\n"}), [])
         found = run(view="mod watch;\n",
-                    **{"crates/youtfast-ui/src/watch.rs": "fn w() { std::thread::sleep(D); }\n"})
+                    **{"crates/oddeinr-ui/src/watch.rs": "fn w() { std::thread::sleep(D); }\n"})
         self.assertEqual(len(found), 1)
 
     def test_file_queries_are_reported_in_the_views_only(self):
@@ -64,7 +64,7 @@ fn d(path: &Path) -> PathBuf { path.join("x") }
 
     def test_crates_off_the_interface_thread_are_not_scanned_directly(self):
         self.assertEqual(run(storage="pub fn save() { std::fs::write(\"x\", \"\").unwrap(); }\n",
-                             **{"crates/youtfast-ui/tests/frame.rs": "fn t() { std::thread::sleep(D); }\n"}),
+                             **{"crates/oddeinr-ui/tests/frame.rs": "fn t() { std::thread::sleep(D); }\n"}),
                          [])
 
 
@@ -110,7 +110,7 @@ pub fn sanitize(x: u8) -> u8 { x }
 
     def test_blocking_functions_of_lower_crates_are_followed_through_their_crate(self):
         found = run(storage=self.STORAGE, app="""
-use youtfast_storage::paths;
+use oddeinr_storage::paths;
 fn apply() { let _ = paths::load_all(); }
 fn other() { let _ = Dirs::new(); }
 """)
@@ -120,7 +120,7 @@ fn other() { let _ = Dirs::new(); }
 
     def test_a_bare_call_counts_only_when_imported_from_the_blocking_module(self):
         self.assertEqual(len(run(storage=self.STORAGE, app="""
-use youtfast_storage::paths::{load_all, sanitize};
+use oddeinr_storage::paths::{load_all, sanitize};
 fn apply() { load_all(); }
 """)), 1)
         self.assertEqual(run(storage=self.STORAGE, app="""
@@ -140,7 +140,7 @@ fn apply(dirs: &Dirs) {
 """), [])
 
     def test_app_startup_and_exit_may_block_but_other_app_functions_may_not(self):
-        lifecycle = "crates/youtfast-app/src/lifecycle.rs"
+        lifecycle = "crates/oddeinr-app/src/lifecycle.rs"
         found = run(storage=self.STORAGE, **{
             lifecycle: """
 impl App {
@@ -148,7 +148,7 @@ impl App {
     fn reload(&mut self) { let dirs = Dirs::new(); }
 }
 """,
-            "crates/youtfast-app/src/frame.rs": """
+            "crates/oddeinr-app/src/frame.rs": """
 impl eframe::App for App {
     fn on_exit(&mut self) { paths::load_all(); }
 }
@@ -163,7 +163,7 @@ impl eframe::App for App {
     def test_array_signatures_and_return_impl_trait_are_parsed_correctly(self):
         found = run(
             storage="pub fn read_key(buf: [u8; 32]) { let _ = std::fs::read(\"k\"); }\n",
-            app="use youtfast_storage::paths;\n"
+            app="use oddeinr_storage::paths;\n"
                 "impl App {\n"
                 "    fn items(&self) -> impl Iterator<Item = usize> {\n"
                 "        fn inner() { let _ = paths::read_key([0; 32]); }\n"
@@ -182,9 +182,9 @@ impl eframe::App for App {
         found = run(
             storage="pub fn load() -> Vec<u8> { std::fs::read(\"x\").unwrap() }\n",
             **{
-                "crates/youtfast-backend/src/cache.rs":
-                    "use youtfast_storage::paths;\npub fn warm() -> Vec<u8> { paths::load() }\n",
-                APP: "use youtfast_backend::cache;\nfn apply() { let _ = cache::warm(); }\n",
+                "crates/oddeinr-backend/src/cache.rs":
+                    "use oddeinr_storage::paths;\npub fn warm() -> Vec<u8> { paths::load() }\n",
+                APP: "use oddeinr_backend::cache;\nfn apply() { let _ = cache::warm(); }\n",
             },
         )
         self.assertEqual(len(found), 1, found)
@@ -195,7 +195,7 @@ impl eframe::App for App {
         self.assertEqual([d.split(":")[1] for d in found], ["1", "2"])
 
     def test_missing_lifecycle_anchor_is_reported(self):
-        lifecycle = "crates/youtfast-app/src/lifecycle.rs"
+        lifecycle = "crates/oddeinr-app/src/lifecycle.rs"
         found = run(**{lifecycle: "impl App { pub fn start() -> Self { App } }\n"})
         self.assertEqual(found, [f"{lifecycle}:1: lifecycle anchor `App::new` not found; update tools/blocking_check.py"])
 

@@ -1,0 +1,27 @@
+[package]
+name = "oddeinr-cast"
+description = "Casting OER-YT's videos to Google Cast and YouTube TVs"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+oddeinr-core.workspace = true
+oddeinr-youtube.workspace = true
+egui.workspace = true
+if-addrs.workspace = true
+mdns-sd.workspace = true
+quick-xml.workspace = true
+rand.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+socket2.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

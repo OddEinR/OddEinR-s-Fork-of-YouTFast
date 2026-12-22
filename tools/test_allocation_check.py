@@ -3,10 +3,10 @@ from pathlib import Path
 
 import allocation_check
 
-APP = "crates/youtfast-app/src/state.rs"
-FRAME = "crates/youtfast-app/src/frame.rs"
-VIEW = "crates/youtfast-ui/src/watch.rs"
-RENDER = "crates/youtfast-mpv/src/render.rs"
+APP = "crates/oddeinr-app/src/state.rs"
+FRAME = "crates/oddeinr-app/src/frame.rs"
+VIEW = "crates/oddeinr-ui/src/watch.rs"
+RENDER = "crates/oddeinr-mpv/src/render.rs"
 
 STATE = """
 pub struct State {
@@ -171,8 +171,8 @@ class RenderPassTests(unittest.TestCase):
 
     def test_test_only_view_modules_are_skipped(self):
         self.assertEqual(run(**{
-            "crates/youtfast-ui/src/lib.rs": "#[cfg(test)]\nmod bench;\n",
-            "crates/youtfast-ui/src/bench.rs": "fn b(state: &State) { let _ = state.feed.clone(); }\n"}), [])
+            "crates/oddeinr-ui/src/lib.rs": "#[cfg(test)]\nmod bench;\n",
+            "crates/oddeinr-ui/src/bench.rs": "fn b(state: &State) { let _ = state.feed.clone(); }\n"}), [])
 
     def test_multiline_pub_crate_and_option_bulk_fields_and_frame_loop_checks(self):
         state = """

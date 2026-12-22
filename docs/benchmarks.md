@@ -58,7 +58,7 @@ scenario; treat them as an indication, rerun them on yours and send results.
   - **Other workloads:** a short single-tab run on an empty profile does not
     exercise long-running demuxer buffers, post-stop reclamation, large
     libraries or multi-tab playback; see [UI frame cost](#ui-frame-cost-0130)
-    and [`watch_bench.rs`](../crates/youtfast-app/src/watch_bench.rs) (`K=3`
+    and [`watch_bench.rs`](../crates/oddeinr-app/src/watch_bench.rs) (`K=3`
     warm pool latency and isolated `RssAnon`).
 
 ## Results (0.13.0)
@@ -109,7 +109,7 @@ All runs:
 ### UI frame cost (`0.13.0`)
 
 Measured on the Intel Core i5-12500 with
-`cargo test --release --locked -p youtfast-ui --lib frame_cost -- --ignored --nocapture --test-threads=1`
+`cargo test --release --locked -p oddeinr-ui --lib frame_cost -- --ignored --nocapture --test-threads=1`
 (300 frames per view; UI CPU work per frame, excluding compositor presentation).
 Allocations per frame are deterministic and directly comparable with `0.7.0`:
 

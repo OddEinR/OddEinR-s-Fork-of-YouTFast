@@ -4,11 +4,11 @@ from pathlib import Path
 
 import youtube_format_check
 
-API = "crates/youtfast-youtube/tests/youtube_api/main.rs"
-PLAYER = "crates/youtfast-mpv/src/lib.rs"
+API = "crates/oddeinr-youtube/tests/youtube_api/main.rs"
+PLAYER = "crates/oddeinr-mpv/src/lib.rs"
 
 
-def entry(number, tests="", fix="`parse` in `crates/youtfast-youtube/src/innertube/items.rs`.",
+def entry(number, tests="", fix="`parse` in `crates/oddeinr-youtube/src/innertube/items.rs`.",
           old="- **Old format:** the old shape.", date="2026-10-19"):
     return f"""
 ### YT-{number}: something changed ({date})
@@ -35,7 +35,7 @@ class YoutubeFormatCheckTests(unittest.TestCase):
     def setUp(self):
         self.directory = tempfile.TemporaryDirectory()
         self.root = Path(self.directory.name)
-        for path in ("crates/youtfast-youtube/src/innertube/items.rs", API, PLAYER):
+        for path in ("crates/oddeinr-youtube/src/innertube/items.rs", API, PLAYER):
             (self.root / path).parent.mkdir(parents=True, exist_ok=True)
             (self.root / path).write_text("")
 
@@ -107,7 +107,7 @@ class YoutubeFormatCheckTests(unittest.TestCase):
         self.assertTrue(any("`yt7_orphan` has no YT-7 entry" in error for error in errors), errors)
 
     def test_a_test_outside_the_documented_files_is_reported(self):
-        doc = document(entry(1, "`yt1_a`"), entry(2, "`yt2_b` in `crates/youtfast-youtube/src/innertube/`."))
+        doc = document(entry(1, "`yt1_a`"), entry(2, "`yt2_b` in `crates/oddeinr-youtube/src/innertube/`."))
         sources = {PLAYER: test_fn("yt1_a"), API: test_fn("yt2_b")}
         errors = self.check(doc, sources)
         self.assertEqual(len(errors), 2, errors)
@@ -116,16 +116,16 @@ class YoutubeFormatCheckTests(unittest.TestCase):
 
     def test_a_unit_test_in_an_innertube_module_needs_no_path(self):
         doc = document(entry(1, "`yt1_a`"))
-        sources = {"crates/youtfast-youtube/src/innertube/items.rs": test_fn("yt1_a")}
+        sources = {"crates/oddeinr-youtube/src/innertube/items.rs": test_fn("yt1_a")}
         self.assertEqual(self.check(doc, sources), [])
 
     def test_a_test_in_a_youtube_api_submodule_needs_no_path(self):
         doc = document(entry(1, "`yt1_a`"))
-        sources = {"crates/youtfast-youtube/tests/youtube_api/lockups.rs": test_fn("yt1_a")}
+        sources = {"crates/oddeinr-youtube/tests/youtube_api/lockups.rs": test_fn("yt1_a")}
         self.assertEqual(self.check(doc, sources), [])
 
     def test_a_named_crate_path_must_exist(self):
-        doc = document(entry(1, "`yt1_a`", fix="`parse` in `crates/youtfast-youtube/src/innertube/gone.rs`."))
+        doc = document(entry(1, "`yt1_a`", fix="`parse` in `crates/oddeinr-youtube/src/innertube/gone.rs`."))
         errors = self.check(doc, {API: test_fn("yt1_a")})
         self.assertEqual(len(errors), 1)
         self.assertIn("gone.rs, which does not exist", errors[0])

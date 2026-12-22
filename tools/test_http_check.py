@@ -52,15 +52,15 @@ async fn read(response: Response) -> Result<Value, Error> {
     Ok(serde_json::from_slice(&bytes)?)
 }
 """
-FEATURE = "crates/youtfast-youtube/src/feature.rs"
+FEATURE = "crates/oddeinr-youtube/src/feature.rs"
 
 
 def run(**extra):
     sources = {
-        "crates/youtfast-http/src/lib.rs": PUBLIC,
-        "crates/youtfast-youtube/src/innertube.rs": INNERTUBE,
-        "crates/youtfast-cast/src/dial.rs": DIAL,
-        "crates/youtfast-youtube/src/innertube/client.rs": SESSION,
+        "crates/oddeinr-http/src/lib.rs": PUBLIC,
+        "crates/oddeinr-youtube/src/innertube.rs": INNERTUBE,
+        "crates/oddeinr-cast/src/dial.rs": DIAL,
+        "crates/oddeinr-youtube/src/innertube/client.rs": SESSION,
     }
     sources.update(extra.get("files", {}))
     return list(http_check.check(Path("."), sources))
@@ -76,23 +76,23 @@ class EstablishedTests(unittest.TestCase):
 
     def test_dropping_a_guarantee_is_reported(self):
         weakened = PUBLIC.replace(".referer(false)", "")
-        diagnostics = run(files={"crates/youtfast-http/src/lib.rs": weakened})
+        diagnostics = run(files={"crates/oddeinr-http/src/lib.rs": weakened})
         self.assertEqual(len(diagnostics), 1)
-        self.assertIn("crates/youtfast-http/src/lib.rs:1:", diagnostics[0])
+        self.assertIn("crates/oddeinr-http/src/lib.rs:1:", diagnostics[0])
         self.assertIn("Referer", diagnostics[0])
 
     def test_a_guarantee_only_in_a_comment_does_not_count(self):
         commented = DIAL.replace(".no_proxy()", "// .no_proxy()")
         self.assertTrue(any("bypass proxies" in d
-                            for d in run(files={"crates/youtfast-cast/src/dial.rs": commented})))
+                            for d in run(files={"crates/oddeinr-cast/src/dial.rs": commented})))
 
     def test_a_moved_transport_is_reported(self):
-        sources = {"crates/youtfast-http/src/lib.rs": PUBLIC,
-                   "crates/youtfast-youtube/src/innertube.rs": INNERTUBE,
-                   "crates/youtfast-youtube/src/innertube/client.rs": SESSION}
+        sources = {"crates/oddeinr-http/src/lib.rs": PUBLIC,
+                   "crates/oddeinr-youtube/src/innertube.rs": INNERTUBE,
+                   "crates/oddeinr-youtube/src/innertube/client.rs": SESSION}
         diagnostics = list(http_check.check(Path("."), sources))
         self.assertEqual(diagnostics, [
-            "crates/youtfast-cast/src/dial.rs:1: established HTTP client file is missing; update "
+            "crates/oddeinr-cast/src/dial.rs:1: established HTTP client file is missing; update "
             "tools/http_check.py ESTABLISHED with the client's new home"])
 
 
@@ -114,7 +114,7 @@ class ConstructionTests(unittest.TestCase):
 
     def test_extra_client_in_established_file_and_default_client_are_reported(self):
         extra = DIAL + "\nfn extra() { let _ = reqwest::Client::new(); }\n"
-        diagnostics = run(files={"crates/youtfast-cast/src/dial.rs": extra})
+        diagnostics = run(files={"crates/oddeinr-cast/src/dial.rs": extra})
         self.assertEqual(len(diagnostics), 1)
         self.assertIn("extra reqwest client", diagnostics[0])
         dc = feature("fn f() { let _ = innertube::Client::default_client(); }\n")
@@ -125,8 +125,8 @@ class ConstructionTests(unittest.TestCase):
         self.assertEqual(feature("""
 fn f() {
     let rp = innertube::Client::new(innertube::http());
-    let lounge = youtfast_youtube::innertube::http().redirect(Policy::none()).build();
-    let public = youtfast_http::client(timeout, timeout, Policy::none());
+    let lounge = oddeinr_youtube::innertube::http().redirect(Policy::none()).build();
+    let public = oddeinr_http::client(timeout, timeout, Policy::none());
 }
 """), [])
 
@@ -145,21 +145,21 @@ mod tests {
     fn local() { let c = reqwest::Client::builder().danger_accept_invalid_certs(true); }
 }
 """,
-            "crates/youtfast-cast/src/lib.rs": "#[cfg(test)]\nmod fake_http;\n",
-            "crates/youtfast-cast/src/fake_http.rs": "fn f() { reqwest::Client::new(); }\n",
-            "crates/youtfast-cast/tests/cast.rs": "fn f() { reqwest::Client::new(); }\n",
+            "crates/oddeinr-cast/src/lib.rs": "#[cfg(test)]\nmod fake_http;\n",
+            "crates/oddeinr-cast/src/fake_http.rs": "fn f() { reqwest::Client::new(); }\n",
+            "crates/oddeinr-cast/tests/cast.rs": "fn f() { reqwest::Client::new(); }\n",
         })
         self.assertEqual(diagnostics, [])
 
     def test_a_test_only_module_is_resolved_beside_a_non_root_file(self):
         sources = {
-            "crates/youtfast-app/src/watch.rs": "#[cfg(test)]\nmod bench;\n",
-            "crates/youtfast-app/src/watch/bench.rs": "",
-            "crates/youtfast-app/src/bench.rs": "",
+            "crates/oddeinr-app/src/watch.rs": "#[cfg(test)]\nmod bench;\n",
+            "crates/oddeinr-app/src/watch/bench.rs": "",
+            "crates/oddeinr-app/src/bench.rs": "",
         }
         included = {path for path, *_ in http_check.production_files(sources)}
-        self.assertNotIn("crates/youtfast-app/src/watch/bench.rs", included)
-        self.assertIn("crates/youtfast-app/src/bench.rs", included)
+        self.assertNotIn("crates/oddeinr-app/src/watch/bench.rs", included)
+        self.assertIn("crates/oddeinr-app/src/bench.rs", included)
 
 
 class TransportTests(unittest.TestCase):
@@ -190,9 +190,9 @@ class TransportTests(unittest.TestCase):
         self.assertEqual(feature('fn f() { request.header("User-Agent", AGENT).header("Accept", "x"); let _ = resp.headers(); }\n'), [])
 
     def test_automatic_redirects_are_limited_to_thumbnails(self):
-        code = "fn f() { youtfast_http::client(t, t, Policy::limited(10)); }\n"
+        code = "fn f() { oddeinr_http::client(t, t, Policy::limited(10)); }\n"
         self.assertEqual(len(feature(code)), 1)
-        self.assertEqual(run(files={"crates/youtfast-youtube/src/thumbs.rs": code}), [])
+        self.assertEqual(run(files={"crates/oddeinr-youtube/src/thumbs.rs": code}), [])
 
     def test_plaintext_urls_to_remote_hosts_are_reported(self):
         diagnostics = feature('const API: &str = "http://api.example.com/v1";\n')
@@ -239,11 +239,11 @@ async fn body(mut response: Response) {
         bounded = unbounded.replace("out.extend", "if out.len() > MAX { break; }\n            out.extend")
         self.assertEqual(feature(bounded), [])
         consume_src = PUBLIC + "\npub fn consume(mut r: Response) { loop { match r.chunk().await { _ => break } } }\n"
-        self.assertEqual(run(files={"crates/youtfast-http/src/lib.rs": consume_src}), [])
+        self.assertEqual(run(files={"crates/oddeinr-http/src/lib.rs": consume_src}), [])
 
     def test_innertube_reads_and_string_bytes_are_allowed(self):
         self.assertEqual(run(files={
-            "crates/youtfast-youtube/src/innertube/rss.rs": "async fn f() { r.text().await?; }\n",
+            "crates/oddeinr-youtube/src/innertube/rss.rs": "async fn f() { r.text().await?; }\n",
             FEATURE: "fn f(s: &str) -> bool { s.bytes().all(|b| b.is_ascii()) }\n",
         }), [])
 
@@ -271,9 +271,9 @@ async fn body(mut response: Response) -> Result<Vec<u8>, Error> {
         self.assertEqual(feature("async fn f() { if let Ok(Some(c)) = r.chunk().await { use_it(c); } }\n"), [])
 
     def test_consume_needs_a_limit_in_its_consumer(self):
-        unbounded = "fn f() { youtfast_http::consume(response, E, |chunk| writer.write_all(chunk)); }\n"
+        unbounded = "fn f() { oddeinr_http::consume(response, E, |chunk| writer.write_all(chunk)); }\n"
         self.assertIn("consume without a size check", feature(unbounded)[0])
-        bounded = ("fn f() { youtfast_http::consume(response, E, |chunk| { total += chunk.len();"
+        bounded = ("fn f() { oddeinr_http::consume(response, E, |chunk| { total += chunk.len();"
                    " if total > max_bytes { return Err(E); } writer.write_all(chunk) }); }\n")
         self.assertEqual(feature(bounded), [])
 

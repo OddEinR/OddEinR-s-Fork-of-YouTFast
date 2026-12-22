@@ -1,0 +1,27 @@
+[package]
+name = "oddeinr-desktop"
+description = "OER-YT on the desktop: one running copy, local logs, the release updater"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+oddeinr-core.workspace = true
+oddeinr-i18n.workspace = true
+directories.workspace = true
+egui.workspace = true
+env_logger.workspace = true
+fastframe-instance.workspace = true
+log.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+oddeinr-http.workspace = true
+reqwest.workspace = true
+url.workspace = true
+
+[lints]
+workspace = true

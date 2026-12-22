@@ -4,8 +4,8 @@ from pathlib import Path
 
 import i18n_check
 
-UI = "crates/youtfast-ui/src/lib.rs"
-CHILD = "crates/youtfast-ui/src/child.rs"
+UI = "crates/oddeinr-ui/src/lib.rs"
+CHILD = "crates/oddeinr-ui/src/child.rs"
 HEADER = 'msgid ""\nmsgstr ""\n"Language: xx\\n"\n\n'
 
 
@@ -23,7 +23,7 @@ def plural(source, plural_source, forms=("eins", "viele")):
     return "\n".join(lines) + "\n"
 
 
-IMPORT = "use youtfast_i18n::{Locale, format as trf, gettext as tr, ngettext};\n"
+IMPORT = "use oddeinr_i18n::{Locale, format as trf, gettext as tr, ngettext};\n"
 
 
 class I18nCheckTests(unittest.TestCase):
@@ -61,9 +61,9 @@ class I18nCheckTests(unittest.TestCase):
 
     def test_qualified_calls_escapes_and_line_continuations_are_read(self):
         self.catalogs(de=po(message('Say \\"hi\\"\\n'), message("One line")))
-        code = ('fn f() {\n    youtfast_i18n::gettext(locale, "Say \\"hi\\"\\n");\n'
-                '    youtfast_i18n::gettext(locale, "One \\\n        line");\n'
-                '    youtfast_i18n::gettext(locale, "Absent");\n}\n')
+        code = ('fn f() {\n    oddeinr_i18n::gettext(locale, "Say \\"hi\\"\\n");\n'
+                '    oddeinr_i18n::gettext(locale, "One \\\n        line");\n'
+                '    oddeinr_i18n::gettext(locale, "Absent");\n}\n')
         errors = self.check({UI: code})
         self.assertEqual(len(errors), 1, errors)
         self.assertTrue(errors[0].startswith(f"{UI}:5: 'Absent'"), errors)
@@ -150,8 +150,8 @@ class I18nCheckTests(unittest.TestCase):
 
     def test_widget_literals_outside_src_are_not_interface_text(self):
         self.catalogs(de=po(message("Known")))
-        sources = {"crates/youtfast-ui/tests/frame.rs": 'fn helper() { ui.label("Fixture"); }\n',
-                   "crates/youtfast-i18n/build.rs": 'fn main() { ui.label("Build"); }\n'}
+        sources = {"crates/oddeinr-ui/tests/frame.rs": 'fn helper() { ui.label("Fixture"); }\n',
+                   "crates/oddeinr-i18n/build.rs": 'fn main() { ui.label("Build"); }\n'}
         self.assertEqual(self.check(sources), [])
 
     def test_no_catalogs_is_reported(self):
@@ -179,7 +179,7 @@ class I18nCheckTests(unittest.TestCase):
     def test_glob_import_new_widgets_string_from_and_sentences_with_urls_are_checked(self):
         self.catalogs(de=po(message("Known")))
         code = (
-            'use youtfast_i18n::*;\n'
+            'use oddeinr_i18n::*;\n'
             'fn f() {\n'
             '    gettext(locale, "Missing");\n'
             '    ui.link("Read docs");\n'

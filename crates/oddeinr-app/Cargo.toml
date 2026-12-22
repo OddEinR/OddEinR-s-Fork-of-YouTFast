@@ -1,0 +1,38 @@
+[package]
+name = "oddeinr-app"
+description = "OER-YT's application: its state, the actions the views push, and how they are carried out"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[features]
+demo = []
+
+[dependencies]
+oddeinr-appearance.workspace = true
+oddeinr-backend.workspace = true
+oddeinr-cast.workspace = true
+oddeinr-core.workspace = true
+oddeinr-desktop.workspace = true
+oddeinr-i18n.workspace = true
+oddeinr-logic.workspace = true
+oddeinr-mpv.workspace = true
+oddeinr-storage.workspace = true
+oddeinr-youtube.workspace = true
+anyhow.workspace = true
+eframe.workspace = true
+egui.workspace = true
+egui_extras.workspace = true
+fastframe-now-playing.workspace = true
+fastframe-scroll.workspace = true
+fastframe-theme.workspace = true
+image.workspace = true
+log.workspace = true
+raw-window-handle.workspace = true
+rfd.workspace = true
+
+[lints]
+workspace = true

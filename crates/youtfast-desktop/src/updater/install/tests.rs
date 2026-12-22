@@ -165,8 +165,8 @@ fn install_release_to_rejects_flatpak_and_bad_checksum_without_touching_existing
             changelog: String::new(),
             html_url: RELEASES_URL.into(),
             asset_name: Some("youtfast-v0.2.1-x86_64.flatpak".into()),
-            asset_url: Some("https://github.com/bcosta19/youtfast/releases/download/v0.2.1/youtfast-v0.2.1-x86_64.flatpak".into()),
-            checksums_url: Some("https://github.com/bcosta19/youtfast/releases/download/v0.2.1/checksums.txt".into()),
+            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.1/youtfast-v0.2.1-x86_64.flatpak".into()),
+            checksums_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.1/checksums.txt".into()),
         };
     assert_eq!(
         install_release_to(&flatpak_release, &target_exe, &cache).unwrap_err(),

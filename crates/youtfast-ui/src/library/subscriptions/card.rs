@@ -34,7 +34,7 @@ pub(super) fn channel_card(
         return;
     }
 
-    let radius = CornerRadius::same(RADIUS + 4);
+    let radius = CornerRadius::same(RADIUS);
     ui.painter().rect_filled(rect, radius, palette.panel);
     widgets::row_fill_radius(ui, palette, rect, &response, selected, radius);
     let hover = widgets::hover_fade(ui, &response);

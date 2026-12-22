@@ -22,7 +22,7 @@ version = "0.14.0"
 edition = "2024"
 rust-version = "1.98"
 license = "GPL-3.0-only"
-repository = "https://github.com/bcosta19/youtfast"
+repository = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
 publish = false
 
 [workspace.dependencies]

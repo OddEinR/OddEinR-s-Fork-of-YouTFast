@@ -32,10 +32,7 @@ pub fn icon_button_lazy(ui: &mut Ui, icon: Icon, size: f32, hint: impl Fn() -> S
         egui::WidgetInfo::labeled(egui::WidgetType::Button, ui.is_enabled(), label)
     });
     if response.has_focus() {
-        ui.painter().circle_stroke(
-            rect.center(),
-            edge / 2.0,
-            Stroke::new(1.5, ui.visuals().selection.stroke.color),
+        ui.painter().rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.5, ui.visuals().selection.stroke.color), egui::StrokeKind::Inside,
         );
     }
     if response.hovered() {
@@ -50,7 +47,7 @@ pub fn icon_button_lazy(ui: &mut Ui, icon: Icon, size: f32, hint: impl Fn() -> S
             press_fade(ui, &response),
         );
         ui.painter()
-            .circle_filled(rect.center(), edge / 2.0, fill.gamma_multiply(hover));
+            .rect_filled(rect, CornerRadius::ZERO, fill.gamma_multiply(hover));
     }
     let tint = ui.visuals().text_color();
     icon.image(tint, size)
@@ -131,11 +128,7 @@ pub fn icon_text_button(
         ),
     };
     let visual_rect = rect.shrink(spec.press_inset * press);
-    let radius_u8 = if spec.sharp_borders {
-        spec.ctrl_radius
-    } else {
-        (visual_rect.height() / 2.0) as u8
-    };
+    let radius_u8 = spec.ctrl_radius;
     let radius = CornerRadius::same(radius_u8);
     let painter = ui.painter();
     painter.rect_filled(visual_rect, radius, fill);
@@ -363,7 +356,7 @@ pub fn chip(ui: &mut Ui, palette: &Palette, label: &str, on: bool) -> Response {
             press,
         )
     };
-    let radius = CornerRadius::same((height / 2.0) as u8);
+    let radius = CornerRadius::ZERO;
     let spec = style_spec(ui);
     let visual_rect = rect.shrink(spec.press_inset * press);
     ui.painter().rect_filled(visual_rect, radius, fill);
@@ -380,7 +373,7 @@ pub fn chip(ui: &mut Ui, palette: &Palette, label: &str, on: bool) -> Response {
             egui::StrokeKind::Inside,
         );
     }
-    super::paint_tactile_bevel(ui, palette, visual_rect, (height / 2.0) as u8);
+    super::paint_tactile_bevel(ui, palette, visual_rect, 0);
     focus_outline(ui, &response, radius);
     ui.painter()
         .galley(rect.center() - galley.size() / 2.0, galley, text_color);
@@ -433,7 +426,7 @@ pub fn toggle_chip(ui: &mut Ui, palette: &Palette, label: &str, on: bool) -> Res
         on_t,
     );
     let visual = rect.shrink(spec.press_inset * press);
-    let radius = CornerRadius::same((height / 2.0) as u8);
+    let radius = CornerRadius::ZERO;
     let painter = ui.painter();
     painter.rect_filled(visual, radius, fill);
     painter.rect_stroke(
@@ -525,7 +518,7 @@ fn segmented_control_inner(
         return None;
     }
     let (track_rect, _) = ui.allocate_exact_size(vec2(total_width, height), Sense::hover());
-    let track_radius = CornerRadius::same(spec.ctrl_radius.saturating_add(2));
+    let track_radius = CornerRadius::same(spec.ctrl_radius);
     let thumb_radius = CornerRadius::same(spec.ctrl_radius);
     let track_fill = if palette.dark {
         mix(palette.window, palette.surface, 0.55)
@@ -674,7 +667,7 @@ pub fn label_pill(ui: &mut Ui, palette: &Palette, label: &str, tint: Color32) ->
     let (rect, response) = ui.allocate_exact_size(size, Sense::hover());
     response
         .widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Label, ui.is_enabled(), label));
-    let radius = CornerRadius::same(RADIUS_SMALL + 1);
+    let radius = CornerRadius::same(RADIUS_SMALL);
     let painter = ui.painter();
     painter.rect_filled(rect, radius, fill);
     painter.galley(rect.min + vec2(7.0, 2.5), galley, text);

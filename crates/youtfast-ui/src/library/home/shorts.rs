@@ -161,7 +161,7 @@ fn short_card(
         return;
     }
 
-    let card_radius = CornerRadius::same(RADIUS + 4);
+    let card_radius = CornerRadius::same(RADIUS);
     widgets::row_fill_radius(ui, palette, rect, &response, false, card_radius);
 
     let thumb_rect = Rect::from_min_size(rect.min + vec2(SHORT_CARD_PAD, SHORT_CARD_PAD), thumb);

@@ -161,7 +161,7 @@ jobs:
           python3 -m unittest discover -s packaging -p 'test_*.py'
           python3 packaging/release.py check
           desktop-file-validate packaging/applications/youtfast.desktop
-          appstreamcli validate --no-net packaging/flatpak/io.github.bcosta19.YouTFast.metainfo.xml
+          appstreamcli validate --no-net packaging/flatpak/io.github.OddEinR.YouTFast.metainfo.xml
       # A released binary pinned by digest; no third-party action.
       - name: Dependency advisories and licences
         env:

@@ -13,7 +13,7 @@ if (-not [Environment]::Is64BitOperatingSystem) {
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
-$Repo = 'bcosta19/youtfast'
+$Repo = 'OddEinR/OddEinR-s-Fork-of-YouTFast'
 $Version = if ($env:YOUTFAST_VERSION) { $env:YOUTFAST_VERSION.Trim().TrimStart('v') } else { '' }
 
 if (-not $Version) {

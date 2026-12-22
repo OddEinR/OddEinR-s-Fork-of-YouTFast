@@ -309,7 +309,7 @@ fn active_pill(ui: &mut Ui, palette: &Palette, locale: Locale) {
     let (rect, _) = ui.allocate_exact_size(vec2(width, height), Sense::hover());
     ui.painter().rect_filled(
         rect,
-        CornerRadius::same((height / 2.0) as u8),
+        CornerRadius::ZERO,
         palette.accent,
     );
     Icon::Check.image(palette.on_accent, icon).paint_at(

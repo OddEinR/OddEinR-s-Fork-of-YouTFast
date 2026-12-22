@@ -5,7 +5,7 @@ pkgver=@VERSION@
 pkgrel=1
 pkgdesc='Unofficial native desktop client for YouTube built with Rust, egui and libmpv'
 arch=('x86_64')
-url='https://github.com/bcosta19/youtfast'
+url='https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast'
 license=('GPL-3.0-only')
 # makepkg's GCC LTO turns ring's C objects into bytecode Rust's linker cannot use.
 # A stripped Rust binary leaves makepkg's debug split package empty.
@@ -15,7 +15,7 @@ depends=('mpv>=0.42.0' 'yt-dlp' 'deno' 'libxkbcommon' 'libxkbcommon-x11' 'waylan
 makedepends=('cargo' 'rust>=@RUST_VERSION@' 'pkgconf')
 optdepends=('python-secretstorage: Chromium browser session import'
             'org.freedesktop.secrets: system credential store for optional accounts')
-source=("https://github.com/bcosta19/youtfast/releases/download/v${pkgver}/youtfast-v${pkgver}-source-with-dependencies.tar.gz")
+source=("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v${pkgver}/youtfast-v${pkgver}-source-with-dependencies.tar.gz")
 sha256sums=('@SHA256@')
 
 build() {
@@ -37,8 +37,8 @@ package() {
     install -Dm755 target/release/youtfast "${pkgdir}/usr/bin/youtfast"
     install -Dm644 packaging/applications/youtfast.desktop "${pkgdir}/usr/share/applications/youtfast.desktop"
     install -Dm644 packaging/icons/youtfast.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/youtfast.svg"
-    install -Dm644 packaging/flatpak/io.github.bcosta19.OER-YT.metainfo.xml "${pkgdir}/usr/share/metainfo/io.github.bcosta19.OER-YT.metainfo.xml"
-    sed -i 's/io.github.bcosta19.OER-YT.desktop/youtfast.desktop/' "${pkgdir}/usr/share/metainfo/io.github.bcosta19.OER-YT.metainfo.xml"
+    install -Dm644 packaging/flatpak/io.github.OddEinR.YouTFast.metainfo.xml "${pkgdir}/usr/share/metainfo/io.github.OddEinR.YouTFast.metainfo.xml"
+    sed -i 's/io.github.OddEinR.YouTFast.desktop/youtfast.desktop/' "${pkgdir}/usr/share/metainfo/io.github.OddEinR.YouTFast.metainfo.xml"
     install -Dm755 contrib/omarchy/youtfast-theme "${pkgdir}/usr/share/youtfast/omarchy/youtfast-theme"
     install -Dm644 LICENSE "${pkgdir}/usr/share/licenses/youtfast/LICENSE"
     install -Dm644 THIRD_PARTY_NOTICES.md "${pkgdir}/usr/share/licenses/youtfast/THIRD_PARTY_NOTICES.md"

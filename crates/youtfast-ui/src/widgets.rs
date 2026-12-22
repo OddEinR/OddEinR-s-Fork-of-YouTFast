@@ -333,7 +333,6 @@ pub fn avatar(ui: &Ui, palette: &Palette, url: Option<&str>, name: &str, rect: R
     if !ui.is_rect_visible(rect) {
         return;
     }
-    let radius = CornerRadius::same((rect.width() / 2.0).min(255.0) as u8);
     match url {
         Some(url) => youtfast_app::images::remote(ui, url)
             .fit_to_exact_size(rect.size())
@@ -341,7 +340,7 @@ pub fn avatar(ui: &Ui, palette: &Palette, url: Option<&str>, name: &str, rect: R
             .paint_at(ui, rect),
         None => {
             ui.painter()
-                .circle_filled(rect.center(), rect.width() / 2.0, palette.secondary);
+                .rect_filled(rect, CornerRadius::ZERO, palette.secondary);
             let initial: String = name
                 .trim_start_matches('@')
                 .chars()

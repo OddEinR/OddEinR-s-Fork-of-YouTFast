@@ -77,7 +77,7 @@ Section "OER-YT (required)" SecCore
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayName" "OER-YT"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayVersion" "@VERSION@"
   WriteRegStr HKCU "${UNINST_KEY}" "Publisher" "bcosta19"
-  WriteRegStr HKCU "${UNINST_KEY}" "URLInfoAbout" "https://github.com/bcosta19/youtfast"
+  WriteRegStr HKCU "${UNINST_KEY}" "URLInfoAbout" "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
   WriteRegStr HKCU "${UNINST_KEY}" "DisplayIcon" "$INSTDIR\youtfast.exe"
   WriteRegStr HKCU "${UNINST_KEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${UNINST_KEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

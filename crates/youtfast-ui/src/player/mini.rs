@@ -128,7 +128,7 @@ pub fn mini(
                     ))
                 };
                 over.painter()
-                    .circle_filled(rect.center(), 24.0, Color32::from_black_alpha(145));
+                    .rect_filled(egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(48.0)), CornerRadius::ZERO, Color32::from_black_alpha(145));
                 let (icon, hint) = if status.paused {
                     (Icon::Play, tr(locale, "Play"))
                 } else {

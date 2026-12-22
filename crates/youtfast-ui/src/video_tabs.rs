@@ -198,9 +198,7 @@ fn video_tab(
 
     let close_hover = widgets::hover_fade(ui, &close_response);
     if close_hover > 0.0 {
-        painter.circle_filled(
-            close_rect.center(),
-            10.0,
+        painter.rect_filled(egui::Rect::from_center_size(close_rect.center(), egui::Vec2::splat(20.0)), CornerRadius::ZERO,
             palette.surface_hover.gamma_multiply(close_hover),
         );
     }

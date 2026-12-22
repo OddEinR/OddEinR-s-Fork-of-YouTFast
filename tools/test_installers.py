@@ -60,10 +60,10 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 case "$url" in
-  https://api.github.com/repos/bcosta19/youtfast/releases/latest)
+  https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest)
     printf '{{"tag_name": "v0.6.2"}}\\n'
     ;;
-  https://github.com/bcosta19/youtfast/releases/download/v0.6.2/*)
+  https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.6.2/*)
     name="${{url##*/}}"
     if [ -n "$out" ]; then
       cp "{server_dir}/$name" "$out"
@@ -102,7 +102,7 @@ esac
 
         subprocess.run(["sh", str(INSTALL_SH), "--method", "native", "--yes"], env=env, capture_output=True, check=True)
         binary = home / ".local/bin/youtfast"
-        desktop = home / ".local/share/applications/io.github.bcosta19.OER-YT.desktop"
+        desktop = home / ".local/share/applications/io.github.OddEinR.YouTFast.desktop"
         icon = home / ".local/share/icons/hicolor/scalable/apps/youtfast.svg"
         self.assertTrue(binary.is_file())
         self.assertIn(f"Exec={binary} %u", desktop.read_text(encoding="utf-8"))

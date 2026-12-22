@@ -30,7 +30,7 @@ use serde::{Deserialize, Serialize};
 use youtfast_i18n::{Locale, format as trf, gettext as tr};
 
 pub const CURRENT_VERSION: &str = env!("CARGO_PKG_VERSION");
-pub const RELEASES_URL: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-OddEinR/releases";
+pub const RELEASES_URL: &str = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases";
 
 pub(super) const ERROR_CHECK: &str = "Could not check for updates. Retry later.";
 pub(super) const ERROR_DOWNLOAD: &str = "Could not download the update. Retry later.";

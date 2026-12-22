@@ -3,7 +3,7 @@
 ## Release policy
 
 Published versions and their dates are the
-[GitHub releases](https://github.com/bcosta19/youtfast/releases) and
+[GitHub releases](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases) and
 [CHANGELOG.md](CHANGELOG.md); remaining gates are tracked in
 [ROADMAP.md](ROADMAP.md). The existing 0.6.1 tag and draft are preserved.
 

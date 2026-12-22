@@ -158,7 +158,7 @@ pub fn search_field_with_submit(
     let focus_t = ui.ctx().animate_bool(id.with("focused"), focused);
     let hover = hover_fade(ui, &hover_response);
     let fill = mix(palette.surface, palette.surface_hover, hover.max(focus_t));
-    let radius = CornerRadius::same((height / 2.0) as u8);
+    let radius = CornerRadius::ZERO;
     ui.painter().rect_filled(rect, radius, fill);
     let unfocused_border = if spec.sharp_borders {
         palette.outline
@@ -234,15 +234,14 @@ pub fn search_field_with_submit(
 fn paint_search_button(ui: &Ui, palette: &Palette, response: &Response, icon: Icon, size: f32) {
     let hover = hover_fade(ui, response);
     let center = response.rect.center();
-    let radius = response.rect.width() / 2.0;
     if response.hovered() {
         ui.ctx().set_cursor_icon(CursorIcon::PointingHand);
     }
     if hover > 0.0 {
         ui.painter()
-            .circle_filled(center, radius, palette.surface_active.gamma_multiply(hover));
+            .rect_filled(response.rect, CornerRadius::ZERO, palette.surface_active.gamma_multiply(hover));
     }
-    focus_outline(ui, response, CornerRadius::same(radius as u8));
+    focus_outline(ui, response, CornerRadius::ZERO);
     icon.image(mix(palette.secondary, palette.text, hover), size)
         .paint_at(ui, Rect::from_center_size(center, vec2(size, size)));
 }

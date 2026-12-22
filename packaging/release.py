@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
 APP_ID = "io.github.oddeinr.OER-YT"   
-REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-OER-YT"
+REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
 SEMVER = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
 PUBLIC_FILES = [
     "README.md", "CHANGELOG.md", "ROADMAP.md", "CONTRIBUTING.md", "RELEASING.md",

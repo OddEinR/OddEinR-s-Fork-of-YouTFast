@@ -329,7 +329,7 @@ pub(super) fn key_pill(ui: &mut egui::Ui, palette: &theme::Palette, key: &str) {
     let (rect, _) = ui.allocate_exact_size(size, Sense::hover());
     ui.painter().rect_filled(
         rect,
-        CornerRadius::same((height / 2.0) as u8),
+        CornerRadius::ZERO,
         palette.surface,
     );
     ui.painter()

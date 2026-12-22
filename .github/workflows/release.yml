@@ -196,15 +196,15 @@ jobs:
         run: |
           mkdir packaging/flatpak/built
           tar -xzf "dist/youtfast-$RELEASE_TAG-x86_64-unknown-linux-gnu.tar.gz" -C packaging/flatpak/built --strip-components=1
-          flatpak-builder --user --install --repo=repo --default-branch=stable --bundle-sources build-dir packaging/flatpak/io.github.bcosta19.YouTFast.json
-          flatpak run io.github.bcosta19.YouTFast --version
-          flatpak run --command=sh io.github.bcosta19.YouTFast -e -c '
+          flatpak-builder --user --install --repo=repo --default-branch=stable --bundle-sources build-dir packaging/flatpak/io.github.OddEinR.YouTFast.json
+          flatpak run io.github.OddEinR.YouTFast --version
+          flatpak run --command=sh io.github.OddEinR.YouTFast -e -c '
             for notice in LICENSE.txt rusty-v8-LICENSE.txt v8-LICENSE.txt icu-LICENSE.txt node-LICENSE.txt undici-LICENSE.txt webgpu-LICENSE.txt; do
               test -s "/app/share/licenses/deno/$notice"
             done
           '
-          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo "dist/youtfast-$RELEASE_TAG-x86_64.flatpak" io.github.bcosta19.YouTFast stable
-          flatpak build-bundle --runtime repo "dist/youtfast-$RELEASE_TAG-flatpak-sources.flatpak" io.github.bcosta19.YouTFast.Sources stable
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo "dist/youtfast-$RELEASE_TAG-x86_64.flatpak" io.github.OddEinR.YouTFast stable
+          flatpak build-bundle --runtime repo "dist/youtfast-$RELEASE_TAG-flatpak-sources.flatpak" io.github.OddEinR.YouTFast.Sources stable
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: flatpak

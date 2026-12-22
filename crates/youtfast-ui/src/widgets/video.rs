@@ -42,7 +42,7 @@ fn badge(
     let galley = painter.layout_no_wrap(text, theme::semibold(12.0), Color32::WHITE);
     let size = galley.size() + vec2(10.0, 4.0);
     let rect = Rect::from_min_size(thumbnail.right_bottom() - size - vec2(6.0, 6.0), size);
-    let radius = CornerRadius::same(RADIUS_SMALL + 1);
+    let radius = CornerRadius::same(RADIUS_SMALL);
     painter.rect_filled(rect, radius, fill);
     if border {
         painter.rect_stroke(
@@ -71,7 +71,7 @@ fn members_badge(ui: &Ui, thumbnail: Rect, duration: Option<Rect>, locale: Local
     let right = duration.map_or(thumbnail.right() - 6.0, |rect| rect.left() - 6.0);
     if left + size.x <= right {
         let rect = Rect::from_min_size(pos2(left, thumbnail.bottom() - size.y - 6.0), size);
-        let radius = CornerRadius::same(RADIUS_SMALL + 1);
+        let radius = CornerRadius::same(RADIUS_SMALL);
         painter.rect_filled(rect, radius, Color32::from_black_alpha(210));
         painter.rect_stroke(
             rect,

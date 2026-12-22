@@ -35,7 +35,7 @@ pub fn playlist_row(
         rect,
         &response,
         selected,
-        CornerRadius::same(RADIUS + 4),
+        CornerRadius::same(RADIUS),
     );
     let thumb_rect = Rect::from_min_size(rect.min + vec2(pad, pad), size);
     let radius = CornerRadius::same(RADIUS);
@@ -109,7 +109,7 @@ pub fn playlist_card(
         return response;
     }
 
-    let card_radius = CornerRadius::same(RADIUS + 4);
+    let card_radius = CornerRadius::same(RADIUS);
     ui.painter().rect_filled(rect, card_radius, palette.panel);
     row_fill_radius(ui, palette, rect, &response, selected, card_radius);
     let hover = hover_fade(ui, &response);
@@ -127,8 +127,8 @@ pub fn playlist_card(
 
     // Subtle stacked tabs above the cover thumbnail to distinguish playlists from single videos.
     let stack_radius = CornerRadius {
-        nw: 4,
-        ne: 4,
+        nw: 0,
+        ne: 0,
         sw: 0,
         se: 0,
     };

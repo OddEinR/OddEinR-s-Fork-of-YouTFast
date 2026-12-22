@@ -165,6 +165,18 @@ pub(super) fn recommendation_controls(ui: &mut Ui, state: &State, actions: &mut 
 
             // Header bar: accent pip, title, optional compact summary when collapsed,
             // plus Reset to defaults (when open) and chevron toggle on the right.
+            let header_rect = egui::Rect::from_min_size(
+                ui.cursor().min - vec2(16.0, 12.0),
+                vec2(ui.available_width() + 32.0, 56.0),
+            );
+            let header = ui.interact(header_rect, panel_id.with("header"), egui::Sense::click());
+            if header.hovered() {
+                ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+            }
+            if header.clicked() {
+                panel.open = !panel.open;
+            }
+
             ui.horizontal(|ui| {
                 let header_title = tr(locale, "Local recommendation settings");
                 let toggle_resp = recommendation_header_toggle(
@@ -182,10 +194,13 @@ pub(super) fn recommendation_controls(ui: &mut Ui, state: &State, actions: &mut 
                     let summary = recommendation_summary(locale, saved);
                     if !summary.is_empty() {
                         ui.add_space(4.0);
-                        ui.label(
-                            RichText::new(summary)
+                        ui.add(
+                            egui::Label::new(
+                                RichText::new(summary)
                                 .font(theme::regular(12.5))
                                 .color(palette.secondary),
+                            )
+                            .selectable(false),
                         );
                     }
                 }
@@ -201,7 +216,7 @@ pub(super) fn recommendation_controls(ui: &mut Ui, state: &State, actions: &mut 
                     }
                     if panel.open {
                         let can_reset = has_active_filters || text_dirty;
-                        if ui
+                        let reset = ui
                             .add_enabled_ui(can_reset, |ui| {
                                 widgets::button(
                                     ui,
@@ -210,9 +225,15 @@ pub(super) fn recommendation_controls(ui: &mut Ui, state: &State, actions: &mut 
                                     widgets::ButtonStyle::Normal,
                                 )
                             })
-                            .inner
-                            .clicked()
-                        {
+                            .inner;
+                        if !can_reset {
+                            ui.interact(
+                                reset.rect,
+                                panel_id.with("reset guard"),
+                                egui::Sense::click(),
+                            );
+                        }
+                        if reset.clicked() {
                             interests_draft.clear();
                             muted_draft.clear();
                             actions.push(Action::SetRecommendations(defaults.clone()));
@@ -359,6 +380,17 @@ pub(super) fn recommendation_controls(ui: &mut Ui, state: &State, actions: &mut 
                 let has_custom_text =
                     !saved.interests.trim().is_empty() || !saved.muted.trim().is_empty();
                 let custom_open = *panel.custom_open.get_or_insert(has_custom_text);
+                let row_rect = egui::Rect::from_min_size(
+                    ui.cursor().min - vec2(16.0, 10.0),
+                    vec2(ui.available_width() + 32.0, 44.0),
+                );
+                let row = ui.interact(row_rect, panel_id.with("custom row"), egui::Sense::click());
+                if ui.is_enabled() && row.hovered() {
+                    ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
+                }
+                if row.clicked() {
+                    panel.custom_open = Some(!custom_open);
+                }
                 if recommendation_subtoggle(
                     ui,
                     palette,

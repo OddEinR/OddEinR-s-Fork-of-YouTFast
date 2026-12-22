@@ -155,7 +155,7 @@ pub(super) fn rating_pill(
     let dislike = ui
         .interact(dislike_rect, ui.id().with("dislike"), sense)
         .on_hover_cursor(cursor);
-    let radius = (height / 2.0) as u8;
+    let radius = 0;
     let painter = ui.painter();
     painter.rect_filled(rect, CornerRadius::same(radius), palette.surface);
     let half = |response: &Response, on: bool, corners: CornerRadius| {

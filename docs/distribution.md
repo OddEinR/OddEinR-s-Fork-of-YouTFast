@@ -73,7 +73,7 @@ system or sandboxed installs never drop a duplicate binary into `~/.local/bin`.
 
 A bundle is not a Flathub listing or automatic-update channel. A repository is
 the preferred Flatpak distribution channel for updates; see [single-file bundles](https://docs.flatpak.org/en/latest/single-file-bundles.html).
-The bundle manifest (`packaging/flatpak/io.github.bcosta19.OER-YT.json`) installs
+The bundle manifest (`packaging/flatpak/io.github.OddEinR.YouTFast.json`) installs
 a prebuilt OER-YT binary, while `packaging/channels.py` renders the corresponding
 Flathub source-build manifest into `channels.tar.gz`. Flathub submission still needs
 metadata/screenshots, lint, runtime tests and submission review. Follow

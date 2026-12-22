@@ -28,7 +28,7 @@ def render_flathub(version: str, source_sha256: str, root: Path = ROOT, source_u
         },
     }
     url = source_url or (
-        f"https://github.com/bcosta19/youtfast/releases/download/v{version}/"
+        f"https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{version}/"
         f"youtfast-v{version}-source-with-dependencies.tar.gz"
     )
     for module in manifest["modules"]:
@@ -56,7 +56,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
     if len(windows_sha256) != 64:
         raise ValueError("Windows installer SHA-256 must be 64 hex characters")
     url = installer_url or (
-        f"https://github.com/bcosta19/youtfast/releases/download/v{version}/"
+        f"https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v{version}/"
         f"youtfast-v{version}-x86_64-windows-setup.exe"
     )
     upper_sha = windows_sha256.upper()
@@ -96,11 +96,11 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
         "PackageLocale: en-US\n"
         "Publisher: bcosta19\n"
         "PublisherUrl: https://github.com/bcosta19\n"
-        "PublisherSupportUrl: https://github.com/bcosta19/youtfast/issues\n"
+        "PublisherSupportUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues\n"
         "PackageName: OER-YT\n"
-        "PackageUrl: https://github.com/bcosta19/youtfast\n"
+        "PackageUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast\n"
         "License: GPL-3.0-only\n"
-        f"LicenseUrl: https://github.com/bcosta19/youtfast/blob/v{version}/LICENSE\n"
+        f"LicenseUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/blob/v{version}/LICENSE\n"
         "ShortDescription: Unofficial native desktop client for YouTube built with Rust, egui, and libmpv\n"
         "Description: OER-YT is an independent, unofficial desktop client for YouTube built with Rust, egui, and libmpv with local library persistence and privacy guards. Not affiliated with YouTube or Google.\n"
         "Moniker: youtfast\n"
@@ -110,7 +110,7 @@ def render_winget(version: str, windows_sha256: str, installer_url: str | None =
         "  - player\n"
         "  - mpv\n"
         "  - rust\n"
-        f"ReleaseNotesUrl: https://github.com/bcosta19/youtfast/releases/tag/v{version}\n"
+        f"ReleaseNotesUrl: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v{version}\n"
         "ManifestType: defaultLocale\n"
         "ManifestVersion: 1.6.0\n"
     )
@@ -125,7 +125,7 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
     if len(macos_sha256) != 64:
         raise ValueError("macOS archive SHA-256 must be 64 hex characters")
     url = archive_url or (
-        "https://github.com/bcosta19/youtfast/releases/download/"
+        "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/"
         "v#{version}/youtfast-v#{version}-aarch64-apple-darwin.zip"
     )
     return (
@@ -136,7 +136,7 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
         f'  url "{url}"\n'
         '  name "OER-YT"\n'
         '  desc "Unofficial native desktop client for YouTube built with Rust, egui, and libmpv"\n'
-        '  homepage "https://github.com/bcosta19/youtfast"\n'
+        '  homepage "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"\n'
         "\n"
         "  depends_on arch: :arm64\n"
         "  depends_on macos: :sequoia\n"

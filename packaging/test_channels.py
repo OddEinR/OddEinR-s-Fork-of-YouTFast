@@ -31,7 +31,7 @@ class ChannelsTests(unittest.TestCase):
             [
                 {
                     "type": "archive",
-                    "url": "https://github.com/bcosta19/youtfast/releases/download/v0.2.0/youtfast-v0.2.0-source-with-dependencies.tar.gz",
+                    "url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.2.0/youtfast-v0.2.0-source-with-dependencies.tar.gz",
                     "sha256": digest,
                 }
             ],

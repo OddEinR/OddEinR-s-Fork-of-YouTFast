@@ -121,8 +121,8 @@ CHANGELOG = """# Changelog
 
 - First.
 
-[Unreleased]: https://github.com/bcosta19/youtfast/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/bcosta19/youtfast/releases/tag/v0.1.0
+[Unreleased]: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v0.1.0
 """
 
 NOTES = """# OER-YT 0.1.0
@@ -141,7 +141,7 @@ First.
 
 - Young.
 
-[Changes since 0.0.9](https://github.com/bcosta19/youtfast/compare/v0.0.9...v0.1.0)
+[Changes since 0.0.9](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/compare/v0.0.9...v0.1.0)
 """
 
 
@@ -175,8 +175,8 @@ class PrepareTests(unittest.TestCase):
         changelog = (root / "CHANGELOG.md").read_text()
         release.validate_changelog(changelog, "0.2.0", "2026-11-01", require_date=True)
         self.assertIn("## [Unreleased]\n\n## [0.2.0] - 2026-11-01\n\n### Fixed\n\n- Fixed playback.\n\n## [0.1.0]", changelog)
-        self.assertIn("[Unreleased]: https://github.com/bcosta19/youtfast/compare/v0.2.0...HEAD\n"
-                      "[0.2.0]: https://github.com/bcosta19/youtfast/compare/v0.1.0...v0.2.0\n", changelog)
+        self.assertIn("[Unreleased]: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/compare/v0.2.0...HEAD\n"
+                      "[0.2.0]: https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/compare/v0.1.0...v0.2.0\n", changelog)
         notes = (root / "packaging/release-notes/v0.2.0.md").read_text()
         self.assertIn("## Included\n\n- Fixed playback.\n\n## Not included\n\n- Signing.", notes)
         self.assertIn("compare/v0.1.0...v0.2.0", notes)

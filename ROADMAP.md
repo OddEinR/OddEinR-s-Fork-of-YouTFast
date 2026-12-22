@@ -6,7 +6,7 @@ describe exactly what each version includes and excludes.
 
 ## Open release gates
 
-Published versions are the [GitHub releases](https://github.com/bcosta19/youtfast/releases);
+Published versions are the [GitHub releases](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases);
 the 0.6.1 tag/draft is preserved. Before publishing a version or promoting one to latest:
 
 - Validate the exact candidate with the hosted Release dry run, inspect every

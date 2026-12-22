@@ -271,6 +271,14 @@ pub(super) fn buttons(
             })
             .inner;
         remember_control_focus(&response);
+        // volume-knob
+        let r = response.rect.height() / 2.5;
+        let x = egui::lerp(
+            response.rect.left() + r..=response.rect.right() - r,
+            (volume / 100.0) as f32,
+        );
+        ui.painter()
+            .circle_filled(pos2(x, response.rect.center().y), r + 1.0, Color32::WHITE);
         if mode != Mode::Fullscreen && response.hovered() {
             wheel_volume(ui, status, actions);
         }
@@ -604,7 +612,7 @@ pub(super) fn seek_bar(
     }
     let active_t = ui.ctx().animate_bool(response.id.with("active"), active);
     let thickness = 3.0 + 2.5 * active_t;
-    let radius = CornerRadius::same((thickness / 2.0).ceil() as u8);
+    let radius = CornerRadius::ZERO;
     let track = Rect::from_center_size(rect.center(), vec2(rect.width(), thickness));
     let x_at = |seconds: f64| {
         let fraction = if duration > 0.0 {

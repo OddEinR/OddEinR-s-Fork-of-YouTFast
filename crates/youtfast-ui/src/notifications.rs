@@ -230,11 +230,8 @@ fn empty_state_card(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
         let circle_size = 56.0;
         let (rect, _) = ui.allocate_exact_size(vec2(circle_size, circle_size), Sense::hover());
         ui.painter()
-            .circle_filled(rect.center(), circle_size / 2.0, palette.surface);
-        ui.painter().circle_stroke(
-            rect.center(),
-            circle_size / 2.0,
-            Stroke::new(1.0, palette.outline),
+            .rect_filled(rect, CornerRadius::ZERO, palette.surface);
+        ui.painter().rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.0, palette.outline), egui::StrokeKind::Inside,
         );
         Icon::Bell
             .image(palette.dim, 26.0)
@@ -282,11 +279,8 @@ fn alerts_off_card(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
         let circle_size = 56.0;
         let (rect, _) = ui.allocate_exact_size(vec2(circle_size, circle_size), Sense::hover());
         ui.painter()
-            .circle_filled(rect.center(), circle_size / 2.0, palette.surface);
-        ui.painter().circle_stroke(
-            rect.center(),
-            circle_size / 2.0,
-            Stroke::new(1.0, palette.outline),
+            .rect_filled(rect, CornerRadius::ZERO, palette.surface);
+        ui.painter().rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.0, palette.outline), egui::StrokeKind::Inside,
         );
         Icon::Alert
             .image(palette.warning, 26.0)

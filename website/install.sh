@@ -7,8 +7,8 @@
 
 set -eu
 
-REPO="bcosta19/youtfast"
-APP_ID="io.github.bcosta19.OER-YT"
+REPO="OddEinR/OddEinR-s-Fork-of-YouTFast"
+APP_ID="io.github.OddEinR.YouTFast"
 FLATHUB_REPO_URL="https://dl.flathub.org/repo/flathub.flatpakrepo"
 
 METHOD="auto"

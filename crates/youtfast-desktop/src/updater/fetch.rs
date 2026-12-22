@@ -13,7 +13,7 @@ use super::{
     ReleaseInfo, Version,
 };
 
-const LATEST_RELEASE_API: &str = "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-OER-YT/releases/latest";
+const LATEST_RELEASE_API: &str = "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest";
 
 const MAX_API_BYTES: usize = 256 * 1024;
 pub(super) const MAX_CHECKSUMS_BYTES: usize = 64 * 1024;
@@ -391,24 +391,24 @@ mod tests {
         let json = r####"{
             "tag_name": "v0.3.0",
             "draft": false,
-            "html_url": "https://github.com/bcosta19/youtfast/releases/tag/v0.3.0",
+            "html_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v0.3.0",
             "body": "### Added\n- Automatic minor and patch updates with changelog display.\n\n### Fixed\n- Faster startup.",
             "assets": [
                 {
                     "name": "youtfast-v0.3.0-x86_64-unknown-linux-gnu.tar.gz",
-                    "browser_download_url": "https://github.com/bcosta19/youtfast/releases/download/v0.3.0/youtfast-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/youtfast-v0.3.0-x86_64-unknown-linux-gnu.tar.gz"
                 },
                 {
                     "name": "youtfast-0.3.0-1-x86_64.pkg.tar.zst",
-                    "browser_download_url": "https://github.com/bcosta19/youtfast/releases/download/v0.3.0/youtfast-0.3.0-1-x86_64.pkg.tar.zst"
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/youtfast-0.3.0-1-x86_64.pkg.tar.zst"
                 },
                 {
                     "name": "youtfast-v0.3.0-x86_64-windows-setup.exe",
-                    "browser_download_url": "https://github.com/bcosta19/youtfast/releases/download/v0.3.0/youtfast-v0.3.0-x86_64-windows-setup.exe"
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/youtfast-v0.3.0-x86_64-windows-setup.exe"
                 },
                 {
                     "name": "checksums.txt",
-                    "browser_download_url": "https://github.com/bcosta19/youtfast/releases/download/v0.3.0/checksums.txt"
+                    "browser_download_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.3.0/checksums.txt"
                 }
             ]
         }"####;
@@ -493,7 +493,7 @@ mod tests {
     #[test]
     fn allowed_urls_accept_github_cdn_and_reject_untrusted_hosts() {
         assert!(allowed_release_url(
-            "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-OER-YT/releases/latest"
+            "https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest"
         ));
         assert!(allowed_release_url(
             "https://objects.githubusercontent.com/github-production-release-asset/1"
@@ -502,7 +502,7 @@ mod tests {
             "https://release-assets.githubusercontent.com/github-production-release-asset/1"
         ));
         assert!(!allowed_release_url(
-            "http://github.com/bcosta19/youtfast/releases"
+            "http://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases"
         ));
         assert!(!allowed_release_url("https://evil.example/payload.tar.gz"));
     }
@@ -604,7 +604,7 @@ mod tests {
             "tag_name": "v0.3.0",
             "draft": false,
             "prerelease": true,
-            "html_url": "https://github.com/bcosta19/youtfast/releases/tag/v0.3.0",
+            "html_url": "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v0.3.0",
             "body": "### Added\n- RC build",
             "assets": []
         }"####;

@@ -350,11 +350,8 @@ pub(super) fn search_submit_button(
         press,
     );
     let painter = ui.painter();
-    painter.circle_filled(rect.center(), 18.0, fill);
-    painter.circle_stroke(
-        rect.center(),
-        18.0,
-        Stroke::new(1.0, palette.outline.gamma_multiply(0.75)),
+    painter.rect_filled(rect, CornerRadius::ZERO, fill);
+    painter.rect_stroke(rect, CornerRadius::ZERO, Stroke::new(1.0, palette.outline.gamma_multiply(0.75)), egui::StrokeKind::Inside
     );
     widgets::focus_outline(ui, &response, CornerRadius::same(0));
     Icon::Search
@@ -432,7 +429,7 @@ pub(super) fn suggestions(
                             };
                             ui.painter().rect_filled(
                                 rect,
-                                CornerRadius::same(theme::RADIUS_SMALL + 2),
+                                CornerRadius::same(theme::RADIUS_SMALL),
                                 fill,
                             );
                         }

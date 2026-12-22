@@ -276,7 +276,7 @@ fn tab_bar(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     pos2(rect.left(), rect.bottom() - 2.0),
                     rect.right_bottom(),
                 );
-                ui.painter().rect_filled(underline, 1.0, palette.text);
+                ui.painter().rect_filled(underline, 0.0, palette.text);
             }
             widgets::focus_outline(ui, &response, egui::CornerRadius::same(0));
             if response.clicked() {

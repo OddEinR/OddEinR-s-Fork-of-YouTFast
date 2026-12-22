@@ -11,7 +11,7 @@ Macs with Apple Silicon on macOS 15 or newer. There is no phone version,
 no ARM Linux/Windows build and no Intel Mac build.
 
 Every file comes from the
-[latest GitHub release](https://github.com/bcosta19/youtfast/releases/latest).
+[latest GitHub release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 Flathub and the AUR are not used at this time (use the Flatpak bundle or Arch
 package directly instead). On macOS, a personal Homebrew tap is available at
 `bcosta19/homebrew-tap`; Winget (`microsoft/winget-pkgs`) has prepared
@@ -71,9 +71,9 @@ You need: Flatpak installed. Many distributions ship it; otherwise follow
 2. Download the bundle and check it:
 
    ```sh
-   V=$(curl -fsSL https://api.github.com/repos/bcosta19/youtfast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
+   V=$(curl -fsSL https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
    echo "Installing OER-YT $V"
-   base=https://github.com/bcosta19/youtfast/releases/download/v$V
+   base=https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v$V
    curl -LO "$base/youtfast-v$V-x86_64.flatpak" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
    ```
@@ -88,11 +88,11 @@ You need: Flatpak installed. Many distributions ship it; otherwise follow
    ```
 
 4. Open **OER-YT** from your application menu, or run
-   `flatpak run io.github.bcosta19.OER-YT`.
+   `flatpak run io.github.OddEinR.YouTFast`.
 
 **Update:** repeat steps 2 and 3 (or run `install.sh --method flatpak` from
 **Settings → About**). The sandboxed bundle has no automatic update channel.
-**Remove:** `flatpak uninstall --user io.github.bcosta19.OER-YT`.
+**Remove:** `flatpak uninstall --user io.github.OddEinR.YouTFast`.
 
 The Flatpak cannot read your browser's profile. To sign in, choose a
 cookies.txt file in the app, or stay signed out.
@@ -105,8 +105,8 @@ You need: an Arch-based system with `sudo`.
 2. Download the package and check it:
 
    ```sh
-   V=$(curl -fsSL https://api.github.com/repos/bcosta19/youtfast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
-   base=https://github.com/bcosta19/youtfast/releases/download/v$V
+   V=$(curl -fsSL https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
+   base=https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v$V
    curl -LO "$base/youtfast-$V-1-x86_64.pkg.tar.zst" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
    ```
@@ -194,8 +194,8 @@ first.
 1. Download the archive and check it:
 
    ```sh
-   V=$(curl -fsSL https://api.github.com/repos/bcosta19/youtfast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
-   base=https://github.com/bcosta19/youtfast/releases/download/v$V
+   V=$(curl -fsSL https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
+   base=https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v$V
    curl -LO "$base/youtfast-v$V-x86_64-unknown-linux-gnu.tar.gz" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
    ```
@@ -235,7 +235,7 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
 ### Option A: Windows installer (.exe) — recommended
 
 1. Download `youtfast-v<version>-x86_64-windows-setup.exe` from the
-   [latest release](https://github.com/bcosta19/youtfast/releases/latest), or
+   [latest release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest), or
    run the verified one-command PowerShell installer:
 
    ```powershell
@@ -266,7 +266,7 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
    them. Check in a new terminal: `yt-dlp --version` and `deno --version`
    both print a version.
 2. Download `youtfast-v<version>-x86_64-pc-windows-gnu.zip` from the
-   [latest release](https://github.com/bcosta19/youtfast/releases/latest).
+   [latest release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 3. Optional, to check the download: in the Downloads folder run
    `Get-FileHash .\youtfast-v*-x86_64-pc-windows-gnu.zip` and compare the
    `Hash` with the line for that file in the release's `checksums.txt`
@@ -313,7 +313,7 @@ with `brew upgrade --cask youtfast`, or in-app **Settings → About**.
    ```
 
 2. Download `youtfast-v<version>-aarch64-apple-darwin.zip` from the
-   [latest release](https://github.com/bcosta19/youtfast/releases/latest).
+   [latest release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 3. Optional, to check the download: in Terminal, run
    `shasum -a 256 ~/Downloads/youtfast-v*-aarch64-apple-darwin.zip` and
    compare the result with the line for that file in the release's
@@ -338,7 +338,7 @@ well for a clean removal:
 | Installed with | Library | Settings |
 |---|---|---|
 | Arch package or native archive | `~/.local/share/youtfast` | `~/.config/youtfast` |
-| Flatpak | `~/.var/app/io.github.bcosta19.OER-YT` | (same folder) |
+| Flatpak | `~/.var/app/io.github.OddEinR.YouTFast` | (same folder) |
 | Windows | `%APPDATA%\youtfast\data` | `%APPDATA%\youtfast\config` |
 | macOS | `~/Library/Application Support/youtfast` | (same folder) |
 
@@ -360,7 +360,7 @@ folders: sign out in the app before removing it.
 | Windows: "Windows protected your PC" | Choose **More info**, then **Run anyway** (see [Windows](#windows), step 5). |
 | macOS: "OER-YT cannot be opened" | Use **Open Anyway** in Privacy & Security (see [macOS](#macos), step 5). |
 
-Still stuck? [Open an issue](https://github.com/bcosta19/youtfast/issues) with
+Still stuck? [Open an issue](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/issues) with
 your system, how you installed OER-YT and what happened. Portuguese is
 welcome.
 

@@ -692,7 +692,7 @@ fn loading_placeholders(ui: &mut Ui, state: &State) -> Vec<egui::Rect> {
             );
             if channels {
                 ui.painter()
-                    .circle_filled(thumb.center(), 24.0, state.palette.surface);
+                    .rect_filled(egui::Rect::from_center_size(thumb.center(), egui::Vec2::splat(48.0)), CornerRadius::ZERO, state.palette.surface);
             } else {
                 placeholder(ui, state, thumb);
             }

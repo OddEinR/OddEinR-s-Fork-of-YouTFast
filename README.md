@@ -1,3 +1,5 @@
+Fork of [YouTFast](https://github.com/bcosta19/youtfast) by bcosta19, modified by OddEinR. GPL-3.0-only.
+
 <p align="center">
   <img src="packaging/icons/oddeinr-brand.png" width="96" height="96" alt="OER-YT icon">
 </p>

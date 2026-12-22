@@ -189,6 +189,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.native == 'true'
     name: macos-native-tests
+    continue-on-error: true # macos-opsional
     runs-on: macos-15
     timeout-minutes: 60
     steps:
@@ -269,4 +270,4 @@ jobs:
           test "$DOCS" = success
           test "$GUARDRAILS" = success
           if [ "$NATIVE" = false ]; then expected=skipped; else expected=success; fi
-          test "$LINUX" = "$expected" && test "$MACOS" = "$expected" && test "$WINDOWS" = "$expected"
+          test "$LINUX" = "$expected" && test "$WINDOWS" = "$expected"

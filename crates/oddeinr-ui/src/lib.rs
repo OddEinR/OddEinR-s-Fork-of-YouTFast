@@ -102,9 +102,9 @@ pub fn show(
     }
     top_bar(ui, state, actions);
     youtube_pause::show(ui, state);
-    let music = music::active(ui.ctx(), state.view);
+    let music = music::active(ui.ctx());
     if music {
-        music::show(ui, state.settings.language);
+        music::show(ui, state, actions);
     } else {
         video_tabs::show(ui, state, actions);
         if !(state.view == View::Watch && state.settings.theater) {
@@ -157,6 +157,7 @@ pub fn show(
     }
     cast::show(ui.ctx(), state, actions);
     downloads::modals(ui.ctx(), state, actions);
+    music::leave_on_navigation(ui.ctx(), state, actions);
 }
 
 #[cfg(test)]

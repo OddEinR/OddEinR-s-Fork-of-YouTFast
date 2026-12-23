@@ -42,7 +42,7 @@ pub(super) fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Ac
                     }
                     if wide {
                         let brand = brand_mark(ui, &palette);
-                        super::music::menu(&brand, state.view, actions);
+                        super::music::menu(&brand, state, actions);
                     }
                     ui.add_enabled_ui(state.can_go_back, |ui| {
                         if widgets::icon_button(
@@ -203,6 +203,14 @@ pub(super) fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Ac
                     .layout(Layout::left_to_right(Align::Center)),
                 |ui| {
                     let submit_label = tr(locale, "Search (Enter)");
+                    // In Music the field searches songs, with its own text.
+                    let music = crate::music::active(ui.ctx());
+                    let mut music_query = crate::music::query(ui.ctx());
+                    let (query, hint) = if music {
+                        (&mut music_query, tr(locale, "Search songs"))
+                    } else {
+                        (&mut state.query, tr(locale, "Search or paste a link"))
+                    };
                     let mut search = widgets::SearchField::new(command_line_id(), width);
                     if !spec.show_search_submit_button {
                         search = search.submit_icon(submit_label.as_ref());
@@ -210,11 +218,20 @@ pub(super) fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Ac
                     let (field, clicked_submit) = widgets::search_field_with_submit(
                         ui,
                         &palette,
-                        &mut state.query,
-                        tr(locale, "Search or paste a link").as_ref(),
+                        query,
+                        hint.as_ref(),
                         locale,
                         search,
                     );
+                    if music {
+                        crate::music::set_query(ui.ctx(), music_query);
+                        if clicked_submit
+                            || field.lost_focus() && ui.input(|i| i.key_pressed(Key::Enter))
+                        {
+                            crate::music::submit(ui.ctx());
+                        }
+                        return;
+                    }
                     if field.changed() {
                         state.suggestions.clear();
                         state.suggestion_cursor = None;
@@ -246,7 +263,11 @@ pub(super) fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Ac
                         if search_submit_button(ui, &palette, tr(locale, "Search (Enter)").as_ref())
                             .clicked()
                         {
-                            actions.push(Action::Search(state.query.clone()));
+                            if crate::music::active(ui.ctx()) {
+                                crate::music::submit(ui.ctx());
+                            } else {
+                                actions.push(Action::Search(state.query.clone()));
+                            }
                         }
                     },
                 );

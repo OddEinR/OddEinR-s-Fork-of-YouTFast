@@ -81,7 +81,7 @@ impl State {
 
     /// Keep an active countdown in sync with the queue and current sources.
     /// Changes to the choice do not restart the countdown.
-    pub(crate) fn refresh_autoplay(&mut self) {
+    pub fn refresh_autoplay(&mut self) {
         let Some((_, deadline)) = self.autoplay.take() else {
             return;
         };

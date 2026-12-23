@@ -20,13 +20,6 @@ The YT-Music part is a fork of [Aeri](https://github.com/grapedjuice/ytm-rs) by 
   <a href="CHANGELOG.md">Changelog</a> ·
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
-<p align="center">
-  <strong>English</strong> ·
-  <a href="docs/i18n/es/README.md">Español</a> ·
-  <a href="docs/i18n/fr/README.md">Français</a> ·
-  <a href="docs/i18n/de/README.md">Deutsch</a> ·
-  <a href="docs/i18n/it/README.md">Italiano</a>
-</p>
 
 Watch, search and keep your YouTube library in a native desktop app instead of
 a browser tab. It uses a fraction of the memory and CPU of the website in an
@@ -52,19 +45,16 @@ Studio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).*
 
 ## Quick install
 
-Linux (x86_64): the Flatpak bundle, or the pacman package on Arch-based systems:
+Linux (x86_64), Flatpak bundle (use `--method arch` for the pacman package):
 
 ```sh
+curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh -s -- --method flatpak
 ```
 
 Windows 10/11, in PowerShell:
 
 ```powershell
-```
-
-macOS 15+ on Apple Silicon, with Homebrew:
-
-```sh
+irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex
 ```
 
 Each one checks the download's SHA-256. The setup `.exe`, ZIP archives and
@@ -114,7 +104,7 @@ Numbers from other machines are welcome.
 ## Installation
 
 **[Step-by-step install guide](docs/install.md)**, for each system:
-Flatpak, Arch, Ubuntu/Debian, Fedora, Windows and macOS, with updating and
+Flatpak, Arch, Ubuntu/Debian, Fedora, Windows and macOS, with updating and removal.
 
 Published versions are listed on GitHub Releases. A version bump in the
 repository does not mean its packages have been published.

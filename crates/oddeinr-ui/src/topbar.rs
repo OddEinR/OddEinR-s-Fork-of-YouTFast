@@ -274,7 +274,7 @@ pub(super) fn brand_mark(
     let pad_x = 4.0;
     let total = vec2(pad_x * 2.0 + badge_d + gap + galley.size().x, 32.0);
     let (rect, response) = ui.allocate_exact_size(total, Sense::click());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, "OddEinR"));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, "OddEinR"));
     if response.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
@@ -316,7 +316,7 @@ pub(super) fn search_submit_button(
     hint: &str,
 ) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(vec2(36.0, 36.0), Sense::click());
-    response.widget_info(|| egui::WidgetInfo::labeled(egui::WidgetType::Button, true, hint));
+    response.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, hint));
     if response.hovered() {
         ui.ctx().set_cursor_icon(egui::CursorIcon::PointingHand);
     }
@@ -354,7 +354,7 @@ pub(super) fn suggestions(
     field_rect: egui::Rect,
     actions: &mut Vec<Action>,
 ) {
-    let id = egui::Id::new("search-suggestions");
+    let id = egui::Id::unique("search-suggestions");
     // A click on a row takes the focus from the field first; the list stays
     // for that frame while the pointer is over it.
     let hovered_last = ui

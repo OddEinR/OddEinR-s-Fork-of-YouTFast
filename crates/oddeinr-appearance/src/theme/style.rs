@@ -618,7 +618,7 @@ pub struct StyleSpec {
 }
 
 fn style_id() -> egui::Id {
-    egui::Id::new("oddeinr-interface-style")
+    egui::Id::unique("oddeinr-interface-style")
 }
 
 /// The active [`InterfaceStyle`] stored on `ctx`, defaulting to [`InterfaceStyle::default`].

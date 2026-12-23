@@ -2,7 +2,7 @@
 
 /// The OddEinR logo as a texture, decoded once and kept in the context.
 pub fn brand_texture(ctx: &egui::Context) -> Option<egui::TextureHandle> {
-    let id = egui::Id::new("oddeinr-brand-texture");
+    let id = egui::Id::unique("oddeinr-brand-texture");
     if let Some(texture) = ctx.data(|data| data.get_temp::<egui::TextureHandle>(id)) {
         return Some(texture);
     }

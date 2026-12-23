@@ -283,59 +283,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  macos:
-    needs: validate
-    runs-on: macos-15
-    timeout-minutes: 90
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-      - name: Install pinned compiler and native packaging tools
-        run: |
-          toolchain=$(python3 -c 'import tomllib; print(tomllib.load(open("rust-toolchain.toml", "rb"))["toolchain"]["channel"])')
-          rustup toolchain install "$toolchain" --profile minimal
-          # Hosted images can retain formula metadata or older transitive kegs before mpv installs.
-          brew update
-          echo "HOMEBREW_NO_AUTO_UPDATE=1" >> "$GITHUB_ENV"
-          HOMEBREW_NO_AUTO_UPDATE=1 brew install mpv dylibbundler
-          HOMEBREW_NO_AUTO_UPDATE=1 python3 - <<'PY'
-          import subprocess
-          deps = {"mpv", "dylibbundler", *subprocess.check_output(["brew", "deps", "mpv"], text=True).split()}
-          outdated = set(subprocess.check_output(["brew", "outdated", "--formula", "--quiet"], text=True).split())
-          upgrade = sorted(deps & outdated)
-          if upgrade:
-              print("Upgrading outdated mpv dependencies:", ", ".join(upgrade))
-              subprocess.run(["brew", "upgrade", *upgrade], check=True)
-          still = deps & set(subprocess.check_output(["brew", "outdated", "--formula", "--quiet"], text=True).split())
-          if still:
-              raise SystemExit(f"mpv dependencies remain outdated: {sorted(still)}")
-          PY
-          echo "LIBRARY_PATH=$(brew --prefix)/lib" >> "$GITHUB_ENV"
-      - name: Build and bundle application with libmpv
-        run: |
-          cargo build --release --locked
-          python3 packaging/bundle.py macos --binary target/release/oddeinr
-      - name: Extract and smoke test packaged application
-        run: |
-          mkdir -p "$RUNNER_TEMP/oddeinr-macos-smoke"
-          ditto -x -k "dist/oddeinr-$RELEASE_TAG-aarch64-apple-darwin.zip" "$RUNNER_TEMP/oddeinr-macos-smoke"
-          app="$RUNNER_TEMP/oddeinr-macos-smoke/oddeinr-$RELEASE_TAG-aarch64-apple-darwin/oddeinr.app"
-          codesign --verify --deep --strict "$app"
-          test -s "$app/Contents/Resources/licenses/glib/COPYING"
-          test -s "$app/Contents/Resources/licenses/libunibreak/LICENCE"
-          test "$("$app/Contents/MacOS/oddeinr" --version)" = "oddeinr ${RELEASE_TAG#v}"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        with:
-          name: macos
-          path: |
-            dist/*-aarch64-apple-darwin.zip
-            dist/*-macos-native-sources.tar.gz
-          if-no-files-found: error
-          retention-days: 7
-
   assemble:
-    needs: [checks, linux, source, arch, flatpak, windows, macos]
+    needs: [checks, linux, source, arch, flatpak, windows]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -357,9 +306,7 @@ jobs:
           test -s "dist/oddeinr-${RELEASE_TAG#v}-1-x86_64.pkg.tar.zst"
           test -s "dist/oddeinr-$RELEASE_TAG-x86_64-pc-windows-gnu.zip"
           test -s "dist/oddeinr-$RELEASE_TAG-x86_64-windows-setup.exe"
-          test -s "dist/oddeinr-$RELEASE_TAG-aarch64-apple-darwin.zip"
           test -s "dist/oddeinr-$RELEASE_TAG-windows-native-sources.tar.gz"
-          test -s "dist/oddeinr-$RELEASE_TAG-macos-native-sources.tar.gz"
           python3 packaging/channels.py dist
           test -s "dist/oddeinr-$RELEASE_TAG-channels.tar.gz"
           rm -rf dist/channels

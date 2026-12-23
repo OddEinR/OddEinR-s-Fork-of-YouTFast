@@ -283,7 +283,6 @@ def publication_notes(checksums, root=ROOT):
         "`curl -fsSL https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.sh | sh`\n"
         "- **Windows** (PowerShell): `irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex`, "
         "or the `x86_64-windows-setup.exe` below\n"
-        "- **macOS** (Apple Silicon): `brew install --cask OddEinR/tap/oddeinr`\n"
         f"- Every system, step by step: [installation guide]({REPO_URL}/blob/v{current}/docs/install.md)\n\n"
         "## SHA-256 checksums\n\n"
         f"```text\n{digests}\n```\n\n"

@@ -57,7 +57,6 @@ function detectPlatform() {
   const agent = navigator.userAgent.toLowerCase();
   if (/android|iphone|ipad|ipod/.test(agent) || navigator.maxTouchPoints > 1 && /mac/.test(platform)) return null;
   if (/win/.test(platform) || /windows/.test(agent)) return 'windows';
-  if (/mac/.test(platform) || /macintosh/.test(agent)) return 'macos';
   if (/linux|x11|cros/.test(platform + agent)) return 'linux';
   return null;
 }

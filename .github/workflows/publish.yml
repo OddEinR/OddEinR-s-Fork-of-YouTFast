@@ -19,7 +19,7 @@ on:
         required: true
         default: all
         type: choice
-        options: [all, homebrew, website]
+        options: [all, website]
 
 permissions:
   contents: read
@@ -55,50 +55,12 @@ jobs:
           gh release download "$RELEASE_TAG" -R "$GITHUB_REPOSITORY" -D "$release" -p checksums.txt -p "oddeinr-$RELEASE_TAG-channels.tar.gz"
           (cd "$release" && grep -F "  oddeinr-$RELEASE_TAG-channels.tar.gz" checksums.txt | sha256sum --check --strict)
           tar -xzf "$release/oddeinr-$RELEASE_TAG-channels.tar.gz" -C "$release"
-          grep -qx "  version \"${RELEASE_TAG#v}\"" "$release/channels/homebrew/Casks/oddeinr.rb"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: channels
           path: ${{ runner.temp }}/release/channels
           if-no-files-found: error
           retention-days: 7
-
-  homebrew:
-    needs: channels
-    if: github.event_name == 'release' || inputs.target == 'all' || inputs.target == 'homebrew'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    environment: publish
-    steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          name: channels
-          path: channels
-      - name: Commit the cask to OddEinR/homebrew-tap
-        env:
-          GH_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
-        run: |
-          test -n "$GH_TOKEN" || { echo "::error::Set the HOMEBREW_TAP_TOKEN secret of the publish environment (RELEASING.md)"; exit 1; }
-          ruby -c channels/homebrew/Casks/oddeinr.rb
-          gh auth setup-git
-          tap="$RUNNER_TEMP/homebrew-tap"
-          git clone --depth 1 https://github.com/OddEinR/homebrew-tap.git "$tap"
-          new="${RELEASE_TAG#v}"
-          old=$(sed -n 's/^  version "\(.*\)"$/\1/p' "$tap/Casks/oddeinr.rb")
-          # Never move the tap backwards when an older tag is re-published.
-          if [ "$(printf '%s\n%s\n' "$old" "$new" | sort -V | tail -n1)" != "$new" ]; then
-            echo "::notice::The tap already offers $old, newer than $new"
-            exit 0
-          fi
-          cp channels/homebrew/Casks/oddeinr.rb "$tap/Casks/oddeinr.rb"
-          cd "$tap"
-          if git diff --quiet; then
-            echo "::notice::The tap already offers $new"
-            exit 0
-          fi
-          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -am "oddeinr $new"
-          git push origin HEAD
 
   website:
     if: >-

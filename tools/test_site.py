@@ -67,8 +67,7 @@ class WebsiteTests(unittest.TestCase):
                   f'oddeinr-v{VERSION}-x86_64-unknown-linux-gnu.tar.gz',
                   f'oddeinr-{VERSION}-1-x86_64.pkg.tar.zst',
                   f'oddeinr-v{VERSION}-x86_64-windows-setup.exe',
-                  f'oddeinr-v{VERSION}-x86_64-pc-windows-gnu.zip',
-                  f'oddeinr-v{VERSION}-aarch64-apple-darwin.zip', 'checksums.txt']
+                  f'oddeinr-v{VERSION}-x86_64-pc-windows-gnu.zip', 'checksums.txt']
         for source in (SOURCE, INSTALL):
             for asset in assets:
                 with self.subTest(asset=asset):

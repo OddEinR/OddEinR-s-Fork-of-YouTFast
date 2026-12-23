@@ -167,7 +167,12 @@ def build_channels(dist: Path, output: Path, root: Path = ROOT) -> Path:
 
     flathub = render_flathub(current, sha256_file(source_archive), root=root)
     winget = render_winget(current, sha256_file(windows_setup))
-    cask = render_homebrew_cask(current, sha256_file(macos_archive))
+    # macOS is optional: without its archive there is no Homebrew Cask.
+    cask = (
+        render_homebrew_cask(current, sha256_file(macos_archive))
+        if macos_archive.is_file()
+        else None
+    )
 
     output.mkdir(parents=True, exist_ok=True)
     flathub_dir = output / "flathub"
@@ -180,7 +185,8 @@ def build_channels(dist: Path, output: Path, root: Path = ROOT) -> Path:
     (flathub_dir / f"{APP_ID}.json").write_text(json.dumps(flathub, indent=2) + "\n")
     for filename, content in winget.items():
         (winget_dir / filename).write_text(content)
-    (homebrew_dir / "oddeinr.rb").write_text(cask)
+    if cask:
+        (homebrew_dir / "oddeinr.rb").write_text(cask)
     return output
 
 

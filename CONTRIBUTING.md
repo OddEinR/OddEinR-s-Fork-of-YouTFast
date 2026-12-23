@@ -27,8 +27,7 @@ client API can still compile; it does not qualify YouTube playback.
 Keep `Cargo.lock` committed and use `--locked`. mise/mbx is optional; a normal
 rustup/Cargo checkout must work independently of sibling repositories.
 Read [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for how the code is laid
-out (a Cargo workspace of `youtfast-*` crates in `crates/`), [AGENTS.md](AGENTS.md)
-for the architecture and privacy constraints and [README.md](README.md) for
+out (a Cargo workspace of `oddeinr-*` crates in `crates/`) and [README.md](README.md) for
 runtime requirements. While working on one crate, `cargo test -p <crate>`
 builds and tests only that crate and the ones it depends on.
 
@@ -38,7 +37,7 @@ Search existing issues first. Bug reports need the app version, distribution,
 reproduction steps, expected behaviour and actual behaviour. Use synthetic
 examples. Never attach cookies, browser profiles, private history, keyring
 entries, Takeout exports or raw API response reports. See [SECURITY.md](SECURITY.md)
-for vulnerabilities and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) for conduct.
+for vulnerabilities.
 
 Discuss substantial features or interface redesigns before implementing them.
 Keep pull requests focused, explain why the change is useful, and include
@@ -46,14 +45,10 @@ regression tests. Document changes to settings, files, network access and
 user-visible behaviour. Record implemented changes in CHANGELOG.md under
 `Unreleased`; future work goes in ROADMAP.md. Interface changes need matching
 before/after captures in light/dark themes and representative sizes, without private data.
-Edit documentation in English: the translations in `docs/i18n/` are generated
-from it. If your change adds or removes sections and the translation check
-fails, say so in the PR and the maintainer will update the translations.
 
 Fork the project, or use a topic branch if you have write access.
 Open a PR against `main`; maintainer release changes should also be reviewable
-through a topic branch/PR. External PRs are squash-merged with credit. Keep
-history linear and do not rewrite published commits or release tags.
+through a topic branch/PR. External PRs are squash-merged with credit. Do not rewrite published commits or release tags.
 
 AI-assisted contributions follow the same rules: the contributor must understand
 the code, verify it, and respond to review comments. A tool's output is not a
@@ -89,18 +84,6 @@ CI jobs have read-only repository permissions. Never introduce
 `pull_request_target` execution of contributor code, privileged self-hosted
 runners for external changes, or secret-bearing build scripts. Pin Actions to
 reviewed commit SHAs; automated updates still need review.
-
-## Maintainer release process
-
-See [RELEASING.md](RELEASING.md). A release must name a commit reachable from
-`main`, match Cargo and desktop metadata, include written release notes, and
-finish all required checks and packaging before publication.
-
-Branch protection is a GitHub repository setting, not something a workflow can
-create by itself. `main` requires `release-gate`, resolved conversations and
-linear history, and blocks force pushes and deletion. Require review where
-another reviewer is available. The maintainer can still push directly; do not
-use that bypass to land failing changes.
 
 ## License
 

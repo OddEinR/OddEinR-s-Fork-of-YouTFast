@@ -9,10 +9,7 @@ fn path(name: &str) -> PathBuf {
     let dir = std::env::var("CARGO_TARGET_TMPDIR")
         .unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/../../target").to_owned());
     std::fs::create_dir_all(&dir).unwrap();
-    Path::new(&dir).join(format!(
-        "youtfast-{name}-{}.json",
-        oddeinr_core::util::now()
-    ))
+    Path::new(&dir).join(format!("oddeinr-{name}-{}.json", oddeinr_core::util::now()))
 }
 
 #[test]

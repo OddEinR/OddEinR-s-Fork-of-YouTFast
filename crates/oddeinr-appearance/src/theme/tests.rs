@@ -131,8 +131,8 @@ fn the_ansi_roles_derive_from_the_base_colours() {
 #[test]
 fn the_omarchy_hook_is_the_crate_one() {
     assert_eq!(
-        include_str!("../../../../contrib/omarchy/youtfast-theme"),
-        fastframe_theme::omarchy::hook_script("youtfast")
+        include_str!("../../../../contrib/omarchy/oddeinr-theme"),
+        fastframe_theme::omarchy::hook_script("oddeinr")
     );
 }
 

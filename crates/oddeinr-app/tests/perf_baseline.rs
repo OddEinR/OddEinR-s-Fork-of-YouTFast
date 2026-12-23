@@ -18,7 +18,7 @@ use oddeinr_logic::recommend;
 use oddeinr_storage::library::{Library, Watched};
 use oddeinr_storage::settings::{RecommendationTopic, Recommendations};
 
-const CHILD_ENV: &str = "YOUTFAST_PERF_CHILD";
+const CHILD_ENV: &str = "ODDEINR_PERF_CHILD";
 const HOUR: i64 = 3600;
 
 struct RemoveDirOnDrop(PathBuf);

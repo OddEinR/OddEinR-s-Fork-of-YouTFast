@@ -1,4 +1,4 @@
-//! Thumbnails kept on disk (`~/.cache/youtfast/thumbnails`): a URL fetched
+//! Thumbnails kept on disk (`~/.cache/oddeinr/thumbnails`): a URL fetched
 //! once answers from a file from then on, so coming back to a page does
 //! not re-fetch every image it draws. The files are cache, never state:
 //! losing them only costs a fetch.

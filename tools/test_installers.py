@@ -102,7 +102,7 @@ esac
 
         subprocess.run(["sh", str(INSTALL_SH), "--method", "native", "--yes"], env=env, capture_output=True, check=True)
         binary = home / ".local/bin/oddeinr"
-        desktop = home / ".local/share/applications/io.github.OddEinR.YouTFast.desktop"
+        desktop = home / ".local/share/applications/io.github.OddEinR.oddeinr.desktop"
         icon = home / ".local/share/icons/hicolor/scalable/apps/oddeinr.svg"
         self.assertTrue(binary.is_file())
         self.assertIn(f"Exec={binary} %u", desktop.read_text(encoding="utf-8"))

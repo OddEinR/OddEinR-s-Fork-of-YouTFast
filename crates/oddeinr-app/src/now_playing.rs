@@ -92,7 +92,7 @@ impl MediaControls {
     pub fn start(ctx: &egui::Context) -> Self {
         let waker = ctx.clone();
         Self {
-            controls: np::NowPlaying::start(np::App::new("youtfast", "OddEinR"), move || {
+            controls: np::NowPlaying::start(np::App::new("oddeinr", "OddEinR"), move || {
                 waker.request_repaint()
             }),
             sent: None,

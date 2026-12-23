@@ -214,7 +214,7 @@ Without a visible destination the callback consumes due frames with a timed
 mpv skip, without allocating or drawing a target. On return it redraws the
 retained frame even if paused and the framebuffer size has not changed.
 Pop-out picture-in-picture opens a deferred viewport (requesting always-on-top
-where supported). Wayland compositors can match its `youtfast-pip` app ID.
+where supported). Wayland compositors can match its `oddeinr-pip` app ID.
 Alongside the in-window mini player, `player::pip` uses `eframe`'s `glow` backend;
 the backend shares one OpenGL context across viewports while switching surfaces,
 and `VideoSurface::set_viewport` routes `frame_ready` repaints to the active
@@ -586,7 +586,7 @@ flowchart LR
 | Area | Architectural boundary |
 |---|---|
 | Single instance | `desktop::instance` accepts `show`, `open <text>`, `reload-themes`; the handler queues, `App` drains; a second process exits |
-| Theme | `Settings::palette` resolves cached palettes or the active `InterfaceStyle`'s built-in palette (`Cupertino`, `LiquidGlass`, `Cinema`, `WarmStudio`, `Adwaita`, `Fluent`, `Industrial`, `Technical`, `Tactile`, `MaterialTonal`, `Paper`, `Classic`) with `Palette::with_tonal_elevation` applied when set; `theme::apply_style` applies palette, corner radii, shadows (`sharp_borders` vs soft glow) and animation timings; `fastframe_theme::Transition` reveals changes; filesystem notifications and `contrib/omarchy/youtfast-theme` trigger reload |
+| Theme | `Settings::palette` resolves cached palettes or the active `InterfaceStyle`'s built-in palette (`Cupertino`, `LiquidGlass`, `Cinema`, `WarmStudio`, `Adwaita`, `Fluent`, `Industrial`, `Technical`, `Tactile`, `MaterialTonal`, `Paper`, `Classic`) with `Palette::with_tonal_elevation` applied when set; `theme::apply_style` applies palette, corner radii, shadows (`sharp_borders` vs soft glow) and animation timings; `fastframe_theme::Transition` reveals changes; filesystem notifications and `contrib/omarchy/oddeinr-theme` trigger reload |
 | Appearance transition | Saved preferences can change while the transition captures the old frame. Widgets, view layout and the PiP snapshot keep using the applied style and palette until both switch together. |
 | Fonts | `SystemFonts` discovers fonts off-thread; `App` installs them when ready. Linux uses `fc-match` per weight and `fc-list :lang=en`; missing families fall back to Inter and set `face_missing` |
 | Font memory | Loaded face bytes are shared for the process lifetime; tests/demo may use synchronous `theme::install_fonts` |

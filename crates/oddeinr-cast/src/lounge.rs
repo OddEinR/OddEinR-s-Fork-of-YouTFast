@@ -70,7 +70,7 @@ impl Session {
             client,
             screen: screen.to_owned(),
             token: String::new(),
-            id: format!("youtfast-{:016x}", rand::random::<u64>()),
+            id: format!("oddeinr-{:016x}", rand::random::<u64>()),
             sid: String::new(),
             gsid: String::new(),
             rid: 1,

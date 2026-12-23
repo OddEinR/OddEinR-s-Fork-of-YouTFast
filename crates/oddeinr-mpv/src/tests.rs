@@ -477,7 +477,7 @@ fn immediate_load_then_stop_always_confirms_idle() {
 #[test]
 #[ignore = "allocator/RSS measurement depends on the host glibc and memory environment"]
 fn repeated_video_load_reload_stop_reclaims_rss_after_idle() {
-    const CHILD_ENV: &str = "YOUTFAST_MPV_RSS_CHILD";
+    const CHILD_ENV: &str = "ODDEINR_MPV_RSS_CHILD";
     // Run the RSS measurement in an isolated child process so allocations
     // and arenas from other tests in this binary cannot skew RssAnon.
     if std::env::var_os(CHILD_ENV).is_none() {

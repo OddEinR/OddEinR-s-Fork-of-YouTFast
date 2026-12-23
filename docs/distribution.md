@@ -73,7 +73,7 @@ system or sandboxed installs never drop a duplicate binary into `~/.local/bin`.
 
 A bundle is not a Flathub listing or automatic-update channel. A repository is
 the preferred Flatpak distribution channel for updates; see [single-file bundles](https://docs.flatpak.org/en/latest/single-file-bundles.html).
-The bundle manifest (`packaging/flatpak/io.github.OddEinR.YouTFast.json`) installs
+The bundle manifest (`packaging/flatpak/io.github.OddEinR.oddeinr.json`) installs
 a prebuilt OER-YT binary, while `packaging/channels.py` renders the corresponding
 Flathub source-build manifest into `channels.tar.gz`. Flathub submission still needs
 metadata/screenshots, lint, runtime tests and submission review. Follow
@@ -90,9 +90,9 @@ Freedesktop runtime's source distribution. See
 
 See [Arch maintenance](../packaging/arch/README.md) for recipe generation,
 clean-chroot validation, `.SRCINFO` and per-release AUR updates. AUR submission
-is separate from a GitHub release. `yay -S youtfast` becomes an instruction only
+is separate from a GitHub release. `yay -S oddeinr` becomes an instruction only
 after the actual entry is available. AUR does not add the app to official
-pacman repositories. Do not advertise `pacman -S youtfast` without an actual
+pacman repositories. Do not advertise `pacman -S oddeinr` without an actual
 configured binary repository.
 
 ## Required clean-machine QA

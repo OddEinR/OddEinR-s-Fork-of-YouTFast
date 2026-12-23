@@ -8,11 +8,11 @@
 set -eu
 
 REPO="OddEinR/OddEinR-s-Fork-of-YouTFast"
-APP_ID="io.github.OddEinR.YouTFast"
+APP_ID="io.github.OddEinR.oddeinr"
 FLATHUB_REPO_URL="https://dl.flathub.org/repo/flathub.flatpakrepo"
 
 METHOD="auto"
-VERSION="${YOUTFAST_VERSION:-}"
+VERSION="${ODDEINR_VERSION:-}"
 UNINSTALL=0
 ASSUME_YES=0
 

@@ -93,7 +93,7 @@ or the player control) opens a separate window with play/pause, close, and
 without pausing; if the main window stays minimized, restore it manually.
 On Wayland, the app cannot keep PiP above other windows or raise or restore
 the main window. If your compositor supports window rules, match the PiP app
-ID `youtfast-pip` to keep it above other windows. Playlist playback continues
+ID `oddeinr-pip` to keep it above other windows. Playlist playback continues
 beyond the initially loaded page. Device history supports filtering and
 removing individual entries.
 
@@ -324,8 +324,8 @@ History**.
 
 **Without an account**, OER-YT keeps subscriptions, watch history (with
 where each video was left, to resume it), Watch later, and local playlists on
-this computer, in `~/.local/share/youtfast/library.json`, and its settings
-(video quality, volume, playback speed) in `~/.config/youtfast/settings.json`.
+this computer, in `~/.local/share/oddeinr/library.json`, and its settings
+(video quality, volume, playback speed) in `~/.config/oddeinr/settings.json`.
 Create, rename, delete, and reorder device playlists from **Playlists** (marked
 **On this device** when signed in too), and add or remove videos from the watch
 page's **Save** menu or a video card's menu. The home feed comes from each
@@ -340,12 +340,12 @@ changes are never replaced by an older import snapshot.
 
 Under **Settings → History**, **Back up library** exports your device
 subscriptions, watch history (including resume positions) and Watch later as a
-versioned JSON file (`youtfast-library.json`) via **Export library (JSON)**, or
+versioned JSON file (`oddeinr-library.json`) via **Export library (JSON)**, or
 merges a backup back in via **Import backup** using the same background merge
 rules (64 MiB limit, up to 20,000 unique subscriptions, 1,000 most recent
 history entries and 5,000 Watch later videos). Accounts and sessions are never
 exported. **Export subscriptions** writes your device subscriptions as an OPML
-2.0 file (`youtfast-subscriptions.opml`) with each channel's YouTube RSS feed
+2.0 file (`oddeinr-subscriptions.opml`) with each channel's YouTube RSS feed
 URL via **Export OPML**.
 
 **Device sync** under **Settings → History** connects two of your computers
@@ -451,8 +451,8 @@ The disk cache is pruned during use to 2,000 files and 128 MiB; `no-store`
 responses are only kept for the current display.
 
 Application-wide diagnostics persist locally under
-`$XDG_STATE_HOME/youtfast/logs` (normally `~/.local/state/youtfast/logs` on Linux).
-`youtfast.log` rotates into `youtfast.log.1`; each is limited to 2 MiB. These
+`$XDG_STATE_HOME/oddeinr/logs` (normally `~/.local/state/oddeinr/logs` on Linux).
+`oddeinr.log` rotates into `oddeinr.log.1`; each is limited to 2 MiB. These
 files cover the whole application, including image download and decoder failure
 categories. They are not uploaded. On Unix the directory is owner-only (0700)
 and log files are 0600. The same privacy redactor runs before stderr and files,
@@ -462,7 +462,7 @@ binary next owns a running instance; rebuilding does not update an existing
 process. To follow the current log on Linux (including rotation):
 
 ```sh
-tail -F "${XDG_STATE_HOME:-$HOME/.local/state}/youtfast/logs/youtfast.log"
+tail -F "${XDG_STATE_HOME:-$HOME/.local/state}/oddeinr/logs/oddeinr.log"
 ```
 
 On platforms without an XDG state directory, logs use the `logs` subdirectory
@@ -565,11 +565,11 @@ elevation, corners, borders, floating player dock, and transitions.
 **Automatic** follows the Omarchy desktop's theme
 live on Linux, and is dark elsewhere. **Dark** and **Light** are OER-YT's
 own colours. The eight shared palettes (Catppuccin, Nord, Rosé Pine, Tokyo
-Night, and more) are installed into `~/.config/youtfast/themes` on the
+Night, and more) are installed into `~/.config/oddeinr/themes` on the
 first run as plain JSON files you can edit, copy or delete; add your own
 there in the same format (a `base` plus named colours, see
 [fastframe-theme](https://github.com/crmne/fastframe)). A source build does
-not activate the Omarchy hook (`contrib/omarchy/youtfast-theme`). Native Linux
+not activate the Omarchy hook (`contrib/omarchy/oddeinr-theme`). Native Linux
 packages include it for optional installation. Flatpak does not activate host
 hooks or implicitly read host themes. Native theme following also works without
 the hook where theme files are accessible.

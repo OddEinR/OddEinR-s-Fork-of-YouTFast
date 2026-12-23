@@ -202,13 +202,13 @@ screen is untouched:
 hyprctl output create headless YTSHOT
 hyprctl eval 'hl.monitor({ output = "YTSHOT", mode = "1920x1080@60", position = "0x5000", scale = 1 })'
 ws=$(hyprctl monitors all -j | python3 -c 'import json,sys; print(next(m["activeWorkspace"]["id"] for m in json.load(sys.stdin) if m["name"]=="YTSHOT"))')
-hyprctl eval "hl.window_rule({ match = { class = \"^(youtfast|yt-electron-bench|electron)$\" }, workspace = \"${ws} silent\", fullscreen = true })"
+hyprctl eval "hl.window_rule({ match = { class = \"^(oddeinr|yt-electron-bench|electron)$\" }, workspace = \"${ws} silent\", fullscreen = true })"
 
 profile=$(mktemp -d)
-python3 tools/benchmark/bench.py youtfast 10 20 --shot search-youtfast.png -- \
+python3 tools/benchmark/bench.py oddeinr 10 20 --shot search-oddeinr.png -- \
   env XDG_CONFIG_HOME=$profile/config XDG_DATA_HOME=$profile/data \
       XDG_CACHE_HOME=$profile/cache XDG_STATE_HOME=$profile/state \
-      ./youtfast "blender open movie"
+      ./oddeinr "blender open movie"
 
 BENCH_URL='https://www.youtube.com/results?search_query=blender+open+movie' \
   python3 tools/benchmark/bench.py electron 10 20 --shot search-electron.png -- \
@@ -240,7 +240,7 @@ connections and DNS lookups. Times count from the `exec`:
   asked for) to the last of them on screen.
 
 Each launch runs signed out, full screen at 1920×1080 on the headless output,
-with a profile of its own. *Search* opens `youtfast "blender open movie"` (four
+with a profile of its own. *Search* opens `oddeinr "blender open movie"` (four
 thumbnails visible). *Home* starts from a library of 12 public channels and 8
 Blender open movies in the history, so its For you fills (20 thumbnails
 visible). *Thumbnails on disk* keeps the profile of an earlier run; *empty
@@ -309,7 +309,7 @@ hyprctl output create headless YTBENCH
 hyprctl eval 'hl.monitor({ output = "YTBENCH", mode = "1920x1080@60", position = "0x5000", scale = 1 })'
 for run in 0 1 2 3 4; do
   for build in before after; do
-    python3 tools/benchmark/startup/run.py out $build ./youtfast-$build home warm 1 start=$run
+    python3 tools/benchmark/startup/run.py out $build ./oddeinr-$build home warm 1 start=$run
   done
 done
 python3 tools/benchmark/startup/summarize.py out

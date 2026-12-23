@@ -10,7 +10,7 @@ use super::{Catalog, OMARCHY_TEMPLATE};
 /// launch, and Omarchy's on Linux, with the packaged template.
 pub fn enable_desktop_themes(catalog: &mut Catalog) {
     catalog.enable_desktop_themes(fastframe_theme::DesktopThemes {
-        slug: "youtfast",
+        slug: "oddeinr",
         omarchy_template: OMARCHY_TEMPLATE,
         // The template has not changed since it first shipped.
         omarchy_previous_templates: &[],

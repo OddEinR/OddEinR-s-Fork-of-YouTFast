@@ -26,7 +26,7 @@ jobs:
   changes:
     # Preserve the private-repository pause unless explicitly opted in; the
     # platform jobs depend on this one, so they pause with it.
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.YOUTFAST_AUTOMATIC_CI == 'true'
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.ODDEINR_AUTOMATIC_CI == 'true'
     name: changes
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -85,7 +85,7 @@ jobs:
 
   # Documentation, translations, website and installer checks; Python only.
   docs-and-site:
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.YOUTFAST_AUTOMATIC_CI == 'true'
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.ODDEINR_AUTOMATIC_CI == 'true'
     name: docs-and-site
     runs-on: ubuntu-24.04
     timeout-minutes: 10
@@ -161,7 +161,7 @@ jobs:
           python3 -m unittest discover -s packaging -p 'test_*.py'
           python3 packaging/release.py check
           desktop-file-validate packaging/applications/oddeinr.desktop
-          appstreamcli validate --no-net packaging/flatpak/io.github.OddEinR.YouTFast.metainfo.xml
+          appstreamcli validate --no-net packaging/flatpak/io.github.OddEinR.oddeinr.metainfo.xml
       # A released binary pinned by digest; no third-party action.
       - name: Dependency advisories and licences
         env:
@@ -249,7 +249,7 @@ jobs:
 
   release-gate:
     name: release-gate
-    if: always() && (github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.YOUTFAST_AUTOMATIC_CI == 'true')
+    if: always() && (github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.ODDEINR_AUTOMATIC_CI == 'true')
     needs: [changes, docs-and-site, guardrails, linux, macos, windows]
     runs-on: ubuntu-24.04
     timeout-minutes: 5

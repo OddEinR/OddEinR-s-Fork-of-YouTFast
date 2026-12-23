@@ -74,25 +74,25 @@ You need: Flatpak installed. Many distributions ship it; otherwise follow
    V=$(curl -fsSL https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
    echo "Installing OER-YT $V"
    base=https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v$V
-   curl -LO "$base/youtfast-v$V-x86_64.flatpak" -LO "$base/checksums.txt"
+   curl -LO "$base/oddeinr-v$V-x86_64.flatpak" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
    ```
 
-   The last line must print `youtfast-v…-x86_64.flatpak: OK`.
+   The last line must print `oddeinr-v…-x86_64.flatpak: OK`.
 3. Install it for your user. The first time, Flatpak also downloads the
    Freedesktop runtime it needs; answer `y` when asked.
 
    ```sh
    flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-   flatpak install --user "./youtfast-v$V-x86_64.flatpak"
+   flatpak install --user "./oddeinr-v$V-x86_64.flatpak"
    ```
 
 4. Open **OER-YT** from your application menu, or run
-   `flatpak run io.github.OddEinR.YouTFast`.
+   `flatpak run io.github.OddEinR.oddeinr`.
 
 **Update:** repeat steps 2 and 3 (or run `install.sh --method flatpak` from
 **Settings → About**). The sandboxed bundle has no automatic update channel.
-**Remove:** `flatpak uninstall --user io.github.OddEinR.YouTFast`.
+**Remove:** `flatpak uninstall --user io.github.OddEinR.oddeinr`.
 
 The Flatpak cannot read your browser's profile. To sign in, choose a
 cookies.txt file in the app, or stay signed out.
@@ -107,7 +107,7 @@ You need: an Arch-based system with `sudo`.
    ```sh
    V=$(curl -fsSL https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
    base=https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v$V
-   curl -LO "$base/youtfast-$V-1-x86_64.pkg.tar.zst" -LO "$base/checksums.txt"
+   curl -LO "$base/oddeinr-$V-1-x86_64.pkg.tar.zst" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
    ```
 
@@ -117,16 +117,16 @@ You need: an Arch-based system with `sudo`.
    update the system with `sudo pacman -Syu` if needed:
 
    ```sh
-   sudo pacman -U "./youtfast-$V-1-x86_64.pkg.tar.zst"
+   sudo pacman -U "./oddeinr-$V-1-x86_64.pkg.tar.zst"
    ```
 
-4. Open **OER-YT** from your application menu, or run `youtfast`.
+4. Open **OER-YT** from your application menu, or run `oddeinr`.
 
 **Update:** OER-YT updates via **Settings → About** (downloads and verifies
 the `.pkg.tar.zst` package, then runs `pkexec pacman -U`), or repeat steps 2 and 3
 with the new release. Keep the system updated with `sudo pacman -Syu` so yt-dlp
 stays current.
-**Remove:** `sudo pacman -R youtfast`.
+**Remove:** `sudo pacman -R oddeinr`.
 
 ## Linux: Ubuntu and Debian
 
@@ -196,7 +196,7 @@ first.
    ```sh
    V=$(curl -fsSL https://api.github.com/repos/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest | sed -n 's/.*"tag_name": *"v\([^"]*\)".*/\1/p')
    base=https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v$V
-   curl -LO "$base/youtfast-v$V-x86_64-unknown-linux-gnu.tar.gz" -LO "$base/checksums.txt"
+   curl -LO "$base/oddeinr-v$V-x86_64-unknown-linux-gnu.tar.gz" -LO "$base/checksums.txt"
    sha256sum -c --ignore-missing checksums.txt
    ```
 
@@ -204,18 +204,18 @@ first.
    user:
 
    ```sh
-   tar xzf "youtfast-v$V-x86_64-unknown-linux-gnu.tar.gz"
-   cd "youtfast-v$V-x86_64-unknown-linux-gnu"
-   install -Dm755 youtfast ~/.local/bin/youtfast
-   install -Dm644 packaging/icons/youtfast.svg \
-     ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg
-   sed "s|^Exec=youtfast|Exec=$HOME/.local/bin/youtfast|" packaging/applications/youtfast.desktop \
-     | install -Dm644 /dev/stdin ~/.local/share/applications/youtfast.desktop
-   ~/.local/bin/youtfast --version
+   tar xzf "oddeinr-v$V-x86_64-unknown-linux-gnu.tar.gz"
+   cd "oddeinr-v$V-x86_64-unknown-linux-gnu"
+   install -Dm755 oddeinr ~/.local/bin/oddeinr
+   install -Dm644 packaging/icons/oddeinr.svg \
+     ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg
+   sed "s|^Exec=oddeinr|Exec=$HOME/.local/bin/oddeinr|" packaging/applications/oddeinr.desktop \
+     | install -Dm644 /dev/stdin ~/.local/share/applications/oddeinr.desktop
+   ~/.local/bin/oddeinr --version
    ```
 
    The last command prints the version; it does not open the window.
-3. Open **OER-YT** from your application menu, or run `youtfast`.
+3. Open **OER-YT** from your application menu, or run `oddeinr`.
 
 **Update:** OER-YT updates itself from **Settings → About**. Keep the
 program where step 2 put it, so the updater can replace it. Update yt-dlp
@@ -223,8 +223,8 @@ with `pipx upgrade yt-dlp` and the libraries with your system's updates.
 **Remove:**
 
 ```sh
-rm ~/.local/bin/youtfast ~/.local/share/applications/youtfast.desktop \
-  ~/.local/share/icons/hicolor/scalable/apps/youtfast.svg
+rm ~/.local/bin/oddeinr ~/.local/share/applications/oddeinr.desktop \
+  ~/.local/share/icons/hicolor/scalable/apps/oddeinr.svg
 ```
 
 ## Windows
@@ -234,7 +234,7 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
 
 ### Option A: Windows installer (.exe) — recommended
 
-1. Download `youtfast-v<version>-x86_64-windows-setup.exe` from the
+1. Download `oddeinr-v<version>-x86_64-windows-setup.exe` from the
    [latest release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest), or
    run the verified one-command PowerShell installer:
 
@@ -245,7 +245,7 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
 2. When opening the `.exe`, Windows SmartScreen warns about apps without a
    publisher signature, which OER-YT does not have: choose **More info**, then
    **Run anyway**. To verify the file first, run
-   `Get-FileHash .\youtfast-v*-x86_64-windows-setup.exe` and compare with
+   `Get-FileHash .\oddeinr-v*-x86_64-windows-setup.exe` and compare with
    `checksums.txt`.
 3. Follow the installer wizard. It installs per-user into
    `%LOCALAPPDATA%\Programs\OER-YT` (no Administrator prompt), creates Start
@@ -265,16 +265,16 @@ Windows versions, is used if `yt-dlp` or `Deno` are not already installed.
    Then **sign out of Windows and back in**, so newly started programs find
    them. Check in a new terminal: `yt-dlp --version` and `deno --version`
    both print a version.
-2. Download `youtfast-v<version>-x86_64-pc-windows-gnu.zip` from the
+2. Download `oddeinr-v<version>-x86_64-pc-windows-gnu.zip` from the
    [latest release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 3. Optional, to check the download: in the Downloads folder run
-   `Get-FileHash .\youtfast-v*-x86_64-pc-windows-gnu.zip` and compare the
+   `Get-FileHash .\oddeinr-v*-x86_64-pc-windows-gnu.zip` and compare the
    `Hash` with the line for that file in the release's `checksums.txt`
    (case does not matter).
 4. Right-click the ZIP, choose **Extract All…**, and pick a lasting place,
    for example `Documents\OER-YT`. Keep every file of the folder together:
    the program needs the DLLs next to it.
-5. Open `youtfast.exe` in the extracted folder and bypass SmartScreen (**More
+5. Open `oddeinr.exe` in the extracted folder and bypass SmartScreen (**More
    info** → **Run anyway**).
 
 **Update:** OER-YT updates itself from **Settings → About**. Update yt-dlp
@@ -296,13 +296,13 @@ You need: a Mac with Apple Silicon (M1 or newer) on macOS 15 or newer, and
 ### Option A: Homebrew tap — recommended
 
 ```sh
-brew install --cask OddEinR/tap/youtfast
+brew install --cask OddEinR/tap/oddeinr
 ```
 
-The cask installs `OER-YT.app`, links the `youtfast` command, installs
+The cask installs `OER-YT.app`, links the `oddeinr` command, installs
 `yt-dlp` and `deno` automatically, and clears `com.apple.quarantine` on the
 ad-hoc signed app bundle. The tap follows every published release: update
-with `brew upgrade --cask youtfast`, or in-app **Settings → About**.
+with `brew upgrade --cask oddeinr`, or in-app **Settings → About**.
 
 ### Option B: Manual ZIP
 
@@ -312,10 +312,10 @@ with `brew upgrade --cask youtfast`, or in-app **Settings → About**.
    brew install yt-dlp deno
    ```
 
-2. Download `youtfast-v<version>-aarch64-apple-darwin.zip` from the
+2. Download `oddeinr-v<version>-aarch64-apple-darwin.zip` from the
    [latest release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 3. Optional, to check the download: in Terminal, run
-   `shasum -a 256 ~/Downloads/youtfast-v*-aarch64-apple-darwin.zip` and
+   `shasum -a 256 ~/Downloads/oddeinr-v*-aarch64-apple-darwin.zip` and
    compare the result with the line for that file in the release's
    `checksums.txt`.
 4. Double-click the ZIP to unpack it, then drag **OER-YT.app** into
@@ -337,10 +337,10 @@ well for a clean removal:
 
 | Installed with | Library | Settings |
 |---|---|---|
-| Arch package or native archive | `~/.local/share/youtfast` | `~/.config/youtfast` |
-| Flatpak | `~/.var/app/io.github.OddEinR.YouTFast` | (same folder) |
-| Windows | `%APPDATA%\youtfast\data` | `%APPDATA%\youtfast\config` |
-| macOS | `~/Library/Application Support/youtfast` | (same folder) |
+| Arch package or native archive | `~/.local/share/oddeinr` | `~/.config/oddeinr` |
+| Flatpak | `~/.var/app/io.github.OddEinR.oddeinr` | (same folder) |
+| Windows | `%APPDATA%\oddeinr\data` | `%APPDATA%\oddeinr\config` |
+| macOS | `~/Library/Application Support/oddeinr` | (same folder) |
 
 A signed-in session is kept in the system's credential store, not in these
 folders: sign out in the app before removing it.
@@ -354,7 +354,7 @@ folders: sign out in the app before removing it.
 | `yt-dlp could not get this video's streams…` | Update yt-dlp (see your route above) and check that `deno --version` works in a new terminal. If it persists with a current yt-dlp, report it. |
 | `mpv could not recognize the stream format.` (0.9.0 and earlier) | Those versions show this when yt-dlp is missing or fails: follow the two rows above. |
 | Intermittently: `Could not play this video. The player did not identify the cause. Try reopening the video.` | Check the installed libmpv package version. Before 0.42 its yt-dlp hook can open streams too early and receive HTTP 403. Upgrade libmpv to 0.42+ with Lua, or use a Flatpak release containing it. Reopening after a few seconds is a temporary workaround, not a fix. If it persists on 0.42+, report it; this message can have other causes. |
-| `youtfast: command not found` after the native archive | Use the menu entry, or log out and back in so `~/.local/bin` is on `PATH`. |
+| `oddeinr: command not found` after the native archive | Use the menu entry, or log out and back in so `~/.local/bin` is on `PATH`. |
 | `error while loading shared libraries: libmpv.so.2` | Install your distribution's libmpv (step 1 of your route), or use the [Flatpak](#linux-flatpak). |
 | `GLIBC_2.39 not found` | Your Linux is older than the native archive supports: use the [Flatpak](#linux-flatpak). |
 | Windows: "Windows protected your PC" | Choose **More info**, then **Run anyway** (see [Windows](#windows), step 5). |

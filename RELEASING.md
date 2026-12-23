@@ -56,7 +56,7 @@ a patch release instead of replacing downloads.
    platform fails, fix it and repeat; do not silently drop it.
 6. After approval, create an annotated tag on the validated commit and push
    that tag. Never move an existing distributed tag. Automatic tag jobs run
-   only when public or opted in with `YOUTFAST_AUTOMATIC_CI=true`.
+   only when public or opted in with `ODDEINR_AUTOMATIC_CI=true`.
 
 ### Platform review
 
@@ -122,7 +122,7 @@ released assets as a retry strategy.
 Publishing (not a pre-release) starts the **Publish** workflow. It refuses a
 draft, verifies `channels.tar.gz` against the release's `checksums.txt`, and then:
 
-- commits `Casks/youtfast.rb` to `OddEinR/homebrew-tap` (never to an older
+- commits `Casks/oddeinr.rb` to `OddEinR/homebrew-tap` (never to an older
   version than the tap already offers);
 - deploys the website from the tag and waits until `/install` and
   `/pt/install` link to the new version.
@@ -147,14 +147,14 @@ branches and tags to `main` and `v*`, and add these environment secrets:
 |---|---|
 | `HOMEBREW_TAP_TOKEN` | Fine-grained token for `OddEinR/homebrew-tap` only, Contents read/write |
 | `CLOUDFLARE_API_TOKEN` | Cloudflare API token with Pages edit permission for the account |
-| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account that owns the `youtfast` Pages project |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account that owns the `oddeinr` Pages project |
 
 A missing secret fails only its job, with a message naming it.
 
 ## Expected asset inventory
 
-Named assets below have the `youtfast-vX.Y.Z-` prefix, except the Arch pacman
-package (`youtfast-X.Y.Z-1-x86_64.pkg.tar.zst`) and `checksums.txt`.
+Named assets below have the `oddeinr-vX.Y.Z-` prefix, except the Arch pacman
+package (`oddeinr-X.Y.Z-1-x86_64.pkg.tar.zst`) and `checksums.txt`.
 
 | Asset | Purpose |
 |---|---|
@@ -169,7 +169,7 @@ package (`youtfast-X.Y.Z-1-x86_64.pkg.tar.zst`) and `checksums.txt`.
 | Arch `.pkg.tar.zst` | Candidate built/installed in a clean Arch container; install locally with `pacman -U` |
 | `windows-native-sources.tar.gz` | Matching full MSYS2 source packages, metadata/notices and manifest |
 | `macos-native-sources.tar.gz` | Matching Homebrew recipes, source/resource/patch downloads, notices and manifest |
-| `channels.tar.gz` | Rendered Flathub source manifest, multi-file Winget manifests (`OddEinR.OER-YT`) and Homebrew Cask (`Casks/youtfast.rb`) with exact asset SHA-256 digests |
+| `channels.tar.gz` | Rendered Flathub source manifest, multi-file Winget manifests (`OddEinR.OER-YT`) and Homebrew Cask (`Casks/oddeinr.rb`) with exact asset SHA-256 digests |
 | `linux.png` | Fresh signed-out profile preview from CI |
 
 `checksums.txt` covers assembled candidates. Final publication must also contain

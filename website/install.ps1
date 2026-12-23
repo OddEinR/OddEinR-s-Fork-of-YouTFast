@@ -2,8 +2,8 @@
 # Usage:
 #   irm https://raw.githubusercontent.com/OddEinR/OddEinR-s-Fork-of-YouTFast/main/website/install.ps1 | iex
 # Optional environment variables:
-#   $env:YOUTFAST_VERSION = '0.6.2'   # install a specific version
-#   $env:YOUTFAST_SILENT  = '1'       # run silent per-user installation
+#   $env:ODDEINR_VERSION = '0.6.2'   # install a specific version
+#   $env:ODDEINR_SILENT  = '1'       # run silent per-user installation
 
 $ErrorActionPreference = 'Stop'
 
@@ -14,7 +14,7 @@ if (-not [Environment]::Is64BitOperatingSystem) {
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 $Repo = 'OddEinR/OddEinR-s-Fork-of-YouTFast'
-$Version = if ($env:YOUTFAST_VERSION) { $env:YOUTFAST_VERSION.Trim().TrimStart('v') } else { '' }
+$Version = if ($env:ODDEINR_VERSION) { $env:ODDEINR_VERSION.Trim().TrimStart('v') } else { '' }
 
 if (-not $Version) {
     Write-Host 'Checking latest OER-YT release...'
@@ -60,7 +60,7 @@ try {
     Write-Host "Verified SHA-256 checksum for $Asset."
 
     $ArgsList = @()
-    if ($env:YOUTFAST_SILENT -eq '1') {
+    if ($env:ODDEINR_SILENT -eq '1') {
         $ArgsList += '/S'
     }
 

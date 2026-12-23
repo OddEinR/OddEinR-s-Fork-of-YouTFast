@@ -24,11 +24,11 @@ the 0.6.1 tag/draft is preserved. Before publishing a version or promoting one t
 
 | Channel | Work remaining | Completion evidence |
 |---|---|---|
-| Arch AUR `youtfast` | Deferred while AUR new-account registrations remain closed (`HTTP 503`); Arch users install `.pkg.tar.zst` directly via `pacman -U` or `install.sh` | Re-evaluate if AUR registration opens |
+| Arch AUR `oddeinr` | Deferred while AUR new-account registrations remain closed (`HTTP 503`); Arch users install `.pkg.tar.zst` directly via `pacman -U` or `install.sh` | Re-evaluate if AUR registration opens |
 | Flathub | Not pursued directly; Linux users install the standalone `.flatpak` bundle directly or via `install.sh` | Optional future decision |
 | Signed pacman / Flatpak repository | Signing-key ownership, repository hosting and update policy | Verified repository install/update |
 | Windows | Publisher signing (Authenticode) and acceptance of the `microsoft/winget-pkgs` pull request that the Publish workflow opens from each release's manifests (needs the `WINGET_TOKEN` secret) | Clean-machine install/update/uninstall, Winget validation, and signature verification |
-| macOS | Developer ID, hardened runtime/notarization, DMG installer and Intel/universal support. The Publish workflow syncs the `OddEinR/homebrew-tap` cask per release (needs the `HOMEBREW_TAP_TOKEN` secret) | Clean-machine Gatekeeper/playback tests and `brew install --cask OddEinR/tap/youtfast` verification |
+| macOS | Developer ID, hardened runtime/notarization, DMG installer and Intel/universal support. The Publish workflow syncs the `OddEinR/homebrew-tap` cask per release (needs the `HOMEBREW_TAP_TOKEN` secret) | Clean-machine Gatekeeper/playback tests and `brew install --cask OddEinR/tap/oddeinr` verification |
 | Linux ARM64 | Native and Flatpak builds plus GPU validation | Published architecture-specific packages and tested playback |
 
 ## Product follow-ups

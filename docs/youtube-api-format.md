@@ -191,7 +191,7 @@ public endpoints.
   `crates/oddeinr-youtube/src/innertube/playlist.rs` use trimmed synthetic
   pages to cover both layouts and authenticated continuation directions.
   These offline parser tests do not measure request count or latency.
-- **Live comparison:** run `youtfast --verbose`, open Liked videos, count
+- **Live comparison:** run `oddeinr --verbose`, open Liked videos, count
   `WARN dependency` retry lines and time to first rows. The format-triggered
   retry lines should disappear. Repeat for Watch later; do not extract or
   log the account's credential-store session to investigate.

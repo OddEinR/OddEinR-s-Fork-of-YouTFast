@@ -17,7 +17,7 @@ use std::time::Duration;
 
 use tokio::process::Command;
 
-const SERVICE: &str = "youtfast";
+const SERVICE: &str = "oddeinr";
 /// One entry per account: `youtube-session-<id>`. `youtube-session` was
 /// the single account's key before there were names.
 const COOKIE_KEY: &str = "youtube-session";

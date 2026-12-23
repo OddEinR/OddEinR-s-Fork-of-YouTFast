@@ -35,7 +35,7 @@ pub fn pip(ctx: &egui::Context, state: &State, surface: Option<&VideoSurface>) {
     };
     let builder = egui::ViewportBuilder::default()
         .with_title(tr(locale, "Picture-in-picture").into_owned())
-        .with_app_id("youtfast-pip")
+        .with_app_id("oddeinr-pip")
         .with_decorations(false)
         .with_always_on_top()
         .with_resizable(true)

@@ -35,7 +35,7 @@ pub fn client(timeout: Duration, read: Duration, redirects: Policy) -> Option<Cl
         .redirect(redirects)
         .referer(false)
         .pool_max_idle_per_host(8)
-        .user_agent(concat!("youtfast/", env!("CARGO_PKG_VERSION")))
+        .user_agent(concat!("oddeinr/", env!("CARGO_PKG_VERSION")))
         .timeout(timeout)
         .connect_timeout(Duration::from_secs(15).min(timeout))
         .read_timeout(read)

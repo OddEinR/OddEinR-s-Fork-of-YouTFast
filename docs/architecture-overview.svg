@@ -88,9 +88,9 @@
   <text class="box-text" x="1070" y="196">yt-dlp for signed-out stream extraction</text>
   <text class="box-text" x="1070" y="216">SponsorBlock skip segments &amp; updater</text>
 
-  <!-- TIER 2: YOUTFAST NATIVE RUNTIME ENCLOSURE -->
+  <!-- TIER 2: ODDEINR NATIVE RUNTIME ENCLOSURE -->
   <rect class="server-box" x="45" y="285" width="1310" height="415" />
-  <text class="group-label" x="65" y="315" fill="#4f46e5">Tier 2 · youtfast: One Native Rust Binary</text>
+  <text class="group-label" x="65" y="315" fill="#4f46e5">Tier 2 · oddeinr: One Native Rust Binary</text>
 
   <!-- SUB-ROW 1: PRESENTATION & STATE (UI THREAD) -->
   <text class="small" x="65" y="345">1. Presentation, State &amp; Security (UI Thread)</text>

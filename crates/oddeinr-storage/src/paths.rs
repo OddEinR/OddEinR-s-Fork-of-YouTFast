@@ -9,11 +9,11 @@ use serde::de::DeserializeOwned;
 
 #[derive(Clone, Debug)]
 pub struct Dirs {
-    /// The library (`~/.local/share/youtfast` on Linux).
+    /// The library (`~/.local/share/oddeinr` on Linux).
     pub data: PathBuf,
-    /// The settings (`~/.config/youtfast` on Linux).
+    /// The settings (`~/.config/oddeinr` on Linux).
     pub config: PathBuf,
-    /// Downloaded thumbnails (`~/.cache/youtfast`).
+    /// Downloaded thumbnails (`~/.cache/oddeinr`).
     pub cache: PathBuf,
 }
 
@@ -401,8 +401,7 @@ mod tests {
         let dir = std::env::var("CARGO_TARGET_TMPDIR")
             .unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/../../target").to_owned());
         std::fs::create_dir_all(&dir).unwrap();
-        let path =
-            Path::new(&dir).join(format!("youtfast-race-{}.json", oddeinr_core::util::now()));
+        let path = Path::new(&dir).join(format!("oddeinr-race-{}.json", oddeinr_core::util::now()));
         let writers: Vec<_> = (0..4u8)
             .map(|writer| {
                 let path = path.clone();
@@ -434,8 +433,7 @@ mod tests {
         let dir = std::env::var("CARGO_TARGET_TMPDIR")
             .unwrap_or_else(|_| concat!(env!("CARGO_MANIFEST_DIR"), "/../../target").to_owned());
         std::fs::create_dir_all(&dir).unwrap();
-        let path =
-            Path::new(&dir).join(format!("youtfast-mode-{}.json", oddeinr_core::util::now()));
+        let path = Path::new(&dir).join(format!("oddeinr-mode-{}.json", oddeinr_core::util::now()));
         write_atomic(&path, b"data").unwrap();
         let mode = std::fs::metadata(&path).unwrap().permissions().mode() & 0o777;
         assert_eq!(mode, 0o600);

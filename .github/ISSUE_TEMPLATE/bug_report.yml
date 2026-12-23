@@ -8,7 +8,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: YouTFast version
+      label: oddeinr version
       description: Include release version or commit and installation method.
     validations:
       required: true

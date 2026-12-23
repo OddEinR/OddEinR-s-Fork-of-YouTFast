@@ -19,5 +19,5 @@ body:
     attributes:
       label: Product boundaries
       options:
-        - label: This keeps YouTFast native, without telemetry, a browser engine or a hosted backend.
+        - label: This keeps oddeinr native, without telemetry, a browser engine or a hosted backend.
           required: true

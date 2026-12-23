@@ -373,8 +373,8 @@ fn update_notice_toast_shows_restart_now_and_hides_update_now_for_flatpak() {
             install_supported: false,
             changelog: String::new(),
             html_url: "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v0.9.0".into(),
-            asset_name: Some("youtfast-v0.9.0-x86_64.flatpak".into()),
-            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.9.0/youtfast-v0.9.0-x86_64.flatpak".into()),
+            asset_name: Some("oddeinr-v0.9.0-x86_64.flatpak".into()),
+            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.9.0/oddeinr-v0.9.0-x86_64.flatpak".into()),
             checksums_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v0.9.0/checksums.txt".into()),
         }),
         ..Default::default()

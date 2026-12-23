@@ -169,7 +169,7 @@ fn open(datagram: &[u8], kind: u8, bound: &[u8], key: &[u8; PAIRING_KEY_BYTES]) 
 
 fn announce_mac(body: &[u8], bound: &[u8], key: &[u8; PAIRING_KEY_BYTES]) -> Hmac<Sha256> {
     let mut mac = <Hmac<Sha256> as KeyInit>::new_from_slice(key).expect("HMAC takes any key size");
-    mac.update(b"youtfast device sync announcement");
+    mac.update(b"oddeinr device sync announcement");
     mac.update(body);
     mac.update(bound);
     mac

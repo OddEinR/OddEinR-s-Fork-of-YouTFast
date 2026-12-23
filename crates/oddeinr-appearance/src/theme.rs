@@ -30,9 +30,9 @@ pub type CustomTheme = fastframe_theme::CustomTheme<Palette>;
 /// The palette files, and the Omarchy palette where the desktop has one.
 pub type Catalog = fastframe_theme::Catalog<Palette>;
 
-/// The template Omarchy renders `youtfast.json` from, when neither Omarchy
+/// The template Omarchy renders `oddeinr.json` from, when neither Omarchy
 /// nor the user has installed one.
-pub const OMARCHY_TEMPLATE: &str = include_str!("../../../contrib/omarchy/youtfast.json.tpl");
+pub const OMARCHY_TEMPLATE: &str = include_str!("../../../contrib/omarchy/oddeinr.json.tpl");
 
 #[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
 pub struct Palette {

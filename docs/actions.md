@@ -18,7 +18,7 @@ The account's current balance/plan has not been verified by this repository.
 
 CI handles pull requests to `main`, pushes to `main`, merge queues and manual
 runs. The repository is public, so these run automatically on standard runners.
-The `YOUTFAST_AUTOMATIC_CI` variable only matters for private copies, where it
+The `ODDEINR_AUTOMATIC_CI` variable only matters for private copies, where it
 opts in to automatic jobs that consume the owner's allowance.
 Hosted jobs also have a six-hour GitHub execution limit; our build/test
 timeouts are shorter (60/90 minutes). There is no monthly compute-minute quota

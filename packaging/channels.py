@@ -152,8 +152,8 @@ def render_homebrew_cask(version: str, macos_sha256: str, archive_url: str | Non
         "  end\n"
         "\n"
         "  zap trash: [\n"
-        '    "~/Library/Application Support/youtfast",\n'
-        '    "~/Library/Caches/youtfast",\n'
+        '    "~/Library/Application Support/oddeinr",\n'
+        '    "~/Library/Caches/oddeinr",\n'
         "  ]\n"
         "end\n"
     )

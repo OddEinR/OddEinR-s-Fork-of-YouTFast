@@ -1,5 +1,5 @@
 {
-  "app-id": "io.github.OddEinR.YouTFast",
+  "app-id": "io.github.OddEinR.oddeinr",
   "runtime": "org.freedesktop.Platform",
   "runtime-version": "25.08",
   "sdk": "org.freedesktop.Sdk",
@@ -195,10 +195,10 @@
       "buildsystem": "simple",
       "build-commands": [
         "install -Dm755 oddeinr /app/bin/oddeinr",
-        "install -Dm644 packaging/applications/oddeinr.desktop /app/share/applications/io.github.OddEinR.YouTFast.desktop",
-        "sed -i 's/^Icon=.*/Icon=io.github.OddEinR.YouTFast/' /app/share/applications/io.github.OddEinR.YouTFast.desktop",
-        "install -Dm644 packaging/icons/oddeinr.svg /app/share/icons/hicolor/scalable/apps/io.github.OddEinR.YouTFast.svg",
-        "install -Dm644 packaging/flatpak/io.github.OddEinR.YouTFast.metainfo.xml /app/share/metainfo/io.github.OddEinR.YouTFast.metainfo.xml",
+        "install -Dm644 packaging/applications/oddeinr.desktop /app/share/applications/io.github.OddEinR.oddeinr.desktop",
+        "sed -i 's/^Icon=.*/Icon=io.github.OddEinR.oddeinr/' /app/share/applications/io.github.OddEinR.oddeinr.desktop",
+        "install -Dm644 packaging/icons/oddeinr.svg /app/share/icons/hicolor/scalable/apps/io.github.OddEinR.oddeinr.svg",
+        "install -Dm644 packaging/flatpak/io.github.OddEinR.oddeinr.metainfo.xml /app/share/metainfo/io.github.OddEinR.oddeinr.metainfo.xml",
         "install -Dm644 LICENSE /app/share/licenses/oddeinr/LICENSE",
         "install -Dm644 assets/icons/LICENSE.txt /app/share/licenses/oddeinr/icons/LICENSE.txt",
         "install -Dm644 assets/fonts/NotoEmoji-LICENSE.txt /app/share/licenses/oddeinr/fonts/NotoEmoji-LICENSE.txt",
@@ -213,7 +213,7 @@
         },
         {
           "type": "file",
-          "path": "io.github.OddEinR.YouTFast.metainfo.xml",
+          "path": "io.github.OddEinR.oddeinr.metainfo.xml",
           "dest": "packaging/flatpak"
         }
       ]

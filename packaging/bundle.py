@@ -179,7 +179,7 @@ def macos(binary, dist):
     with (app / "Info.plist").open("wb") as output:
         plistlib.dump({
             "CFBundleName": "OER-YT", "CFBundleDisplayName": "OER-YT",
-            "CFBundleIdentifier": "io.github.OddEinR.YouTFast",
+            "CFBundleIdentifier": "io.github.OddEinR.oddeinr",
             "CFBundleExecutable": "oddeinr", "CFBundlePackageType": "APPL",
             "CFBundleShortVersionString": current, "CFBundleVersion": current,
             "LSMinimumSystemVersion": "15.0", "NSHighResolutionCapable": True,

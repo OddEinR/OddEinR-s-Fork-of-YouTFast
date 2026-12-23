@@ -25,8 +25,8 @@ use crate::{
     WatchSnapshot,
 };
 
-const CHILD_SCENARIO_ENV: &str = "YOUTFAST_TAB_BENCH_SCENARIO";
-const FIXTURE_URL_ENV: &str = "YOUTFAST_TAB_BENCH_URL";
+const CHILD_SCENARIO_ENV: &str = "ODDEINR_TAB_BENCH_SCENARIO";
+const FIXTURE_URL_ENV: &str = "ODDEINR_TAB_BENCH_URL";
 const WARM_AHEAD: &str = "24MiB";
 const WARM_BACK: &str = "8MiB";
 const ACTIVE_AHEAD: &str = "150MiB";

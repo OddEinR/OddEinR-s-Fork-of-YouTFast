@@ -337,9 +337,9 @@ async fn a_search_is_sent_three_times_and_ignores_replies_from_outside_the_priva
 }
 
 #[tokio::test]
-#[ignore = "manual authorized TV playback; set YOUTFAST_TEST_TV_IP"]
+#[ignore = "manual authorized TV playback; set ODDEINR_TEST_TV_IP"]
 async fn live_youtube_dial_playback_and_controls() {
-    let host: IpAddr = std::env::var("YOUTFAST_TEST_TV_IP")
+    let host: IpAddr = std::env::var("ODDEINR_TEST_TV_IP")
         .unwrap()
         .parse()
         .unwrap();

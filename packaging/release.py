@@ -10,7 +10,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parent.parent
-APP_ID = "io.github.OddEinR.YouTFast"   
+APP_ID = "io.github.OddEinR.oddeinr"   
 REPO_URL = "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast"
 SEMVER = r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)"
 PUBLIC_FILES = [

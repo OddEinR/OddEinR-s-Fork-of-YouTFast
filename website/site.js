@@ -18,8 +18,8 @@ function applyTheme(preference, persist = true) {
   themeSelect.setAttribute('aria-label', language === 'en' ? 'Color theme' : 'Tema de cores');
   if (persist) {
     try {
-      if (preference === 'system') localStorage.removeItem('youtfast-theme');
-      else localStorage.setItem('youtfast-theme', preference);
+      if (preference === 'system') localStorage.removeItem('oddeinr-theme');
+      else localStorage.setItem('oddeinr-theme', preference);
     } catch {}
   }
 }

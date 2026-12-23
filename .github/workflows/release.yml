@@ -23,7 +23,7 @@ env:
 
 jobs:
   validate:
-    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.YOUTFAST_AUTOMATIC_CI == 'true'
+    if: github.event_name == 'workflow_dispatch' || github.event.repository.private == false || vars.ODDEINR_AUTOMATIC_CI == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -95,7 +95,7 @@ jobs:
             trap "kill $app 2>/dev/null || true" EXIT
             sleep 5
             kill -0 "$app"
-            window=$(xdotool search --onlyvisible --name "^YouTFast$")
+            window=$(xdotool search --onlyvisible --name "^oddeinr$")
             import -window "$window" "dist/oddeinr-$RELEASE_TAG-linux.png"
           '
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -196,15 +196,15 @@ jobs:
         run: |
           mkdir packaging/flatpak/built
           tar -xzf "dist/oddeinr-$RELEASE_TAG-x86_64-unknown-linux-gnu.tar.gz" -C packaging/flatpak/built --strip-components=1
-          flatpak-builder --user --install --repo=repo --default-branch=stable --bundle-sources build-dir packaging/flatpak/io.github.OddEinR.YouTFast.json
-          flatpak run io.github.OddEinR.YouTFast --version
-          flatpak run --command=sh io.github.OddEinR.YouTFast -e -c '
+          flatpak-builder --user --install --repo=repo --default-branch=stable --bundle-sources build-dir packaging/flatpak/io.github.OddEinR.oddeinr.json
+          flatpak run io.github.OddEinR.oddeinr --version
+          flatpak run --command=sh io.github.OddEinR.oddeinr -e -c '
             for notice in LICENSE.txt rusty-v8-LICENSE.txt v8-LICENSE.txt icu-LICENSE.txt node-LICENSE.txt undici-LICENSE.txt webgpu-LICENSE.txt; do
               test -s "/app/share/licenses/deno/$notice"
             done
           '
-          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo "dist/oddeinr-$RELEASE_TAG-x86_64.flatpak" io.github.OddEinR.YouTFast stable
-          flatpak build-bundle --runtime repo "dist/oddeinr-$RELEASE_TAG-flatpak-sources.flatpak" io.github.OddEinR.YouTFast.Sources stable
+          flatpak build-bundle --runtime-repo=https://flathub.org/repo/flathub.flatpakrepo repo "dist/oddeinr-$RELEASE_TAG-x86_64.flatpak" io.github.OddEinR.oddeinr stable
+          flatpak build-bundle --runtime repo "dist/oddeinr-$RELEASE_TAG-flatpak-sources.flatpak" io.github.OddEinR.oddeinr.Sources stable
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: flatpak
@@ -320,7 +320,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/oddeinr-macos-smoke"
           ditto -x -k "dist/oddeinr-$RELEASE_TAG-aarch64-apple-darwin.zip" "$RUNNER_TEMP/oddeinr-macos-smoke"
-          app="$RUNNER_TEMP/oddeinr-macos-smoke/oddeinr-$RELEASE_TAG-aarch64-apple-darwin/YouTFast.app"
+          app="$RUNNER_TEMP/oddeinr-macos-smoke/oddeinr-$RELEASE_TAG-aarch64-apple-darwin/oddeinr.app"
           codesign --verify --deep --strict "$app"
           test -s "$app/Contents/Resources/licenses/glib/COPYING"
           test -s "$app/Contents/Resources/licenses/libunibreak/LICENCE"

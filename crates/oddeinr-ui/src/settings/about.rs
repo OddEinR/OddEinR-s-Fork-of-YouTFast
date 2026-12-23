@@ -373,8 +373,8 @@ mod tests {
             install_supported: true,
             changelog: "Added\n• Major release".into(),
             html_url: "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v1.0.0".into(),
-            asset_name: Some("youtfast-v1.0.0-x86_64-unknown-linux-gnu.tar.gz".into()),
-            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v1.0.0/youtfast-v1.0.0-x86_64-unknown-linux-gnu.tar.gz".into()),
+            asset_name: Some("oddeinr-v1.0.0-x86_64-unknown-linux-gnu.tar.gz".into()),
+            asset_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v1.0.0/oddeinr-v1.0.0-x86_64-unknown-linux-gnu.tar.gz".into()),
             checksums_url: Some("https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/download/v1.0.0/checksums.txt".into()),
         });
         let mut output = ctx.run_ui(
@@ -414,7 +414,7 @@ mod tests {
             changelog: String::new(),
             html_url: "https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/tag/v1.0.0"
                 .into(),
-            asset_name: Some("youtfast-v1.0.0-x86_64.flatpak".into()),
+            asset_name: Some("oddeinr-v1.0.0-x86_64.flatpak".into()),
             asset_url: None,
             checksums_url: None,
         });

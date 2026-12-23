@@ -24,7 +24,7 @@ fn windows_icon() {
     println!("cargo:rerun-if-changed={}", icon.display());
     println!("cargo:rerun-if-env-changed=WINDRES");
     let out = Path::new(&var("OUT_DIR")).to_owned();
-    let script = out.join("youtfast.rc");
+    let script = out.join("oddeinr.rc");
     // An absolute path, so windres's idea of relative paths does not matter;
     // '/' needs no escaping, and the code page covers non-ASCII directories.
     let icon = icon.display().to_string().replace('\\', "/");
@@ -33,7 +33,7 @@ fn windows_icon() {
         format!("#pragma code_page(65001)\n1 ICON \"{icon}\"\n"),
     )
     .expect("Could not write the resource script");
-    let object = out.join("youtfast-icon.o");
+    let object = out.join("oddeinr-icon.o");
     let arch = var("CARGO_CFG_TARGET_ARCH");
     // The object must be the target's machine, whichever windres answers.
     let machine = match arch.as_str() {

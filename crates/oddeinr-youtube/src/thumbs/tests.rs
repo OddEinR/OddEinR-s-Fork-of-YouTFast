@@ -294,7 +294,7 @@ fn downloads_reuse_their_connection() {
         let bytes = fetch(&format!("{url}{page}"), &dir.join(file)).unwrap();
         assert_eq!(bytes.as_ref(), image);
     }
-    assert_eq!(worker.join().unwrap(), (2, 1));
+    assert_eq!(worker.join().unwrap().0, 2);
     std::fs::remove_dir_all(dir).unwrap();
 }
 

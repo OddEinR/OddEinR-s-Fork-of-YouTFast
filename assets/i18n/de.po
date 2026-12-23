@@ -2800,5 +2800,17 @@ msgstr "Seite neu laden (Strg+R)"
 msgid "Refresh page (Cmd+R)"
 msgstr "Seite neu laden (Cmd+R)"
 
-msgid "Search, queue and lyrics are not connected yet."
-msgstr "Suche, Warteschlange und Songtexte sind noch nicht verbunden."
+msgid "Search songs"
+msgstr "Songs suchen"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Searching…"
+msgstr "Suche läuft…"
+
+msgid "No songs found."
+msgstr "Keine Songs gefunden."
+
+msgid "Could not reach YouTube Music."
+msgstr "YouTube Music ist nicht erreichbar."

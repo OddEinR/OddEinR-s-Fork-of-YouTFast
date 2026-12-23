@@ -2800,5 +2800,17 @@ msgstr "Ricarica pagina (Ctrl+R)"
 msgid "Refresh page (Cmd+R)"
 msgstr "Ricarica pagina (Cmd+R)"
 
-msgid "Search, queue and lyrics are not connected yet."
-msgstr "Ricerca, coda e testi non sono ancora collegati."
+msgid "Search songs"
+msgstr "Cerca brani"
+
+msgid "Search"
+msgstr "Cerca"
+
+msgid "Searching…"
+msgstr "Ricerca in corso…"
+
+msgid "No songs found."
+msgstr "Nessun brano trovato."
+
+msgid "Could not reach YouTube Music."
+msgstr "Impossibile raggiungere YouTube Music."

@@ -7,6 +7,7 @@ pub mod dearrow;
 pub mod download;
 pub mod extras;
 pub mod innertube;
+pub mod music;
 pub mod sponsorblock;
 pub mod thumbs;
 pub mod ytdlp;

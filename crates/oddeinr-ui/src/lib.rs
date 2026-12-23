@@ -21,6 +21,7 @@ mod keys;
 pub use player::release_speed_hold;
 mod channel;
 mod library;
+mod music;
 mod notifications;
 mod palette;
 mod player;
@@ -101,42 +102,47 @@ pub fn show(
     }
     top_bar(ui, state, actions);
     youtube_pause::show(ui, state);
-    video_tabs::show(ui, state, actions);
-    if !(state.view == View::Watch && state.settings.theater) {
-        sidebar(ui, state, actions);
-    }
-    ui.push_id(state.navigation_key(), |ui| {
-        let page_scroll = std::mem::take(&mut state.page_scroll);
-        if page_scroll != 0.0 {
-            ui.scroll_with_delta_animation(
-                vec2(0.0, page_scroll),
-                egui::style::ScrollAnimation::none(),
-            );
-            ui.ctx().request_discard("key scroll");
+    let music = music::active(ui.ctx(), state.view);
+    if music {
+        music::show(ui);
+    } else {
+        video_tabs::show(ui, state, actions);
+        if !(state.view == View::Watch && state.settings.theater) {
+            sidebar(ui, state, actions);
         }
-        match state.view {
-            View::Home => library::home(ui, state, actions),
-            View::Results => results::show(ui, state, actions),
-            View::Watch => watch::show(ui, state, status, surface, actions),
-            View::Subscriptions => library::subscriptions(ui, state, actions),
-            View::History => library::history(ui, state, actions),
-            View::WatchLater => library::watch_later(ui, state, actions),
-            View::Downloads => downloads::show(ui, state, actions),
-            View::Liked => library::liked(ui, state, actions),
-            View::Playlists => library::playlists(ui, state, actions),
-            View::Playlist => library::page(ui, state, actions),
-            View::Notifications => notifications::show(ui, state, actions),
-            View::Channel => {
-                if let Some(oddeinr_app::Page::Channel(channel)) = &state.page {
-                    channel::show(ui, state, channel, actions);
-                }
+        ui.push_id(state.navigation_key(), |ui| {
+            let page_scroll = std::mem::take(&mut state.page_scroll);
+            if page_scroll != 0.0 {
+                ui.scroll_with_delta_animation(
+                    vec2(0.0, page_scroll),
+                    egui::style::ScrollAnimation::none(),
+                );
+                ui.ctx().request_discard("key scroll");
             }
-            View::Account => account::show(ui, state, actions),
-            View::Settings => settings::show(ui, state, actions),
-        }
-    });
+            match state.view {
+                View::Home => library::home(ui, state, actions),
+                View::Results => results::show(ui, state, actions),
+                View::Watch => watch::show(ui, state, status, surface, actions),
+                View::Subscriptions => library::subscriptions(ui, state, actions),
+                View::History => library::history(ui, state, actions),
+                View::WatchLater => library::watch_later(ui, state, actions),
+                View::Downloads => downloads::show(ui, state, actions),
+                View::Liked => library::liked(ui, state, actions),
+                View::Playlists => library::playlists(ui, state, actions),
+                View::Playlist => library::page(ui, state, actions),
+                View::Notifications => notifications::show(ui, state, actions),
+                View::Channel => {
+                    if let Some(oddeinr_app::Page::Channel(channel)) = &state.page {
+                        channel::show(ui, state, channel, actions);
+                    }
+                }
+                View::Account => account::show(ui, state, actions),
+                View::Settings => settings::show(ui, state, actions),
+            }
+        });
+    }
     // The video goes on in the corner while other pages show.
-    if state.view != View::Watch && !state.mini_closed && !state.pip_open {
+    if (music || state.view != View::Watch) && !state.mini_closed && !state.pip_open {
         player::mini(ui.ctx(), state, status, surface, actions);
     }
     if state.pip_open && state.watching.is_some() {

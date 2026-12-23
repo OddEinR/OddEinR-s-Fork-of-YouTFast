@@ -40,8 +40,9 @@ pub(super) fn top_bar(ui: &mut egui::Ui, state: &mut State, actions: &mut Vec<Ac
                     {
                         actions.push(Action::ToggleSidebar);
                     }
-                    if wide && brand_mark(ui, &palette).clicked() {
-                        actions.push(Action::Navigate(View::Home));
+                    if wide {
+                        let brand = brand_mark(ui, &palette);
+                        super::music::menu(&brand, state.view, actions);
                     }
                     ui.add_enabled_ui(state.can_go_back, |ui| {
                         if widgets::icon_button(

@@ -27,7 +27,7 @@ I18N_CRATE = "crates/oddeinr-i18n/src/"
 
 # Words a widget may show untranslated: names and keyboard keys.
 UNTRANSLATED_WORDS = frozenset({
-    "OddEinR", "YouTube", "Ctrl", "Cmd", "Shift", "Alt", "Enter", "Esc", "Tab", "Space",
+    "OddEinR", "YouTube", "Music", "Ctrl", "Cmd", "Shift", "Alt", "Enter", "Esc", "Tab", "Space",
 })
 
 # The argument holding the message, by i18n function.

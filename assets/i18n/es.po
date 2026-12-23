@@ -2799,3 +2799,6 @@ msgstr "Recargar página (Ctrl+R)"
 
 msgid "Refresh page (Cmd+R)"
 msgstr "Recargar página (Cmd+R)"
+
+msgid "Search, queue and lyrics are not connected yet."
+msgstr "La búsqueda, la cola y las letras aún no están conectadas."

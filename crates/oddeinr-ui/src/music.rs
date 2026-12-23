@@ -3,7 +3,7 @@
 use super::{Action, View};
 
 fn id() -> egui::Id {
-    egui::Id::new("workspace-music")
+    egui::Id::unique("workspace-music")
 }
 
 /// Music stays open until the YouTube side navigates to another view.
@@ -29,9 +29,12 @@ pub(super) fn menu(response: &egui::Response, view: View, actions: &mut Vec<Acti
     });
 }
 
-pub(super) fn show(ui: &mut egui::Ui) {
+pub(super) fn show(ui: &mut egui::Ui, locale: oddeinr_i18n::Locale) {
     egui::CentralPanel::default().show(ui, |ui| {
         ui.heading("YouTube Music");
-        ui.label("Search, queue and lyrics are not connected yet.");
+        ui.label(
+            oddeinr_i18n::gettext(locale, "Search, queue and lyrics are not connected yet.")
+                .as_ref(),
+        );
     });
 }

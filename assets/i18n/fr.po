@@ -2799,3 +2799,6 @@ msgstr "Actualiser la page (Ctrl+R)"
 
 msgid "Refresh page (Cmd+R)"
 msgstr "Actualiser la page (Cmd+R)"
+
+msgid "Search, queue and lyrics are not connected yet."
+msgstr "La recherche, la file d’attente et les paroles ne sont pas encore connectées."

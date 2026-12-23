@@ -104,7 +104,7 @@ pub fn show(
     youtube_pause::show(ui, state);
     let music = music::active(ui.ctx(), state.view);
     if music {
-        music::show(ui);
+        music::show(ui, state.settings.language);
     } else {
         video_tabs::show(ui, state, actions);
         if !(state.view == View::Watch && state.settings.theater) {

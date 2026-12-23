@@ -2799,3 +2799,6 @@ msgstr "Seite neu laden (Strg+R)"
 
 msgid "Refresh page (Cmd+R)"
 msgstr "Seite neu laden (Cmd+R)"
+
+msgid "Search, queue and lyrics are not connected yet."
+msgstr "Suche, Warteschlange und Songtexte sind noch nicht verbunden."

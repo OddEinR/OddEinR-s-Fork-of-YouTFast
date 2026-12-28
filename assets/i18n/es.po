@@ -1753,6 +1753,7 @@ msgstr "En la TV, abre YouTube, luego Configuración y Vincular con código de T
 
 msgid "Link TV"
 msgstr "Vincular TV"
+
 msgid "Choose which buttons the sidebar shows and in what order. The number keys 1 to 9 follow the buttons as shown. Account and Settings always stay."
 msgstr "Elige qué botones muestra la barra lateral y en qué orden. Las teclas numéricas del 1 al 9 siguen los botones tal como se muestran. Cuenta y Configuración siempre permanecen."
 
@@ -1951,6 +1952,7 @@ msgstr "Este archivo de respaldo supera las 20.000 suscripciones."
 
 msgid "Imported {subscriptions} new subscriptions, {history} new videos of history, and {watch_later} Watch later videos."
 msgstr "Se importaron {subscriptions} nuevas suscripciones, {history} nuevos vídeos del historial y {watch_later} vídeos de Ver más tarde."
+
 msgid "Sponsor"
 msgstr "Patrocinio"
 
@@ -2028,6 +2030,7 @@ msgstr "Relleno silenciado"
 
 msgid "Segment muted"
 msgstr "Fragmento silenciado"
+
 msgid "Hide watched"
 msgstr "Ocultar vistos"
 
@@ -2061,6 +2064,7 @@ msgstr[1] "{count} canales bloqueados."
 
 msgid "Unblock"
 msgstr "Desbloquear"
+
 msgid "On this device"
 msgstr "En este dispositivo"
 
@@ -2414,6 +2418,7 @@ msgstr "{count} seleccionados"
 
 msgid "Added to Watch later"
 msgstr "Añadido a Ver más tarde"
+
 msgid "Best up to 1080p"
 msgstr "Mejor hasta 1080p"
 

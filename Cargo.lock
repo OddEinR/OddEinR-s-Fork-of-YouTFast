@@ -80,7 +80,7 @@ dependencies = [
  "futures-lite",
  "futures-util",
  "serde",
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
@@ -449,7 +449,7 @@ dependencies = [
  "enumflags2",
  "serde",
  "static_assertions",
- "zbus 5.19.0",
+ "zbus",
  "zbus-lockstep",
  "zbus-lockstep-macros",
  "zbus_names",
@@ -464,7 +464,7 @@ checksum = "2230e48787ed3eb4088996eab66a32ca20c0b67bbd4fd6cdfe79f04f1f04c9fc"
 dependencies = [
  "atspi-common",
  "serde",
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
@@ -1577,16 +1577,16 @@ dependencies = [
 
 [[package]]
 name = "fastframe-desktop"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
 name = "fastframe-emoji"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "egui",
  "fastframe-fonts",
@@ -1604,8 +1604,8 @@ dependencies = [
 
 [[package]]
 name = "fastframe-fonts"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "directories",
  "egui",
@@ -1617,8 +1617,8 @@ dependencies = [
 
 [[package]]
 name = "fastframe-i18n"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "include-po",
  "polib",
@@ -1628,16 +1628,16 @@ dependencies = [
 
 [[package]]
 name = "fastframe-icons"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "egui",
 ]
 
 [[package]]
 name = "fastframe-instance"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "directories",
  "getrandom 0.4.3",
@@ -1646,8 +1646,8 @@ dependencies = [
 
 [[package]]
 name = "fastframe-now-playing"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "fastframe-desktop",
  "log",
@@ -1659,8 +1659,8 @@ dependencies = [
 
 [[package]]
 name = "fastframe-scroll"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "egui",
  "windows-sys 0.61.2",
@@ -1668,17 +1668,17 @@ dependencies = [
 
 [[package]]
 name = "fastframe-text"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "egui",
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
 name = "fastframe-theme"
-version = "0.20.0"
-source = "git+https://github.com/crmne/fastframe?tag=v0.20.0#f142683166d072838277c8502e83786d492c00b2"
+version = "0.21.0"
+source = "git+https://github.com/crmne/fastframe?tag=v0.21.0#120848a0d656e4f2876699fab1437411d8c3cd71"
 dependencies = [
  "directories",
  "egui",
@@ -2908,15 +2908,15 @@ dependencies = [
 
 [[package]]
 name = "mpris-server"
-version = "0.11.0"
+version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0b8bd72df87f89d5c791fa8a8155fce408596ae20c34fefce84c17168c5d304a"
+checksum = "70cf358e9a9516cc35ed40eebd56cbe80f5190a7a2b3cd0c2d358c86b879132b"
 dependencies = [
  "async-channel",
  "futures-channel",
  "serde",
  "trait-variant",
- "zbus 6.3.0",
+ "zbus",
 ]
 
 [[package]]
@@ -3041,7 +3041,7 @@ dependencies = [
  "mac-notification-sys",
  "serde",
  "tauri-winrt-notification",
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
@@ -4621,7 +4621,7 @@ dependencies = [
  "once_cell",
  "serde",
  "sha2",
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
@@ -6530,38 +6530,9 @@ dependencies = [
  "uuid",
  "windows-sys 0.61.2",
  "winnow",
- "zbus_macros 5.19.0",
+ "zbus_macros",
  "zbus_names",
  "zvariant",
-]
-
-[[package]]
-name = "zbus"
-version = "6.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6b4aae740b23927ceabed962431abab2cdefb9f7f885e5bbab062da09bf580e4"
-dependencies = [
- "async-trait",
- "bitflags 2.13.2",
- "endi",
- "futures-core",
- "hex",
- "libc",
- "ordered-stream",
- "rustix 1.1.6",
- "serde",
- "serde_repr",
- "socket2",
- "tokio",
- "tracing",
- "uds_windows",
- "uuid",
- "windows-sys 0.61.2",
- "winnow",
- "zbus_macros 6.8.0",
- "zbus_utils",
- "zcheapstr",
- "zruntime",
 ]
 
 [[package]]
@@ -6596,7 +6567,7 @@ checksum = "74801d001b9e7729adb4f1825b67b398185fed424749aa3d8bacf70417137d9a"
 dependencies = [
  "keyring-core",
  "secret-service",
- "zbus 5.19.0",
+ "zbus",
 ]
 
 [[package]]
@@ -6615,18 +6586,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "zbus_macros"
-version = "6.8.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1dfa059ddc1df07102fa4990cce0fa04b784ed11da0633e4ef77b0fdf088b9e8"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.6",
- "zbus_utils",
-]
-
-[[package]]
 name = "zbus_names"
 version = "4.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6635,19 +6594,6 @@ dependencies = [
  "serde",
  "winnow",
  "zvariant",
-]
-
-[[package]]
-name = "zbus_utils"
-version = "6.2.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7b180774785a9d3ae6695dbf0d0baac91eb4facef62f7be0007d3e3965d86fc6"
-dependencies = [
- "proc-macro2",
- "quote",
- "serde",
- "syn 3.0.6",
- "winnow",
 ]
 
 [[package]]
@@ -6762,20 +6708,6 @@ name = "zmij"
 version = "1.0.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
-
-[[package]]
-name = "zruntime"
-version = "0.2.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ac67096b97c00742108c4674db6bb6178adb78c4b66a506b0e4a7a9593aa5d9e"
-dependencies = [
- "futures-core",
- "futures-io",
- "rustix 1.1.6",
- "socket2",
- "tracing",
- "windows-sys 0.61.2",
-]
 
 [[package]]
 name = "zune-core"

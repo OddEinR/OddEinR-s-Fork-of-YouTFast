@@ -12,6 +12,7 @@
     "--socket=pulseaudio",
     "--share=network",
     "--talk-name=org.freedesktop.secrets",
+    "--talk-name=org.freedesktop.Notifications",
     "--own-name=org.mpris.MediaPlayer2.oddeinr",
     "--filesystem=xdg-videos/OER-YT:create"
   ],

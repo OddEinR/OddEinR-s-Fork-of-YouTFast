@@ -137,6 +137,7 @@ fn playback_confirmation_requires_an_actual_tv_event_not_just_a_successful_post(
         offset: 0,
         aid: 0,
         status: Status::default(),
+        played: false,
     };
     session
         .read(b"[[0,[\"c\",\"synthetic\"]],[1,[\"S\",\"synthetic\"]],[2,[\"noop\"]]]")
@@ -189,6 +190,7 @@ fn session_at(server: &Server) -> Session {
         offset: 3,
         aid: 0,
         status: Status::default(),
+        played: false,
     }
 }
 
@@ -382,7 +384,9 @@ async fn play_is_confirmed_only_once_the_tv_reports_the_video_playing() {
     ])
     .await;
     let mut session = session_at(&server);
+    assert!(!session.played());
     assert_eq!(session.play("abcdefghijk", 30).await, Ok(()));
+    assert!(session.played());
     let requests = server.requests();
     assert_eq!(requests.len(), 3);
     assert_eq!(commands(&requests[..2]), ["setPlaylist", "getNowPlaying"]);
@@ -392,6 +396,46 @@ async fn play_is_confirmed_only_once_the_tv_reports_the_video_playing() {
     );
     assert_eq!(requests[0].field("req0_currentTime").as_deref(), Some("30"));
     assert_eq!(requests[2].param("RID"), Some("rpc"));
+}
+
+#[tokio::test]
+async fn a_player_error_in_a_successful_post_does_not_claim_a_joined_tv() {
+    let server = Server::start(vec![
+        reply(200, r#"[[1,["onError",{"videoId":"abcdefghijk"}]]]"#),
+        reply(500, ""),
+    ])
+    .await;
+    let mut session = session_at(&server);
+    assert_eq!(session.play("abcdefghijk", 30).await, Err(Error::Failed));
+    assert!(!session.played());
+}
+
+#[tokio::test]
+async fn an_ad_or_another_video_does_not_confirm_our_playback() {
+    let server = Server::start(vec![
+        reply(200, ""),
+        reply(
+            200,
+            r#"[[1,["nowPlaying",{"videoId":"another_one","state":"1"}]]]"#,
+        ),
+        reply(
+            200,
+            r#"[[2,["adPlaying",{"adState":"1"}]],[3,["nowPlaying",{"videoId":"abcdefghijk","state":"1"}]]]"#,
+        ),
+        reply(500, ""),
+    ])
+    .await;
+    let mut session = session_at(&server);
+    assert_eq!(session.play("abcdefghijk", 0).await, Err(Error::Failed));
+    assert!(!session.played());
+}
+
+#[tokio::test]
+async fn a_video_youtube_did_not_take_does_not_make_the_tv_ours() {
+    let server = Server::start(vec![reply(500, "")]).await;
+    let mut session = session_at(&server);
+    assert_eq!(session.play("abcdefghijk", 30).await, Err(Error::Failed));
+    assert!(!session.played());
 }
 
 #[tokio::test]
@@ -425,8 +469,47 @@ async fn a_sponsor_is_skipped_from_fresh_telemetry_only_while_skipping_is_enable
             assert_eq!(requests[1].field("req0_newTime").as_deref(), Some("30"));
             assert_eq!(session.status.seconds, None);
         } else {
-            assert_eq!(sponsor, Ok(Sponsor::default()));
+            assert_eq!(
+                sponsor,
+                Ok(Sponsor {
+                    position: Some(12.0),
+                    ..Sponsor::default()
+                })
+            );
             assert_eq!(commands(&requests), ["getNowPlaying"]);
         }
     }
+}
+
+#[tokio::test]
+async fn seek_to_set_volume_and_mute_forward_to_lounge_and_update_playback() {
+    let server = Server::start(vec![
+        reply(200, ""),
+        reply(200, ""),
+        reply(
+            200,
+            r#"[[1,["onVolumeChanged",{"volume":"55","muted":"false"}]]]"#,
+        ),
+        reply(200, ""),
+    ])
+    .await;
+    let mut session = session_at(&server);
+    session.status.video = Some("abcdefghijk".into());
+    assert_eq!(session.control(Control::SeekTo(95)).await, Ok(()));
+    assert_eq!(session.control(Control::SetVolume(70)).await, Ok(()));
+    assert_eq!(session.control(Control::SetMuted(true)).await, Ok(()));
+    let requests = server.requests();
+    assert_eq!(
+        commands(&requests),
+        ["seekTo", "setVolume", "getVolume", "setVolume"]
+    );
+    assert_eq!(requests[0].field("req0_newTime").as_deref(), Some("95"));
+    assert_eq!(requests[1].field("req0_volume").as_deref(), Some("70"));
+    assert_eq!(requests[1].field("req0_muted").as_deref(), Some("false"));
+    assert_eq!(requests[3].field("req0_volume").as_deref(), Some("55"));
+    assert_eq!(requests[3].field("req0_muted").as_deref(), Some("true"));
+    let playback = session.playback("abcdefghijk");
+    assert_eq!(playback.position, Some(95.0));
+    assert_eq!(playback.volume, Some(55.0));
+    assert_eq!(playback.muted, Some(true));
 }

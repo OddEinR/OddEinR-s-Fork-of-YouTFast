@@ -1,6 +1,5 @@
 use super::buffer::{BufferStep, stream_limits};
 use super::open::visible_videos;
-use super::preload::new_warm_player;
 use super::requests::{PLAYBACK_PROBE_TIMEOUT, playback_was_limited};
 use super::*;
 use oddeinr_storage::settings::PlaybackBuffer;
@@ -188,78 +187,6 @@ fn expired_cached_stream_retries_under_the_same_probe() {
 }
 
 #[test]
-fn only_an_admitted_probe_for_the_bot_checked_video_uses_the_browser() {
-    use oddeinr_youtube::backoff::{RequestGate, Status};
-
-    let ctx = egui::Context::default();
-    let mut player = Mpv::new(&ctx, 1080, 0.0, Vec::new()).unwrap();
-    let gate = RequestGate::default();
-    let initial = gate.begin(RequestIntent::Background).unwrap();
-    let mut checked = HashSet::from(["synthetic"].map(str::to_owned));
-    player.set_cookies_from_browser(Some("firefox:synthetic".into()));
-    assert!(!take_bot_check_retry(
-        &mut checked,
-        "synthetic",
-        &initial,
-        &player
-    ));
-    initial.limited(None);
-    assert!(gate.begin(RequestIntent::UserInitiated).is_err());
-    assert!(checked.contains("synthetic"));
-    let Status::PausedUntil(now) = gate.status() else {
-        panic!("expected pause")
-    };
-    let probe = gate.begin_at(RequestIntent::UserInitiated, now).unwrap();
-    assert!(!take_bot_check_retry(
-        &mut checked,
-        "unrelated",
-        &probe,
-        &player
-    ));
-    player.set_cookies_from_browser(None);
-    assert!(!take_bot_check_retry(
-        &mut checked,
-        "synthetic",
-        &probe,
-        &player
-    ));
-    player.set_cookies_from_browser(Some("firefox:synthetic".into()));
-    assert!(take_bot_check_retry(
-        &mut checked,
-        "synthetic",
-        &probe,
-        &player
-    ));
-    assert!(!take_bot_check_retry(
-        &mut checked,
-        "synthetic",
-        &probe,
-        &player
-    ));
-}
-
-#[test]
-fn a_new_warm_player_can_retry_with_the_session_when_the_active_slot_is_empty() {
-    use oddeinr_youtube::backoff::{RequestGate, Status};
-
-    let ctx = egui::Context::default();
-    let player = new_warm_player(&ctx, &Settings::default(), Some("firefox:synthetic")).unwrap();
-    let gate = RequestGate::default();
-    gate.begin(RequestIntent::Background).unwrap().limited(None);
-    let Status::PausedUntil(now) = gate.status() else {
-        panic!("expected pause")
-    };
-    let permit = gate.begin_at(RequestIntent::UserInitiated, now).unwrap();
-    let mut checked = HashSet::from(["synthetic".to_owned()]);
-    assert!(take_bot_check_retry(
-        &mut checked,
-        "synthetic",
-        &permit,
-        &player
-    ));
-}
-
-#[test]
 fn age_restriction_completes_the_probe_and_carries_the_original_intent() {
     use oddeinr_youtube::backoff::{RequestGate, Status};
 
@@ -381,6 +308,8 @@ fn interruption_feedback_does_not_recommend_an_extractor_update() {
     assert!(!message.contains("yt-dlp"));
     assert!(failure_message(mpv::Failure::Forbidden).contains("HTTP 403"));
     assert!(failure_message(mpv::Failure::Extraction).contains("updating yt-dlp"));
+    assert!(failure_message(mpv::Failure::BotCheck).contains("not a bot"));
+    assert!(failure_message(mpv::Failure::BotCheck).contains("browser account"));
 }
 
 fn comment(id: &str) -> CommentRow {
@@ -517,6 +446,7 @@ fn tab_snapshot_account_clear_keeps_local_playback_state() {
     assert!(!cached.matches(Quality::Max(1080), false, 1_999_999_950));
 
     snapshot.clear_account_data();
+    assert!(snapshot.playing.up_next.is_empty());
     assert!(snapshot.playing.playlist.is_none());
     assert!(snapshot.watch.details.is_none());
     assert!(snapshot.watch.comments.is_none());
@@ -530,4 +460,22 @@ fn tab_snapshot_account_clear_keeps_local_playback_state() {
     assert_eq!(snapshot.watch.scroll_offset, 300.0);
 }
 
+#[test]
+fn a_failure_without_a_request_shows_only_for_the_load_playing_here() {
+    use super::events::current_local_failure;
+
+    let ctx = egui::Context::default();
+    let mut player = Mpv::new(&ctx, 1080, 0.0, Vec::new()).unwrap();
+    let older = player.load_id();
+    player.stop().unwrap();
+    let current = player.load_id();
+
+    assert!(current_local_failure(false, Some(current), current));
+    assert!(!current_local_failure(false, Some(current), older));
+    assert!(!current_local_failure(false, None, current));
+    // Opened on a TV: the local player never loaded this video.
+    assert!(!current_local_failure(true, Some(current), current));
+}
+
+mod bot_check;
 mod panes;

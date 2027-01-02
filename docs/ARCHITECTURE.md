@@ -34,9 +34,10 @@ also follows resolved package IDs through external packages with all features
 enabled; Cargo may need to fetch sources.
 
 Layer order is necessary but not sufficient. Views dispatch actions instead of
-depending directly on the backend or an HTTP client. Core and logic stay free
-of transport, async runtimes and rendering libraries. Public HTTP must not
-depend on credential stores. Storage may use egui directly in tests only.
+depending directly on the backend or an HTTP client. Core and logic declare no
+direct dependency on transport, async runtimes or rendering libraries (logic
+still links them through `oddeinr-storage`). Public HTTP must not depend on
+credential stores. Storage may use egui directly in tests only.
 
 ```mermaid
 flowchart TB
@@ -61,20 +62,20 @@ All paths below are relative to [`crates/`](../crates/).
 
 | Crate | Entry points and responsibility |
 |---|---|
-| `oddeinr` | `src/main.rs`: startup; `src/cli.rs`: production arguments; `src/demo.rs`: offline harness and extended Clap options behind `demo`; `build.rs`: Windows icon embedding and PNG extraction from the packaged ICO |
+| `youtfast` | `src/main.rs`: startup and the extended Clap options behind `demo`; `src/cli.rs`: production arguments; `src/demo.rs`: offline harness; `build.rs`: Windows icon embedding and PNG extraction from the packaged ICO |
 | `oddeinr-http` | Public downloads on blocking workers, using pooled reqwest clients and a shared single-worker I/O runtime. Bounded metadata reads and streaming archive verification. |
-| `oddeinr-ui` | `frame`: shell with `topbar`, `sidebar`, `shortcuts` and `toast`; `palette`: command palette modal; `player`, `watch`, `downloads`, `library`, `widgets`, `settings`, `account`: presentation; `bench`: frame-cost harness |
-| `oddeinr-app` | `App`: runtime handles; `state`, `snapshots`, `history_cache`, `listing_caches`: view state; `lifecycle`, `frame`, `events`, `apply`: startup, frame loop, backend events and actions; `loading`, `watch`, `downloads`, `selection`, `accounts`, `notifications`, `player`, `images`, `dearrow`, `device_sync`, `now_playing` |
-| `oddeinr-backend` | `lib`: interface handle; `protocol`: `Command`, `Event`, `Slot`; `runtime` and `context`: worker startup and shared state; `dispatch`: task ordering; `commands/`: routing and domain handlers; `loading`: deadlines and cancellation; `recommendations`: For you candidates; `sessions`: account changes; `persistence`: background writers and final saves; `downloads`: signed-out download queue manager; `sync`: direct peer-to-peer device library listener and client |
-| `oddeinr-cast` | `src/lib.rs`: Google Cast adapter; `dial`: discovery/app lifecycle; `lounge`: YouTube on TV transport |
+| `oddeinr-ui` | `lib`: `frame`, the shell, with `topbar`, `sidebar`, `shortcuts`, `keys`, `video_tabs`, `youtube_pause` and `toast`; `palette`: command palette modal; `player`, `watch`, `results`, `channel`, `discovery`, `notifications`, `downloads`, `library`, `cast`, `widgets`, `extras`, `settings`, `account`: presentation; `bench`: frame-cost harness |
+| `oddeinr-app` | `App`: runtime handles; `state`, `snapshots`, `history_cache`, `listing_caches`: view state; `sidebar`: the buttons shown and the view to start on; `lifecycle`, `frame`, `events`, `apply`: startup, frame loop, backend events and actions; `action`, `navigation`, `loading`, `watch`, `video_actions`, `history_sync`, `downloads`, `selection`, `accounts`, `notifications`, `player`, `cast`, `themes`, `images`, `dearrow`, `device_sync`, `now_playing` |
+| `oddeinr-backend` | `lib`: interface handle; `protocol`: `Command`, `Event`, `Slot`; `runtime` and `context`: worker startup and shared state; `dispatch`: task ordering; `commands/`: routing and domain handlers; `loading`: deadlines and cancellation; `recommendations`, `recommendation_requests`, `recommendation_cache`: For you candidates; `sessions`: account changes; `persistence`: background writers and final saves; `downloads`: signed-out download queue manager; `sync`: direct peer-to-peer device library listener and client |
+| `oddeinr-cast` | `src/lib.rs`: worker & TV casting coordinator; `castv2`: native Google Cast v2 over TLS (`8009`); `dial`: mDNS/SSDP discovery & DIAL app lifecycle; `lounge`: YouTube on TV transport |
 | `oddeinr-youtube` | `backoff`: shared request circuit; `innertube`: data/account API; `ytdlp`: extraction JSON; `download`: signed-out yt-dlp runner, line parser and progress tracker; `extras`: captions/storyboards; `thumbs`: bounded image cache; `sponsorblock`: segments; `dearrow`: community titles/thumbnails |
 | `oddeinr-logic` | `alerts`, `history`, `recommend`, `video_tabs`, `warm_pool`: pure decisions over application data |
 | `oddeinr-storage` | `library`, `settings`, `downloads`, `recommendations`, `account`, `takeout`, `backup`, `sync`, `paths`: persistence, disposable local recommendation cache, credentials, imports, exports and device sync |
 | `oddeinr-desktop` | `instance`: single instance; `diagnostics`: redacted logs; `updater`: verified release installation |
 | `oddeinr-core` | `model`, `download`, `util`, `links`, `privacy`: shared types, formatting, URL parsing and controlled errors; no IO or drawing |
 | `oddeinr-i18n` | Build script compiles catalogs from `assets/i18n` |
-| `oddeinr-mpv` | `ffi`: client API 2.x; `Mpv`: handle ownership and native calls; `loading`, `controls`, `events`, `tracks`: load options, playback commands, event ordering and status; `render`: OpenGL video surface; `memory`: Linux/glibc allocator tuning, heap trimming and system memory pressure |
-| `oddeinr-appearance` | `theme`, `icons`, `icon_loader`, `desktop_font`, `coverage`: palette, transitions, installed fonts, the bundled emoji and fallback faces, colour emoji, and desktop integration. `build.rs` rasterizes the white Lucide SVGs into 128 px alpha masks (the largest icon, 32 pt, at 4× scale); `icon_loader` serves them at the physical size egui asks for, so production has no runtime SVG renderer |
+| `oddeinr-mpv` | `ffi`: client API 2.x; `Mpv`: handle ownership and native calls; `loading`, `controls`, `events`, `tracks`: load options, playback commands, event ordering and status; `render`: OpenGL (`glow`) video surface on Linux/Windows and `wgpu`/Metal surface with dedicated CGL context and 3-`IOSurface` ring on macOS; `memory`: Linux/glibc allocator tuning, heap trimming and system memory pressure |
+| `oddeinr-appearance` | `theme`, `icons`, `icon_loader`, `desktop_font`, `font_report`, `coverage`: palette, transitions, installed fonts, the bundled emoji and fallback faces, colour emoji, and desktop integration. `build.rs` rasterizes the white Lucide SVGs into 128 px alpha masks (the largest icon, 32 pt, at 4× scale); `icon_loader` serves them at the physical size egui asks for, so production has no runtime SVG renderer |
 
 Feature modules keep their public paths stable and delegate to private submodules.
 For example, `oddeinr-backend::downloads` owns the queue, `control` processes
@@ -110,8 +111,9 @@ sequenceDiagram
         App->>App: App::logic / poll events and desktop input
         App->>Mpv: Poll status
         App->>App: Playback, prefetch and suggestion ticks
+        App->>App: Apply PiP, second-instance and media-control actions
         App->>Views: App::ui calls the injected Views callback
-        Views-->>App: Actions, only view-local state mutates directly
+        Views-->>App: Actions, views change only transient interface state
         App->>App: App::apply after drawing
         App->>Mpv: Immediate playback controls
         App->>Backend: Commands for slow work
@@ -122,7 +124,10 @@ sequenceDiagram
 
 The callback avoids a Cargo dependency from `app` to `ui`. Views never call the
 backend. Requests use one current generation per `Slot`; `model::Source`
-distinguishes account and device listings.
+distinguishes account and device listings. Views mutate only transient
+interface state (cursor, overlays, menus, popups, palette, drafts, the seen
+download indicator); the library, settings, listings and anything that issues
+a command go through `Action`.
 
 | Boundary | Contract |
 |---|---|
@@ -137,29 +142,48 @@ distinguishes account and device listings.
 ```mermaid
 flowchart TB
     Open[Open a watch URL] --> Hook[mpv ytdl hook]
-    Hook --> Extract[yt-dlp extracts signed out]
+    Hook --> Extract[yt-dlp extracts signed out<br/>or via browser session during 30 min bot-check window]
     Extract --> Result{Extraction accepted?}
     Result -->|Yes| Wait[Wait for format available_at:<br/>mpv 0.42 hook, or ffmpeg retrying 403]
-    Result -->|Bot check or 429| Cooldown[Pause new YouTube requests]
-    Result -->|Age restriction or unavailable| Account{Browser account available?}
+    Result -->|HTTP 429| Cooldown[Pause new YouTube requests]
+    Result -->|Bot check| Embedded[Retry once via web_embedded<br/>signed out]
+    Embedded --> EmbeddedResult{Embedded accepted?}
+    EmbeddedResult -->|Yes| Wait
+    EmbeddedResult -->|No| Account{Browser account available?}
+    Result -->|Age restriction or unavailable| Account
     Account -->|Yes, once| Retry[Retry via cookies-from-browser]
-    Retry --> Wait
-    Account -->|No, or cookies.txt account| Error[Controlled playback error]
+    Account -->|No, or cookies.txt account| Error[Controlled playback error<br/>and pause circuit on bot check]
     Retry --> RetryResult{Retry accepted?}
     RetryResult -->|Yes| Wait
     RetryResult -->|No| Error
     Wait --> Decode[mpv decodes video stream]
-    Decode --> FBO[OpenGL render API draws into framebuffer]
-    FBO --> Blit[egui_glow callback blits inside the video rectangle]
+    Decode --> FBO[libmpv OpenGL render API draws into FBO]
+    FBO --> Blit[Linux/Windows: egui_glow blits<br/>macOS: CGL copies to 3-IOSurface ring -> Metal/wgpu]
 ```
 
-A failed retry also ends in the playback error. Bot checks and rate limits
-never trigger the signed-in fallback. `account::ytdl_browser` supplies
-the browser/profile and Linux keyring selection; account cookies are not
-attached to normal extraction. Updating yt-dlp can fix extraction without an
-application release. On the matching `Loaded` event, the app takes the hook's
-extraction JSON and removes the libmpv property before `ytdlp::ytdl_loaded`
-parses the owned result. Warm players need not retain the raw extraction.
+A failed retry also ends in the playback error (and opens the request pause if
+the retry still hits a bot check or HTTP 429). HTTP 429 rate limits never
+trigger either fallback. When a signed-out load hits a bot check, YouTFast first
+retries that video once through yt-dlp's `web_embedded` client, still signed
+out, under the same playback permit and probe deadline. If the embedded player
+cannot open the video (for example when embedding is disabled), the error stays
+a bot check rather than "unavailable" (while age restrictions and rate limits
+keep their own errors); when the active account has a browser session from the
+same session that opened the video, YouTFast then retries once immediately
+through `cookies-from-browser` under the same permit and deadline without
+pausing the circuit. Once that browser-session fallback loads, subsequent videos
+reuse the browser session for 30 minutes in memory before probing signed out
+again (cleared on sign-out, account switch, or a signed-in limit). Quality
+reloads keep the access mode that opened the video (`SignedOut`, `Embedded`, or
+`Browser`), downgrading a browser-session load to signed out if the browser
+session was removed or changed. Signed-out and `cookies.txt` usage never touch
+browser cookies.
+`account::ytdl_browser` supplies the browser/profile and Linux keyring
+selection; normal extraction still starts signed out. Updating yt-dlp can fix
+extraction without an application release. On the matching `Loaded` event, the
+app takes the hook's extraction JSON and removes the libmpv property before
+`ytdlp::ytdl_loaded` parses the owned result. Warm players need not retain the
+raw extraction.
 YouTube refuses a stream with HTTP 403 until its `available_at`; the ytdl hook
 of libmpv 0.42+ waits for it, and `STREAM_OPTIONS` (mpv's `stream-lavf-o`) has
 ffmpeg retry the 403 for up to about 11 seconds on older libmpv
@@ -182,11 +206,12 @@ stateDiagram-v2
 
 | Player/render invariant | Implementation |
 |---|---|
-| Quality | `mpv::FORMAT` follows the selected quality; Auto is bounded to 1080p |
+| Quality | `mpv::FORMAT` is constant (`bv*+ba/b`; `ba/b` when audio-only). The selected quality bounds it through yt-dlp's `format-sort=res:N` (`Mpv::set_max_resolution`); Auto is 1080p |
 | Buffer budget | Standard: up to 60s ahead (`demuxer-hysteresis-secs=30`), capped at 150 MiB ahead / 50 MiB behind; Compact: up to 30s ahead (`demuxer-hysteresis-secs=15`), capped at 50 / 20 MiB, selected by `Settings::playback_buffer` |
 | Memory reclamation | On Linux/glibc, `memory::configure_allocator` bounds per-thread arenas and `M_MMAP_THRESHOLD` (128 KiB), `Mpv` clears `ytdl_hook` JSON on `stop`, emits `Event::Idle` and calls `malloc_trim(0)` on file end / confirmed idle, and `VideoSurface::release_if_idle` deletes the offscreen FBO and runs a `MPV_RENDER_PARAM_SKIP_RENDERING` render pass on the GL thread after mpv confirms idle so `vo_libmpv` frees its internal video textures |
-| GL lifetime | Create lazily with the GL context current; fast local video loads wait for the first render callback before opening the file; free in `App::on_exit` before mpv; dropping a surface never frees GL objects without a context |
-| Scrolling | The first accepted frame uses an offscreen target. An unclipped, full-window video can then render directly to the default framebuffer while the interface is quiet: the back buffer is not preserved, so mpv renders a direct picture again on every repaint, and three repaints without a new frame within a second (`render::Redraws`) return to the offscreen blit until a whole second passes without them. Other views keep a full-sized offscreen target and restore egui's scissor before blitting. Fully clipped surfaces release the target and redraw from mpv on return. Waiting for a file does not allocate a target. |
+| Non-blocking presentation timing | `mpv_render_context_render` runs with `MPV_RENDER_PARAM_BLOCK_FOR_TARGET_TIME = 0` for both `render` and `skip_render` across GL and Metal/CGL backends, and `Mpv` sets `video-timing-offset = 0` so mpv signals frames when due instead of 50 ms early without sleeping for presentation timing (GL drawing and driver synchronization still run on the UI thread) |
+| GL / Metal lifetime | Create lazily on the first render callback; fast local video loads wait for it before opening the file; free in `App::on_exit` before mpv. On Linux/Windows (`glow`), dropping a surface never frees GL objects without a context. On macOS (`wgpu`/Metal), `VideoSurface` owns a dedicated offscreen CGL context (preserving VideoToolbox hardware decoding) and copies from mpv's `GL_RGBA8` FBO into a 3-`IOSurface` ring guarded by GL fence sync (`glFenceSync`/`glFlush`, never `glFinish`), wrapped zero-copy as `MTLPixelFormat::BGRA8Unorm` / `wgpu::Texture` for `egui_wgpu`, with `wgpu-hal` >= 30.0.2 configuring macOS sRGB color space on `CAMetalLayer`. |
+| Scrolling | The first accepted frame uses an offscreen target. On Linux/Windows (`glow`), an unclipped, full-window video can then render directly to the default framebuffer while the interface is quiet: the back buffer is not preserved, so mpv renders a direct picture again on every repaint, and three repaints without a new frame within a second (`render::gl_surface::Redraws`) return to the offscreen blit until a whole second passes without them; other views keep a full-sized offscreen target and restore egui's scissor before blitting. On macOS (`wgpu`/Metal), video always renders into the offscreen CGL FBO and 3-`IOSurface` ring (tracking in-flight Metal reads via `RenderPass::on_submitted_work_done`), sampling with UV cropping (`render::ring::scroll_uv_rect`) inside egui's clamped viewport and scissor rect so partially scrolled video keeps its aspect ratio. On every platform, fully clipped surfaces release the target and redraw from mpv on return, and waiting for a file does not allocate a target. |
 | Adaptive streaming | `watch::BufferPolicy` samples recent compressed bitrate at most every ten seconds. Resolution floors and 25% bitrate headroom stay within the selected byte ceilings. A buffering interruption, including one after a seek, restores those ceilings until a minute passes without buffering; adaptation then resumes. |
 | Aspect | Size from `Status::video_aspect` (`video-out-params/aspect`, after autorotate) |
 | Native integration | Pass Wayland/X11 display handles to mpv for hardware-decoding interop; the eframe fork exposes `CreationContext::get_proc_address` |
@@ -210,15 +235,17 @@ Closing it pauses playback; desktop Play returns via `App::show_playing`.
 completely out of view; returning sets `State::watch_scroll_to_video`.
 When both destinations queue the same surface in one viewport pass, the
 fully clipped callback yields to the visible one before touching mpv or GL.
-Without a visible destination the callback consumes due frames with a timed
+Without a visible destination the callback consumes due frames with a non-blocking
 mpv skip, without allocating or drawing a target. On return it redraws the
 retained frame even if paused and the framebuffer size has not changed.
 Pop-out picture-in-picture opens a deferred viewport (requesting always-on-top
-where supported). Wayland compositors can match its `oddeinr-pip` app ID.
-Alongside the in-window mini player, `player::pip` uses `eframe`'s `glow` backend;
-the backend shares one OpenGL context across viewports while switching surfaces,
-and `VideoSurface::set_viewport` routes `frame_ready` repaints to the active
-viewport.
+where supported). Wayland compositors can match its `youtfast-pip` app ID.
+Alongside the in-window mini player, `player::pip` uses `eframe`'s active
+backend (`glow` on Linux/Windows, sharing one OpenGL context across viewports;
+`wgpu`/Metal on macOS, sharing one `wgpu::Device` and `egui_wgpu::Renderer`
+across viewports while `VideoSurface` renders through its own offscreen CGL
+context and `IOSurface` ring), and `VideoSurface::set_viewport` routes
+`frame_ready` repaints to the active viewport.
 Client-event wakeups always target root, which drains them in `App::logic`.
 
 ```mermaid
@@ -226,7 +253,7 @@ stateDiagram-v2
     Inline: Inline Player (aspect-aware 16:9 box)
     Theater: Theater Mode (full content width)
     Fullscreen: Fullscreen Window
-    Mini: Floating Mini Player (PiP)
+    Mini: Floating Mini Player
 
     Inline --> Theater: Toggle theater mode
     Theater --> Inline: Return to standard
@@ -262,20 +289,29 @@ flowchart TB
 
 Arrows here show data/processing paths. The client pins its web version and
 user agent in source: no version discovery, disk cache or response reports.
-`visitorData` is fetched once per client; a refused client version requires a
-source update. Requests use English/US (`hl`, `gl`); history maps only exact
-Today/Yesterday headings to UTC dates, preserving other headings and account
-order when merging device resume metadata.
+`visitorData` comes from anonymous responses and is sent back with later
+anonymous requests; a refused client version requires a source update.
+Requests use English/US (`hl`, `gl`); history maps only exact
+Today/Yesterday headings to UTC dates, parses per-item watch progress into
+`HistoryRow::left`, and preserves account order when merging device resume
+metadata. When signed in, playback start and video card progress bars merge
+account and device progress through `oddeinr_logic::history::resume` (cached
+via `State::account_history_index` by generation and length, anchored to
+`State::history_requested_at`, and refreshed on view loads at most every
+5 minutes without probing when the YouTube request gate allows background
+requests). History rows use `State::watch_progress` so positions below
+`RESUME_MARGIN` still show a progress bar matching their timestamp note, while
+playback resume uses `State::resume_position`.
 
 | Parser/transport contract | Detail |
 |---|---|
-| Changing response layouts | `items::UnrecognisedItems` reports unknown list renderers; an empty parsed page warns instead of hiding a layout change |
+| Changing response layouts | `items::UnrecognisedItems` reports unknown renderers in video, channel, playlist and history listings (search, channel tabs, subscriptions, related), with a warning when a page yields nothing. Home, playlist contents and comments do not report, and a known renderer that fails to parse is dropped silently |
 | Channel pagination | `More::owner` fills missing channel identity/avatar, preserving collaborators' own identity |
 | Shorts owner metadata | Account-feed Shorts participate in channel blocking when an owner ID is present on the card or another copy of the same video; an ownerless Short can still be hidden individually. |
 | Comments | `commentSurfaceKey` resolves attachments and voice transcripts; written content wins over a transcript; thread priority marks pinned comments |
 | Continuations | Both endpoint and button forms can load comment replies/pages; authenticated continuations keep their session context |
 | Links in rich text | `Span` maps same-video timestamps, including `0:00`, to seeks; other video/channel/web links retain their target |
-| TLS | All transports use `reqwest`. InnerTube uses the OS verifier (`rustls-platform-verifier`, cached process-wide via `PLATFORM_TLS`); thumbnails, DeArrow, SponsorBlock and the updater use `oddeinr-http` with Mozilla roots, isolated from authenticated clients. Only thumbnails automatically follow redirects. The updater validates each destination. DIAL LAN HTTP reuses a plain client. |
+| TLS | All HTTP transports use `reqwest`. InnerTube uses the OS verifier (`rustls-platform-verifier`, cached process-wide via `PLATFORM_TLS`); thumbnails, DeArrow, SponsorBlock and the updater use `oddeinr-http` with Mozilla roots, isolated from authenticated clients. Among `oddeinr-http` users only thumbnails follow redirects; InnerTube follows them except to Google's `/sorry`. The updater validates each destination. DIAL LAN HTTP reuses a plain client. Google Cast v2 (`oddeinr-cast::castv2`) uses `tokio-rustls` on port 8009 with a module-local `SelfSigned` verifier strictly gated on `local_address(host)` and never carries cookies, accounts or Lounge tokens. |
 | History sync | Explicitly opt-in; one report per playback after two seconds of active play, bound to the session at playback start; HTTPS YouTube tracking hosts only, no redirects |
 | SponsorBlock | Off by default; requests use the first four hex digits of the video ID's SHA-256, never the full ID; per-category behaviors (`auto_skip`, `manual_skip`, `seek_bar_only`, `ignore`) apply to `skip` and `mute` segment actions |
 | DeArrow | Off by default; branding requests send the first four hex digits of the video ID's SHA-256, cap the decoded response at 1 MiB and keep only the selected branding in a bounded in-memory cache (`DEARROW_CACHE_LIMIT`); optional community thumbnails from `dearrow-thumb.ajay.app` send the video ID and are kept in memory only (`thumbs::is_memory_only`), never written to disk. Disabling thumbnails revokes their queued requests and outstanding replies; disabling both switches also revokes branding lookups |
@@ -298,8 +334,9 @@ YouTube transports. Never create an independent `Client::default_client()` for
 a backend feature. Account epochs still gate private results. InnerTube POSTs and GETs (including
 RSS, timed text and watch metadata) acquire permits before sending; new mpv
 loads, reloads and signed-in fallbacks use the same gate synchronously through
-`Backend`. A YouTube HTTP 429, bot check, Google `/sorry` redirect or an mpv
-`BotCheck` / `RateLimited` opens it. Existing requests can finish, but their
+`Backend`. A YouTube HTTP 429, InnerTube bot check, Google `/sorry` redirect,
+an mpv `RateLimited`, or an mpv `BotCheck` without a succeeding embedded-player
+or browser-session fallback opens it. Existing requests can finish, but their
 successes do not clear the pause. The delay doubles from 2 to 4, 8, 16 and 32
 minutes, then caps the local backoff at 60 minutes; a longer `Retry-After`
 header wins.
@@ -314,9 +351,16 @@ unlike automatic pagination; revealing already-loaded rows remains local.
 A successful probe closes the circuit; an inconclusive or cancelled probe
 releases the slot for another deliberate attempt, not for background traffic.
 A playback probe cancels its own mpv load after 45 seconds without a terminal
-result. A probe that hits the limit opens the circuit for the longer delay. After a playback
-bot check, the next admitted manual probe of that video uses the configured
-browser session if available. A recognized age restriction proves the probe
+result. A probe that hits the limit opens the circuit for the longer delay. When
+a signed-out playback load hits a bot check, the load first retries once through
+`web_embedded` (still signed out) and, if that fails and the same active account
+has a browser session, retries once immediately with that session — both under
+the same permit and probe deadline. On a browser-session recovery, playback
+remembers in memory to reuse the browser session for 30 minutes before probing
+signed out again. After a playback
+bot check that did pause the circuit, the next manual retry of that video still
+uses the configured browser session if available, even if another request closed
+the circuit first. A recognized age restriction proves the probe
 reached YouTube and closes the circuit; its signed-in fallback retains the
 intent of the original open. The backend sends account-independent status
 events to the app; the views only render the
@@ -372,11 +416,14 @@ bypass fresh cache entries to fetch new candidates. If local filters reject a
 cached Month page, a ranking-only load can use a cached Any-time page, and an
 explicit load can fetch that fallback if it is missing.
 
-At startup, `App::new` dispatches session restoration (`Command::Switch`) or
-the initial Home load before initializing libmpv and secondary background
-services so network/cache work overlaps with player setup. While an account
-sign-in or startup restore is in flight (`AccountState::SigningIn`), Home
-defers signed-out loads until the session resolves. While the visible For you
+At startup, `App::new` dispatches session restoration (`Command::Switch`) and
+the first view's load before initializing libmpv and secondary background
+services so network/cache work overlaps with player setup. That view is
+`State::start_view`: Home, or the first button the sidebar shows when
+`start_on_first_button` is on (Liked videos counts while a session is being
+restored). A link or search on the command line replaces it. While an account
+sign-in or startup restore is in flight (`AccountState::SigningIn`), Home,
+Subscriptions and Liked videos defer their loads until the session resolves. While the visible For you
 tab is still loading (including during a partial batch), Home defers the
 background subscription feed so RSS and Shorts traffic do not compete with
 recommendations, starting it once For you settles or immediately if the user
@@ -412,18 +459,19 @@ sequenceDiagram
 
 | Stored data | Location and guarantees |
 |---|---|
-| Library | `paths::Dirs::library`: device subscriptions, history/resume positions, Watch later, hidden videos and blocked channels, and device-only playlists (`local-` prefix, up to 200 playlists × 5,000 videos). Resume timestamps are pruned with history. Legacy device-scoped playlist IDs are replaced with randomly generated IDs and atomically saved at startup before syncing. |
+| Library | `paths::Dirs::library`: device subscriptions, history/resume positions, Watch later, hidden videos and blocked channels, open video tabs (`open_tabs`, device-only, bounded to `OPEN_TABS_LIMIT`, reopened in the background on launch and excluded from device sync and backups), and device-only playlists (`local-` prefix, up to 200 playlists × 5,000 videos). Resume timestamps are pruned with history. Legacy device-scoped playlist IDs are replaced with randomly generated IDs and atomically saved at startup before syncing. |
 | Feed filter persistence | Rebuild indexes on deserialization, keeping the newest 5,000 unique hidden video IDs and 1,000 unique blocked channels. |
-| Device sync | Optional peer-to-peer sync over Tailscale, NetBird, or private LAN addresses. Local addresses shown in Settings (`sync::local_sync_endpoints`) exclude container/VM bridges, classify VPN interfaces (Tailscale, NetBird, WireGuard, ZeroTier, generic VPN, or local network), and are refined off the UI thread from `tailscale`/`netbird status --json` (`DeviceSyncAddresses`) so macOS `utunN` and renamed adapters show the right VPN icon. `oddeinr-backend::sync::transport` completes a Noise `NNpsk0` handshake with a generated 256-bit pairing key before either endpoint sends an encrypted library snapshot. Without a peer address a round finds devices three ways: `sync::discovery` reads `tailscale status --json` and `netbird status --json` (parsed in `oddeinr-storage::sync`, output never logged); `sync::lan` broadcasts a 43-byte query on the listen port, answered on its own task by the listener's UDP socket (at most 16 answers a second, never waiting on the socket), with an HMAC-SHA-256 tag under the key over a random nonce, and replies bound to the query's nonce, so datagrams prove the key without revealing or linking it and replays answer nothing; and each snapshot's `peers` field shares the devices the sender completed exchanges with (private addresses only, at most 32; this tells other key holders your devices' private addresses), which the round contacts once more and an inbound exchange queues for the next round. Shared devices that don't answer are not retried for 10 minutes; with an address set, a device neither shares nor follows shared devices. Rounds try every candidate, eight exchanges at a time; the devices reached plus those that connected in during the round are remembered (up to 32), searches are reused for 10 minutes, and `DeviceSyncCompleted` carries one snapshot per device reached. Snapshots are capped at 64 MiB and tombstone maps at 2,000 entries each. Accounts, sessions, alert timestamps, and settings stay local. Reconfiguration cancels active exchanges and the app discards stale device-sync events using a generation independent of the YouTube session. |
-| Settings | `paths::Dirs::settings`: playback, appearance and other preferences; new persisted fields need `#[serde(default)]` |
+| Device sync | Optional peer-to-peer sync over Tailscale, NetBird, or private LAN addresses. A typed peer address is an IPv4 address or a host name; an IPv6 literal is refused like a missing address, since the listener is IPv4 only. Local addresses shown in Settings (`sync::local_sync_endpoints`) exclude container/VM bridges, classify VPN interfaces (Tailscale, NetBird, WireGuard, ZeroTier, generic VPN, or local network), and are refined off the UI thread from `tailscale`/`netbird status --json` (`DeviceSyncAddresses`) so macOS `utunN` and renamed adapters show the right VPN icon. `oddeinr-backend::sync::transport` completes a Noise `NNpsk0` handshake with a generated 256-bit pairing key before either endpoint sends an encrypted library snapshot. Without a peer address a round finds devices three ways: `sync::discovery` reads `tailscale status --json` and `netbird status --json` (parsed in `oddeinr-storage::sync`, output never logged); `sync::lan` broadcasts a 43-byte query on the listen port, answered on its own task by the listener's UDP socket (at most 16 answers a second, never waiting on the socket), with an HMAC-SHA-256 tag under the key over a random nonce, and replies bound to the query's nonce, so datagrams prove the key without revealing or linking it; a replayed reply is rejected, while a replayed query is still answered, within the rate limit; and each snapshot's `peers` field shares the devices the sender completed exchanges with (private addresses only, at most 32; this tells other key holders your devices' private addresses), which the round contacts once more and an inbound exchange queues for the next round. Shared devices that don't answer are not retried for 10 minutes; with an address set, a device neither shares nor follows shared devices. Rounds try every candidate, eight exchanges at a time; the devices reached plus those that connected in during the round are remembered (up to 32), searches are reused for 10 minutes, and `DeviceSyncCompleted` carries one snapshot per device reached. Snapshots are capped at 64 MiB and tombstone maps at 2,000 entries each. Accounts, sessions, alert timestamps, and settings stay local. Reconfiguration cancels active exchanges and the app discards stale device-sync events using a generation independent of the YouTube session. |
+| Settings | `paths::Dirs::settings`: playback, appearance, locally saved code-paired TVs (`linked_tvs`, capped at `MAX_LINKED_TVS`, never synced or exported) and other preferences; new persisted fields need `#[serde(default)]` |
 | Downloads | `paths::Dirs::downloads`: device-local restartable download queue and history (bounded to 500 records, evicting oldest Finished/Failed first and never active work), persisted through its own `SaveGate` and `App::on_exit` final save; partial files live in `<cache>/downloads/partial/<id>/` and saved thumbnails in `<data>/downloads/thumbnails/` |
 | Local recommendation cache | `paths::Dirs::recommendations_cache` (`<cache>/recommendations.json`): disposable `0o600` cache of up to 64 public local recommendation candidate pages (capped at 4 MiB, fresh for 30 min, stale preview up to 24 h), written with `write_atomic_cache`; corrupt or version-mismatched files are silently ignored |
 | Invalid input | Preserve invalid JSON/UTF-8 before defaults become writable; read failures or failed backups stop startup |
 | Atomic writes | Durable state rejects non-regular targets and synchronizes the file and parent directory on Unix (`write_atomic`); disposable thumbnail cache entries use atomic `0o600` temp-file rename without `fsync` (`write_atomic_cache`) |
 | Takeout | Parse/merge off the UI thread; subscriptions CSV uses column positions because headings are localized; history comes from `watch-history.json` |
 | Import bounds | 64 MiB; 20,000 unique subscriptions; latest 1,000 unique history entries; 5,000 Watch later entries. Bounds apply during parsing. Check `App::library_revision` from the import action before merging and again before applying results. Success counts include only rows retained by the merge. |
-| Library backup | Versioned JSON backup (subscriptions, history with resume positions and Watch later; never accounts, sessions or avatar URLs) and OPML 2.0 feeds for canonical YouTube channels. JSON exports must fit restore limits; both exports are written atomically off the UI thread outside managed save paths. || Image cache | One download shared by display/persistence; 4 MiB response, 4096 px per side, four million pixels; disk: 2,000 files / 128 MiB (`thumbs::is_memory_only` skips disk storage for DeArrow thumbnails) |
-| Image lifetime | `images::remote` forgets undrawn images after one minute; downloads are bounded by `thumbs::DOWNLOADS`, retry with backoff, and cannot recreate forgotten retry entries |
+| Library backup | Versioned JSON backup (subscriptions, history with resume positions and Watch later; never accounts, sessions or avatar URLs) and OPML 2.0 feeds for canonical YouTube channels. JSON exports must fit restore limits; both exports are written atomically off the UI thread outside managed save paths. |
+| Image cache | One download shared by display/persistence; 4 MiB response, 4096 px per side, four million pixels; disk: 2,000 files / 128 MiB (`thumbs::is_memory_only` skips disk storage for DeArrow thumbnails) |
+| Image lifetime | `images::sweep` forgets undrawn images after one minute; downloads are bounded by `thumbs::DOWNLOADS`, retry with backoff, and cannot recreate forgotten retry entries |
 | Kept thumbnails | `thumbs::cached` answers without waiting for a download turn |
 | Display budget | `images` admits up to 48 ordinary requests at once. Repairs go first in a batch; offscreen requests lose their queue position after 150 ms of newer visible passes. `ThumbnailInterest` cancels waits for disk or download permits, for YouTube and DeArrow thumbnails alike, not active transfers. A bounded worker resizes JPEG/PNG before upload, retaining compressed bytes for larger redraws; while a larger decode runs, the smaller texture stays on screen. The 32 MiB soft budget charges compressed bytes plus full source RGBA, evicting least recently drawn entries first while protecting the latest visible pass. |
 | Memory pressure | `oddeinr_mpv::memory_pressure` reads Linux `MemAvailable`, Windows `GlobalMemoryStatusEx` or macOS `kern.memorystatus_vm_pressure_level`; a backend worker samples it every ten seconds into an `AtomicBool` the interface reads each frame. Pressure begins below a tenth of installed memory available (256 MiB–1 GiB) and ends once 1.5 times that is available; macOS uses the kernel's own levels. Pressure sheds offscreen images and warm playback. Missing counters keep normal limits. |
@@ -457,7 +505,10 @@ sequenceDiagram
 ```
 
 Browser sign-in uses yt-dlp's Python cookie extractor through a pipe, never a
-file; cookies.txt import parses the user's chosen file. Browser sources can
+file; cookies.txt import parses the user's chosen file: the dialog runs without
+changing the session, and only the latest one's file signs in, unless a sign-in,
+switch or sign-out came after it. `AccountAdded` is device-local, so a stored
+account is listed after the session changed. Browser sources can
 include `browser:profile`; expired browser sessions can be read again on restore.
 Credential-store calls use `spawn_blocking` with a timeout. Each account has
 `youtube-session-<id>`; the legacy unnumbered entry migrates to account 1.
@@ -471,6 +522,8 @@ Cookies stay **only in the credential store and client memory**. They never
 enter library/settings files, caches, logs or error messages. Authentication
 failure invalidates private events from the **entire pending batch**, including
 ones preceding the failure; device imports and thumbnails remain independent.
+`PendingEvents` also checks the epoch before delivering each event: a file
+picker result can start a new sign-in partway through the batch.
 
 ## Downloads
 
@@ -534,19 +587,39 @@ a one-time notice) and completely independent of signed-in accounts:
 ```mermaid
 flowchart LR
     Action[Explicit cast action] --> Worker[Lazy serialized worker]
-    Worker --> Catt[catt helper]
-    Catt --> Cast[Google Cast TV]
-    Worker --> DIAL[DIAL discovery + app lifecycle]
+    Worker --> CastV2[Native Cast v2 TLS :8009]
+    CastV2 --> Cast[Google Cast TV]
+    Worker --> DIAL[mDNS/SSDP discovery + DIAL lifecycle]
     DIAL --> TV[Selected local TV]
     Worker --> Lounge[YouTube Lounge transport]
     Lounge --> Linked[Paired YouTube on TV screen]
     Hint[Samsung AirPlay advert] -. Discovery hint only .-> DIAL
 ```
 
-The worker is outside the interface and InnerTube session runtime. Discovery
-alone never starts playback, and an AirPlay advert never authorizes AirPlay
-transport. Lounge pairing IDs/tokens live only in its worker; account cookies,
-raw helper output, TV addresses and transport errors are not persisted.
+The worker runs outside the interface and InnerTube session runtime. Native
+Cast v2 (`castv2.rs`) probes port 8009, launches/joins YouTube (`233637DE`) to
+obtain its Lounge `screenId` via `urn:x-cast:com.google.youtube.mdx`, closes
+YouTube, and adjusts receiver volume; playback, seeking and SponsorBlock skips
+run over `lounge.rs` for all three routes. Stop closes only a session that is
+ours: the TV answered our `LAUNCH` with it, or confirmed our video playing.
+A broadcast can complete a partial launch reply only for the same session ID.
+Otherwise it ends the local cast without sending STOP, and the TV may keep the
+YouTube app open. A new cast joins whatever YouTube session the TV shows, and
+replaces one whose screen expired; sending another video goes back only to the
+session that was ours, or launches a new one. When port 8009 fails, Stop falls
+back to a Lounge `stopVideo`, which does not identify the Cast session. Its
+`SelfSigned` verifier stays confined to `castv2.rs` (checked by
+`tools/http_check.py`) and every connection checks `local_address(host)` first.
+Discovery alone never starts playback, and an AirPlay advert never authorizes
+AirPlay transport. While connected to a TV, opening videos routes directly to
+the TV, player/miniplayer/PiP/MPRIS (`now_playing`) controls forward to it, and
+disconnecting or stopping restores the TV's position locally without
+auto-playing. If the paused local load fails during the handoff, it is
+reloaded on return instead of interrupting the TV controls with a retry.
+Lounge tokens live only in worker memory; only explicitly
+code-paired TV screen IDs and names are stored locally in `Settings::linked_tvs`
+(with a **Forget** action). Account cookies, TV LAN addresses and raw transport
+errors are never persisted or logged.
 
 ## Desktop and view conventions
 
@@ -592,14 +665,14 @@ flowchart LR
 | Font memory | Loaded face bytes are shared for the process lifetime; tests/demo may use synchronous `theme::install_fonts` |
 | Character coverage | `coverage` puts the bundled monochrome Noto Emoji right behind the interface face, a 14-glyph OpenMoji subset for Unicode 16/17 (`tools/emoji_supplement.py`) after Noto, and the bundled Noto fallback (`tools/fonts.py`) last in every family, to cover emoji through Unicode 17, "small caps", styled letters, symbols and common kaomoji without relying on installed fonts for those glyphs; `App::new` adds fastframe-emoji's plugin, which paints the platform's colour emoji over the monochrome glyphs (not in the demo) |
 | Media controls | `now_playing` maps desktop commands to `Action`; Linux uses MPRIS; `SeekBy` uses seconds and `SetVolume` uses percentages |
-| Notifications | Popup and full page share a visit snapshot and mark-seen action; new arrivals join the open snapshot; `logic::alerts` compares seen/notified stamps, backend schedules checks and off-thread notifications |
+| Notifications | Popup and full page share a visit snapshot and mark-seen action; new arrivals join the open snapshot; `logic::alerts` decides by the seen/notified upload IDs kept in the library (the newest `ALERT_IDS_LIMIT` of each, device-only) because estimated dates move: it lists up to 100 uploads dated after the last look and announces the ones not told yet, less than a day behind the last notification (an ID pushed out of the memory by newer ones can be told again); a library without IDs takes what its stamps cover as known; backend schedules checks and off-thread notifications |
 | Local recommendations | `logic::recommend` blends history-related videos with optional signed-out topic searches (preset chips and opted-in custom terms) when account recommendations are unavailable or overridden |
 | Rich text | `widgets` uses glyph logical rectangles for links; `Action::OpenUrl` enforces scheme restrictions; eframe's `links` feature is required |
 | Idle rendering | `hover_fade` / `press_fade` request frames only during animation, using the style's `animation_time` |
 | Shared page layout | Settings and Account use the same centered column/cards; index position and scroll selection remain view state in egui memory |
 | Keyboard input | The shell routes keys before layout. Editors retain Escape through focus loss, and grids use the preceding frame’s column count and group boundaries. The detached viewport reads mute and volume from the PiP snapshot and queues actions through the bridge. |
 | Command palette | `ui::palette` (`Ctrl+K` / `Cmd+K`) fuzzy-matches in-memory commands without network requests. When nothing matches, only an explicit search button or Ctrl/Cmd+Enter submits the query to YouTube. Command key events are reserved before drawing the background, then applied to the matching items after the palette editor processes its text input. |
-| Updater | GitHub Releases → install-method detection (`LinuxNative`, `ArchPacman`, `WindowsSetup`, `WindowsPortable`, `MacosBundle`, `Flatpak`) → validated redirects, retries, SHA-256 check against `checksums.txt`, and pre-swap binary/package verification → atomic install (or Windows post-exit apply) and one-click restart; unattended minor/patch updates apply only when non-interactive |
+| Updater | GitHub Releases → install-method detection (`LinuxNative`, `ArchPacman`, `WindowsSetup`, `WindowsPortable`, `MacosBundle`, `Flatpak`) → validated redirects, retries, SHA-256 check against `checksums.txt`, and pre-swap binary/package verification (Windows `setup.exe`: SHA-256 only) → atomic install (or Windows post-exit apply) and one-click restart; unattended minor/patch updates apply only when non-interactive |
 | Offline demo | `demo` has no backend, keyring, user files, network, media controls or single-instance channel |
 | Desktop icons | `tools/icons.py` generates Windows/macOS icons from SVG; Windows `build.rs` invokes windres directly, including MSVC-host/GNU-target runners. The window icon reuses the 24 and 128 px PNGs stored in `packaging/icons/oddeinr.ico` |
 

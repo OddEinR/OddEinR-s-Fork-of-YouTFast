@@ -3,12 +3,28 @@
 
 use super::preload::prepare_slot_for_warm;
 use super::{
-    App, BufferPolicy, Command, CommentsKey, DETAILS_FRESH, DirectFallback, Fetch, Instant, Mpv,
-    Page, PlaybackRequest, State, Video, View, WarmSlot, apply_playback_buffer, history_sync, mpv,
-    player, take_bot_check_retry, util,
+    App, BotCheckRecovery, BufferPolicy, Command, CommentsKey, DETAILS_FRESH, DirectFallback,
+    Fetch, Instant, Mpv, Page, PlaybackRequest, State, Video, View, WarmSlot,
+    apply_playback_buffer, history_sync, mpv, player, util,
 };
 use crate::navigation::Location;
 use oddeinr_logic::warm_pool::AcquireResult;
+use oddeinr_youtube::backoff::RequestPermit;
+
+/// Loads an admitted video no one is retrying, through the browser's session
+/// while a bot check still requires it.
+pub(super) fn load_in_session(
+    player: &mut Mpv,
+    bot_check: &mut BotCheckRecovery,
+    permit: &RequestPermit,
+    video_id: &str,
+    url: &str,
+    start: Option<f64>,
+    now: Instant,
+) -> Result<(), mpv::Error> {
+    let session = bot_check.select_session(video_id, permit, player, now);
+    player.load_with_browser_session(url, start, session.uses_browser_session())
+}
 
 /// How a video open was triggered, which decides what Back returns to.
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -66,12 +82,15 @@ impl App {
     }
 
     pub(crate) fn open_video(&mut self, mut video: Video, allow_probe: bool, origin: OpenOrigin) {
-        let local_file = (!video.live)
+        let casting_to_tv = self.state.cast.can_open_on_tv();
+        let local_file = (!video.live && !casting_to_tv)
             .then(|| self.state.local_download_file(&video.id))
             .flatten();
-        let warm_hit =
-            !video.live && self.player.is_some() && self.warm_pool.contains_warm(&video.id);
-        let admission = if warm_hit || local_file.is_some() {
+        let warm_hit = !casting_to_tv
+            && !video.live
+            && self.player.is_some()
+            && self.warm_pool.contains_warm(&video.id);
+        let admission = if casting_to_tv || warm_hit || local_file.is_some() {
             None
         } else {
             self.player
@@ -95,7 +114,8 @@ impl App {
             .is_some_and(|p| self.state.carried_mute(p.status().muted));
         self.clear_sponsor_mute();
         let outgoing_live = self.state.watching_live();
-        let outgoing_loaded = self.player.as_ref().is_some_and(Mpv::has_loaded_file)
+        let outgoing_loaded = !self.cast_local_skipped
+            && self.player.as_ref().is_some_and(Mpv::has_loaded_file)
             && self.state.player_error.is_none();
         let keep_outgoing = matches!(origin, OpenOrigin::Tab)
             || self.state.video_tabs.will_keep_active_on_open(&video.id);
@@ -273,7 +293,7 @@ impl App {
         let start = playback_snapshot
             .as_ref()
             .and_then(|p| p.position)
-            .or_else(|| self.state.library.resume_position(&video.id));
+            .or_else(|| self.state.resume_position(&video.id));
         let restore_paused = playback_snapshot.as_ref().is_some_and(|p| p.paused);
         self.state
             .record_watch_for_feed(video.clone(), util::now(), &mut self.generations);
@@ -316,6 +336,7 @@ impl App {
         self.applied_speed_live = video.live;
         self.speed_channel_applied = !video.live && video.channel_id.is_some();
         let looping = self.state.playback_loop || self.state.loops_short(&video);
+        self.cast_local_skipped = casting_to_tv;
         if let Some(player) = &mut self.player {
             apply_playback_buffer(player, self.state.settings.playback_buffer);
             if let Err(error) = player.set_volume(self.state.settings.volume) {
@@ -342,7 +363,16 @@ impl App {
             if let Err(error) = player.set_speed(initial_speed) {
                 log::warn!("mpv: {error}");
             }
-            if promoted_warm {
+            if casting_to_tv {
+                // Keep local mpv quiet while the video opens directly on the TV.
+                if let Err(error) = player.set_paused(true) {
+                    log::warn!("mpv: {error}");
+                }
+                self.playback_request = None;
+                self.state.player_error = None;
+                self.state.playing_local = false;
+                self.cast_local_skipped = true;
+            } else if promoted_warm {
                 self.playback_request = None;
                 self.state.player_error = None;
                 self.active_streams = cached_streams;
@@ -356,12 +386,11 @@ impl App {
                 self.state.playing_local = false;
                 match admission.expect("playback admission requires a player") {
                     Ok(request) => {
-                        let signed_in = take_bot_check_retry(
-                            &mut self.bot_checked_videos,
-                            &video.id,
-                            &request,
-                            player,
-                        );
+                        let now = Instant::now();
+                        let session = self
+                            .bot_check
+                            .select_session(&video.id, &request, player, now);
+                        let signed_in = session.uses_browser_session();
                         // Skip direct stream reuse when captions are enabled so
                         // yt-dlp still supplies YouTube subtitle tracks to mpv.
                         let direct_streams =
@@ -408,12 +437,14 @@ impl App {
                             }
                         }
                         self.playback_request = self.state.player_error.is_none().then(|| {
-                            PlaybackRequest::new(
+                            let mut playback = PlaybackRequest::new(
                                 player.load_id(),
                                 request,
-                                Instant::now(),
+                                now,
                                 self.backend.context(),
-                            )
+                            );
+                            playback.bot_check_retry = session.bot_check_retry();
+                            playback
                         });
                     }
                     Err(message) => {
@@ -428,7 +459,11 @@ impl App {
             }
         }
         let id = video.id.clone();
+        let tv_video = video.clone();
         self.state.watching = Some(video);
+        if casting_to_tv {
+            self.open_video_on_tv(None, &tv_video, start.unwrap_or(0.0));
+        }
         self.state.save_targets = Fetch::Idle;
         self.state.share_at_time = false;
         self.state.extras = Fetch::Idle;
@@ -467,6 +502,61 @@ impl App {
                 }
             }
         }
+    }
+
+    /// Loads `video` paused when returning from a TV without a usable local load.
+    pub(crate) fn load_watching_local_paused(&mut self, video: &Video, start: Option<f64>) {
+        self.playback_deferred = false;
+        let local_file = (!video.live)
+            .then(|| self.state.local_download_file(&video.id))
+            .flatten();
+        if let Some(local_path) = local_file {
+            if let Some(surface) = &self.surface {
+                surface.forget();
+            }
+            self.queue_local_playback(&video.id, local_path, start, true);
+            return;
+        }
+        let Some(player) = &mut self.player else {
+            return;
+        };
+        let request = match self.backend.begin_playback(false) {
+            Ok(request) => request,
+            Err(message) => {
+                if let Err(error) = player.stop() {
+                    log::warn!("mpv: {error}");
+                }
+                self.playback_request = None;
+                self.playback_deferred = true;
+                self.state.player_error = Some(message.into());
+                return;
+            }
+        };
+        if let Some(surface) = &self.surface {
+            surface.forget();
+        }
+        self.state.playing_local = false;
+        let now = Instant::now();
+        self.state.player_error = load_in_session(
+            player,
+            &mut self.bot_check,
+            &request,
+            &video.id,
+            &video.url(),
+            start,
+            now,
+        )
+        .err()
+        .map(|error| error.to_string());
+        if self.state.player_error.is_none()
+            && let Err(error) = player.set_paused(true)
+        {
+            log::warn!("mpv: {error}");
+        }
+        self.playback_request =
+            self.state.player_error.is_none().then(|| {
+                PlaybackRequest::new(player.load_id(), request, now, self.backend.context())
+            });
     }
 }
 

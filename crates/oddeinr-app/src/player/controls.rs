@@ -8,6 +8,24 @@ use super::{
     watch,
 };
 
+/// Where a retry starts: the position reached, else where the video was
+/// left. A failed load leaves mpv at 0, a load stopped for a deadline or a
+/// pause (`deferred`) has no position, and a live stream has no place to
+/// return to.
+pub(super) fn retry_start(
+    deferred: bool,
+    position: f64,
+    resume: Option<f64>,
+    live: bool,
+) -> Option<f64> {
+    if live {
+        return None;
+    }
+    Some(position)
+        .filter(|&position| !deferred && position > 0.0)
+        .or(resume)
+}
+
 impl App {
     pub(crate) fn move_queue(&mut self, from: usize, to: usize) {
         reorder_queue(&mut self.state.queue, from, to);
@@ -18,6 +36,7 @@ impl App {
     /// replacing its queue/source list.
     pub(crate) fn retry_playback(&mut self) {
         self.local_playback_generation += 1;
+        self.cast_local_skipped = false;
         let Some(video) = &self.state.watching else {
             return;
         };
@@ -31,12 +50,12 @@ impl App {
             if let Some(surface) = &self.surface {
                 surface.forget();
             }
-            let start = if self.playback_deferred {
-                self.playback_deferred = false;
-                self.state.library.resume_position(&video.id)
-            } else {
-                Some(player.status().position.max(0.0))
-            };
+            let start = retry_start(
+                std::mem::take(&mut self.playback_deferred),
+                player.status().position,
+                self.state.resume_position(&video.id),
+                video.live,
+            );
             let id = video.id.clone();
             self.queue_local_playback(&id, local_path, start, false);
             return;
@@ -52,31 +71,23 @@ impl App {
         if let Some(surface) = &self.surface {
             surface.forget();
         }
-        let signed_in =
-            watch::take_bot_check_retry(&mut self.bot_checked_videos, &video.id, &request, player);
-        let result = if self.playback_deferred {
-            self.playback_deferred = false;
-            let start = (!video.live)
-                .then(|| self.state.library.resume_position(&video.id))
-                .flatten();
-            player.load_with_browser_session(&video.url(), start, signed_in)
-        } else if signed_in {
-            player.load_with_browser_session(
-                &video.url(),
-                Some(player.status().position.max(0.0)),
-                true,
-            )
-        } else {
-            player.reload(&video.url(), player.status().position.max(0.0), false)
-        };
+        let now = Instant::now();
+        let session = self
+            .bot_check
+            .select_session(&video.id, &request, player, now);
+        let start = retry_start(
+            std::mem::take(&mut self.playback_deferred),
+            player.status().position,
+            self.state.resume_position(&video.id),
+            video.live,
+        );
+        let result = watch::load_retry_playback(player, &video.url(), start, session);
         self.state.player_error = result.err().map(|error| error.to_string());
         self.playback_request = self.state.player_error.is_none().then(|| {
-            watch::PlaybackRequest::new(
-                player.load_id(),
-                request,
-                Instant::now(),
-                self.backend.context(),
-            )
+            let mut playback =
+                watch::PlaybackRequest::new(player.load_id(), request, now, self.backend.context());
+            playback.bot_check_retry = session.bot_check_retry();
+            playback
         });
     }
 
@@ -154,7 +165,18 @@ impl App {
         }
     }
 
-    pub(crate) fn toggle_mute(&mut self) {
+    pub(crate) fn toggle_mute(&mut self, ctx: &egui::Context) {
+        if self.controls_watching_tv()
+            && let Some(session) = self.state.cast.session.as_ref()
+        {
+            let muted = !session.muted.unwrap_or(false);
+            // Flush any debounced volume change before muting so a later
+            // volume dispatch does not immediately unmute the TV.
+            self.flush_tv_volume(ctx);
+            self.cast_control(ctx, oddeinr_cast::Control::SetMuted(muted));
+            self.show_osd(if muted { "Muted" } else { "Unmuted" }.to_owned());
+            return;
+        }
         let Some(status) = self.player.as_ref().map(|player| player.status()) else {
             return;
         };
@@ -165,7 +187,18 @@ impl App {
         self.show_osd(if unmute { "Unmuted" } else { "Muted" }.to_owned());
     }
 
-    pub(crate) fn seek_fraction(&mut self, fraction: f64) {
+    pub(crate) fn seek_fraction(&mut self, ctx: &egui::Context, fraction: f64) {
+        if self.controls_watching_tv() {
+            if let Some(status) = self.effective_status()
+                && status.duration > 0.0
+                && !self.state.watching_live()
+            {
+                let seconds = self.clamp_tv_seek(status.duration * fraction.clamp(0.0, 1.0));
+                self.cast_control(ctx, oddeinr_cast::Control::SeekTo(seconds.round() as u32));
+                self.media.seeked(seconds);
+            }
+            return;
+        }
         let Some(status) = self.player.as_ref().map(Mpv::status) else {
             return;
         };
@@ -360,9 +393,13 @@ impl App {
         }
     }
 
-    pub(crate) fn close_mini_player(&mut self) {
-        self.remember_position();
-        self.with_player(|player| player.set_paused(true));
+    pub(crate) fn close_mini_player(&mut self, ctx: &egui::Context) {
+        if self.controls_watching_tv() {
+            self.cast_control(ctx, oddeinr_cast::Control::Pause);
+        } else {
+            self.remember_position();
+            self.with_player(|player| player.set_paused(true));
+        }
         self.state.mini_closed = true;
         self.state.playing_waiting = None;
         self.state.autoplay = None;
@@ -411,8 +448,14 @@ impl App {
         ctx.send_viewport_cmd_to(pip_id, egui::ViewportCommand::Visible(false));
         ctx.send_viewport_cmd_to(pip_id, egui::ViewportCommand::Close);
         if pause {
-            self.remember_position();
-            pause_closed_pip(&mut self.state, self.player.as_ref());
+            if self.controls_watching_tv() {
+                self.cast_control(ctx, oddeinr_cast::Control::Pause);
+                self.state.playing_waiting = None;
+                self.state.autoplay = None;
+            } else {
+                self.remember_position();
+                pause_closed_pip(&mut self.state, self.player.as_ref());
+            }
         }
         ctx.request_repaint();
     }
@@ -430,11 +473,10 @@ impl App {
                 d.get_temp::<bool>(egui::Id::unique("synthetic-images"))
                     .unwrap_or(false)
             });
-        self.state.pip_bridge.sync(
-            &self.state,
-            self.player.as_ref().map(Mpv::status),
-            demo_synthetic,
-        )
+        let status = self.effective_status();
+        self.state
+            .pip_bridge
+            .sync(&self.state, status.as_deref(), demo_synthetic)
     }
 
     /// Each frame: the countdown to the next video, SponsorBlock's skips,

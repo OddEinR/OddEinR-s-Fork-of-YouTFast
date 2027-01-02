@@ -8,11 +8,128 @@ are the distribution record.
 
 ## [Unreleased]
 
-## [0.15.0] - 2026-12-22
+## [0.16.0] - 2027-01-02
+
+### Added
+
+- Settings → Sidebar → **Start on the first button** opens the first button the
+  sidebar shows at launch instead of Home (off by default).
+- When YouTube asks for a bot check on signed-out playback, retry that video
+  once through yt-dlp's embedded YouTube player (`web_embedded`), still signed
+  out, before falling back to a configured browser session or pausing requests.
+  Quality changes keep the client that opened the video; downloads remain
+  unaffected.
+
+### Fixed
+
+- Subscriptions and Liked videos wait for an account that is still signing in
+  instead of loading signed out first.
+- Subscriptions, History, Watch later and Playlists show as loading while an
+  account signs in, instead of suggesting that nothing was saved yet.
+- When a signed-out playback bot check still fails after the embedded-player
+  retry, retry once immediately through the active browser account's session
+  without pausing the app, reuse that session for playback for 30 minutes before
+  probing signed out again, keep manual browser-session retries after another
+  request closes the cooldown circuit, and clarify the bot-check player error
+  message. Signed-out usage, `cookies.txt` accounts and downloads remain
+  unaffected.
+- Show ten interface texts that stayed in English in every other language, among
+  them **Hide watched**, **On this device**, **Unblock** and **Link TV**.
+- Media keys and the desktop's media controls work again in the Flatpak on
+  Ubuntu 24.04, Linux Mint 22 and other systems with an older Flatpak. They
+  stopped working in 0.15.0.
+- The Flatpak can show desktop notifications: it lacked the permission to reach
+  the desktop's notification service.
+- Emoji are sharp at every size, and those newer than Windows 10's own emoji
+  font show their picture instead of an empty box.
+- A touchpad glide ends when the pointer moves to another pane.
+- On Windows, Chinese, Japanese and Korean text uses the system's own fonts
+  first, so another installed font no longer leaves characters blank.
+- The same upload no longer notifies again, or returns as unread, because its
+  estimated date moved; one that reaches the feed late, less than a day behind
+  the last notification and newer than your last look, is still announced; and
+  checks follow the chosen interval instead of reusing the Home feed for 15
+  minutes. Updating can repeat one notification.
+- Cancelling the cookies.txt dialog no longer signs you out, and only the file
+  of the latest dialog signs in. An account whose session was stored is listed
+  even when another sign-in started meanwhile.
+  A new sign-in also discards pending ratings and playlist choices from the
+  previous account.
+- **Retry** resumes where the video was left after it failed to open, and
+  returns to the live edge of a live stream.
+- Show the error when a video resumed from another tab fails, instead of
+  leaving the player blank. If the TV is playing, a local failure instead
+  reloads the video paused when you return to the computer.
+- Restoring a backup no longer marks videos that were never started as finished.
+- **Stop** on Google Cast closes only a YouTube session opened for OddEinR or
+  one where the TV confirmed playback of its video. Sending another video no longer
+  moves into a session that another device opened in its place.
+- Coming back from a TV uses the browser session while YouTube's bot check
+  still requires it, and the check is also recognised when YouTube writes it
+  with a typographic apostrophe.
+- Refreshing a playlist after a request pause retries YouTube when signed out.
+- Switching accounts also clears the Up next list kept by background video tabs,
+  and loading more history no longer stops its background refresh.
+- Pausing downloads right after cancelling one no longer leaves its files behind.
+- Home and playlist cards in YouTube's older layout keep their publish date, and
+  the ones YouTube marks as Shorts are recognised.
+- Player, cookies.txt, export and download-save errors show in the interface
+  language, and an invalid cookies.txt or missing Python is reported as such.
+- The local log names the YouTube item types the app does not recognise.
+- **Loop video** is no longer ticked for a Short played from a playlist,
+  SponsorBlock colours in Settings match the seek bar, and the shortcuts list
+  shows `h` / `l` for grid columns.
 
 ### Changed
 
-- Sharp corners, easier recommendation controls, and releases from the OddEinR fork.
+- In local For you recommendations, a finished video counts more than a partly
+  watched one.
+- Device sync refuses IPv6 addresses, which never connected, and no longer
+  blames the pairing key whenever the other device closes the connection.
+
+### Security
+
+- Updated `zbus` to 5.19.3 and `zvariant` to 5.15.2 for
+  [RUSTSEC-2026-0724](https://rustsec.org/advisories/RUSTSEC-2026-0724),
+  [RUSTSEC-2026-0740](https://rustsec.org/advisories/RUSTSEC-2026-0740),
+  [RUSTSEC-2026-0741](https://rustsec.org/advisories/RUSTSEC-2026-0741) and
+  [RUSTSEC-2026-0752](https://rustsec.org/advisories/RUSTSEC-2026-0752). On
+  Linux, another program in the user's session could make OddEinR use up
+  memory, stop, or lose its media keys and notifications.
+
+## [0.15.0] - 2026-12-25
+
+### Added
+
+- Remember open video tabs across launches and reopen them in the background without autoplaying.
+- Resume videos from your YouTube account watch history and display account watch progress on video cards when signed in.
+- Native Google Cast v2 support (TLS over port 8009 with mDNS discovery, IP
+  probing, YouTube app launch/join, volume control, and Lounge playback) without
+  requiring an external `catt` installation.
+- While connected to a TV, opening videos plays them directly on the TV,
+  player, miniplayer, picture-in-picture and desktop media-key controls forward
+  to the TV, and disconnecting or stopping restores the TV's playback position
+  locally (paused).
+- Code-paired TVs are saved locally across restarts and can be removed at any
+  time with **Forget**.
+
+### Changed
+
+- Removed the external `catt` helper requirement for Google Cast; SponsorBlock
+  TV skipping now uses Lounge advertisement-aware playback telemetry across
+  Google Cast, DIAL and code-paired TVs.
+- On macOS, the interface now renders through `wgpu`/Metal instead of OpenGL,
+  bridging `libmpv` (with VideoToolbox hardware decoding) through a dedicated
+  CGL context and a fence-synchronized three-`IOSurface` ring buffer with sRGB
+  color-space presentation. Linux and Windows continue to use OpenGL (`glow`).
+
+### Fixed
+
+- Videos published by several channels together show their channel again.
+- Disable libmpv's clipboard backend to avoid 100% CPU usage on Wayland after copying images.
+- Keep scrolling and interface animations smooth while video plays by rendering libmpv frames without blocking the UI thread.
+- **macOS**: prepend Homebrew's bin directories to `PATH` at startup so Dock and Finder launches find `yt-dlp`, and set OddEinR's bundle ID before desktop notifications to avoid the `use_default` AppleScript prompt.
+- Do not reopen the window in full screen if the application was closed while watching a video in full screen.
 
 ## [0.14.0] - 2026-12-17
 
@@ -648,7 +765,9 @@ macOS Apple Silicon. Interactive Windows/macOS qualification is still pending.
 These exclusions are scope decisions, not completed features promised for a
 specific next version. See [ROADMAP.md](ROADMAP.md) for follow-up gates.
 
-[Unreleased]: https://github.com/bcosta19/youtfast/compare/v0.14.0...HEAD
+[Unreleased]: https://github.com/bcosta19/youtfast/compare/v0.16.0...HEAD
+[0.16.0]: https://github.com/bcosta19/youtfast/compare/v0.15.0...v0.16.0
+[0.15.0]: https://github.com/bcosta19/youtfast/compare/v0.14.0...v0.15.0
 [0.14.0]: https://github.com/bcosta19/youtfast/compare/v0.13.1...v0.14.0
 [0.13.1]: https://github.com/bcosta19/youtfast/compare/v0.13.0...v0.13.1
 [0.13.0]: https://github.com/bcosta19/youtfast/compare/v0.12.0...v0.13.0

@@ -58,7 +58,7 @@ cargo run --locked --release -- "rust egui"                      # or search
 | Ctrl/Cmd+Enter, Q, W, X | On a video cursor, open a tab, enqueue, toggle Watch later, select |
 | S, =, Enter, Shift+Esc | Skip offered segment, reset speed, play now during countdown, close mini player |
 
-The palette also finds channels, tabs and local playlists. With no match, use Ctrl/Cmd+Enter to search YouTube explicitly. Drag tabs to reorder them or right-click for options. Reopening restores only the video in the same account session, using normal resume rules.
+The palette also finds channels, tabs and local playlists. With no match, use Ctrl/Cmd+Enter to search YouTube explicitly. Drag tabs to reorder them or right-click for options. Reopening restores only the video in the same account session, using normal resume rules. Open video tabs (up to 50) are saved on this device and reopened in the background on launch without autoplaying; they are excluded from backups and device sync.
 
 Hold Space during playback for temporary 2×. Use the wheel over volume controls or in full screen. In PiP, use M, arrows, J/L, P to return or Esc to close. In Cast, Enter submits the focused field and Esc closes the picker. Clearing history, the queue, hidden videos or channel speeds requires confirmation.
 
@@ -106,6 +106,9 @@ Settings → Sidebar chooses which sidebar buttons are shown and their order
 cannot be hidden. Liked videos still appears only when signed in; Playlists is
 available both signed out (showing device playlists) and signed in.
 The number keys 1 to 9 open the buttons as the sidebar shows them.
+Start on the first button, in the same group, makes YouTFast open the first
+button shown there at launch instead of Home. It is off by default, and a link
+or search given on the command line still opens first.
 
 Settings → Playback → Miniplayer while scrolling keeps a video visible in the
 corner miniplayer when you scroll past it to read comments. It is off by default.
@@ -196,29 +199,14 @@ window already open instead of opening another.
 
 ## Cast to TV
 
-The TV picker supports three paths. YouTube TVs with DIAL/Lounge use native
-networking and do not require a helper. This includes Samsung, LG, Roku, Fire
-TV and Android/Google TV models that expose YouTube over DIAL; when a TV offers
-both DIAL and Google Cast, the picker keeps both connection options. Local
-IP addresses distinguish TVs with the same name. Any device
-whose YouTube app shows **Link with TV code** (Apple TV, game consoles, a TV on
-another network or behind guest-network isolation) can be linked with that
-code instead. Google Cast support is optional and uses
-[`catt`](https://github.com/skorokithakis/catt) installed separately on `PATH`.
-For example, if you already use pipx, install it with `pipx install catt`.
-Follow catt's installation instructions for your operating system, check
-`catt --version` in the environment that launches OER-YT, then restart
-OER-YT if you changed `PATH`. On Windows, OER-YT also finds catt where
-pip (`pip install --user catt`) and pipx (`pipx install catt`) put it —
-`%APPDATA%\Python\Python3*\Scripts` and `%USERPROFILE%\.local\bin`, folders
-that are not on the `PATH` a desktop application inherits — so either
-command is enough, and a running OER-YT finds it at the next search.
-While catt is missing, the picker shows that as guidance beside the results
-instead of a failed search; the IP-address and TV-code routes need no helper.
-OER-YT never installs the helper automatically.
-The helper and its Python dependencies are not bundled in release archives.
-Flatpak cannot use an arbitrary host helper; this integration is not yet
-qualified for the Flatpak package.
+The TV picker supports three native paths with no external helper required:
+Google Cast (Cast v2 over TLS on port 8009), YouTube DIAL (including Samsung,
+LG, Roku, Fire TV and Android/Google TV models exposing YouTube over DIAL), and
+**Link with TV code** for any device whose YouTube app shows a 12-digit pairing
+code (Apple TV, game consoles, or a TV on another network or behind
+guest-network isolation). When a TV offers both DIAL and Google Cast, the picker
+keeps both connection options. Local IP addresses distinguish TVs with the same
+name.
 
 1. Turn on the TV or Chromecast and connect it to the computer's local network.
    Guest-network isolation and blocked multicast can prevent discovery; the
@@ -226,84 +214,86 @@ qualified for the Flatpak package.
    bridges do not hide the TV's network. On Windows, the firewall can drop the
    TVs' replies to a network-wide search: allow OER-YT when Windows asks, or
    use the IP or TV-code options below. This version accepts private/link-local
-   IP addresses. Google Cast uses port 8009; YouTube DIAL uses the endpoint
-   advertised by the TV.
-2. Open a YouTube video in OER-YT and click **Cast to TV** beside **Audio only**
+   IPv4 and unique-local IPv6 addresses. Google Cast uses port 8009; YouTube
+   DIAL uses the endpoint advertised by the TV.
+2. Open a YouTube video in OddEinR and click **Cast to TV** beside **Audio only**
    in the player controls, or use the button in the top bar.
    Discovery runs only when you open the picker for the first time or press
    **Search for TVs**; there is no background network scan.
-   YouTube TVs are discovered through SSDP and verified DIAL endpoints;
-   AirPlay and Google Cast announcements are also checked for YouTube DIAL
-   support. If a TV is missing, enter its IP under **Find a YouTube TV by IP
-   address** and press **Find TV**. Manual lookup asks that address for its
-   DIAL endpoint, then tries the common paths on ports 8080, 8008 and 8060.
-   No app is launched during discovery or IP lookup.
+   Google Cast receivers are discovered over mDNS (`_googlecast._tcp.local.`),
+   while YouTube DIAL TVs are discovered through SSDP and verified DIAL
+   endpoints (with AirPlay and Google Cast announcements used as discovery hints
+   only). If a TV is missing, enter its IP under **Find a YouTube TV by IP
+   address** and press **Find TV**: manual lookup probes both DIAL and Google
+   Cast on port 8009 without launching any app.
    To link with a code, open YouTube on the TV, then **Settings → Link with TV
    code**, type the 12-digit code under **Link a TV with a code** and press
-   **Link TV**. The code is used once and not kept; the linked TV is reached
-   through YouTube's servers and stays in the list until OER-YT exits.
-3. Choose the device. OER-YT sends the canonical video link and the local
-   position rounded down to whole seconds. Live videos request the live edge.
-   The local player keeps playing until the TV reports the requested video
-   in the playing state, waiting up to a minute for ads and the TV's account
-   picker. For DIAL, choosing the TV joins its YouTube app when it is already
-   open, or opens it, and establishes an in-memory Lounge connection; an idle
-   connection is renewed automatically. If the TV asks you to sign in, pick an
-   account or watch as a guest, choose on the TV; OER-YT never handles that
-   login.
-   A late confirmation never pauses another local
-   video, including a newly opened playback of the same video.
-4. Use the panel's explicit TV controls: play, pause, back/forward ten seconds,
-   volume down/up ten percentage points, and **Stop on TV**. Commands are sent
-   one at a time; the panel does not continuously synchronize TV status.
-5. Closing the panel just hides it. Reopen it from the top bar to control the
-   same target. **Disconnect; keep TV playing**, or exiting OER-YT, leaves
-   playback on the TV and discards the in-memory control session. **Stop on
-   TV** asks a Cast receiver to stop, or closes the DIAL YouTube app; a TV that
-   does not allow closing it, or one linked with a code, stops the video. Neither action
-   automatically resumes the local player.
+   **Link TV**. The code is used once and not kept; the paired TV's screen ID
+   and name are saved locally in `settings.json` so you do not have to re-pair
+   on every launch, and you can remove it anytime with **Forget**.
+3. Choose the device. OddEinR launches or joins YouTube on the TV (over Cast v2
+   or DIAL), opens an in-memory Lounge connection (renewed automatically if idle),
+   and sends the video ID with the local position rounded down to whole seconds.
+   Live videos request the live edge. The local player keeps playing until the
+   TV confirms the requested video is playing, waiting up to a minute for ads
+   and the TV's account picker. If the TV asks you to sign in, pick an account
+   or watch as a guest, choose on the TV; OddEinR never handles that login.
+   A late confirmation never pauses another local video, including a newly
+   opened playback of the same video.
+4. While connected to a TV, opening another video in OddEinR plays it directly
+   on the TV without starting local playback. The main player, miniplayer,
+   picture-in-picture window, keyboard shortcuts and desktop media keys
+   (MPRIS / `playerctl`) forward play/pause, seek, mute, volume, and
+   next/previous controls to the TV alongside the Cast panel's remote buttons.
+5. Closing the panel just hides it. Reopen it from the player or top bar to
+   control the same target. **Disconnect; keep TV playing** leaves playback on
+   the TV, queries the TV's current position, saves it to local watch history,
+   and restores that position locally (paused) without auto-playing on this
+   computer. **Stop on TV** closes the YouTube app on Cast/DIAL receivers (or
+   stops the video on TVs that do not support closing the app or are linked by
+   code) and also restores the TV's position locally.
+   On Google Cast, OddEinR leaves an existing session open unless the TV
+   confirmed playback of the video you sent.
 
-The panel is a separate remote: the local player's controls, keyboard shortcuts
-and desktop media keys continue to control the computer. The Cast button's dot
-means a target is retained, not that playback is still running. A successful
-initial confirmation is historical; TV-side changes are not polled. A timeout
-or error may occur after the TV starts: check the TV before sending again. The
-panel retains an uncertain target so you can still stop it or disconnect.
+The Cast button's dot means a target is retained. A timeout or error may occur
+after the TV starts: check the TV before sending again. The panel retains an
+uncertain target so you can still stop it or disconnect (playback buttons stay
+disabled until playback is confirmed).
 
-Google Cast targets are Chromecast, Google TV Streamer,
-and compatible Google TV, Android TV, LG, Samsung and other TVs with Cast
-enabled. Support depends on the exact model and firmware, not the brand.
-Known Google speakers (Home, Nest Mini, Nest Audio, Chromecast Audio) are left
-out of the list; other audio-only Cast devices may still appear and are not
-video targets. A TV that does not report its volume (for example, with sound
-on an HDMI-ARC receiver) keeps volume on its own remote.
-DIAL targets need a working YouTube app exposing a screen identifier and
-access to YouTube Lounge. AirPlay is only a discovery hint; media is not sent
-through AirPlay, Miracast or DLNA. Native Windows/macOS and Flatpak qualification
-are pending. The Lounge API is undocumented and may change independently of
-OER-YT; its protocol references are the ytcast and casttube projects.
+Google Cast targets are Chromecast, Google TV Streamer, and compatible Google
+TV, Android TV, LG, Samsung and other TVs with Cast enabled. Support depends on
+the exact model and firmware, not the brand. Audio-only speakers and speaker
+groups are left out of search results by their Cast capability flags and model
+name. A TV that
+does not report its volume (for example, fixed-volume HDMI-ARC output) keeps
+volume on its own remote. DIAL targets need a working YouTube app exposing a
+screen identifier and access to YouTube Lounge. AirPlay is only a discovery
+hint; media is not sent through AirPlay, Miracast or DLNA. Physical
+Chromecast/Google TV and native Windows/macOS/Flatpak interactive qualification
+remain pending. The Lounge API is undocumented and may change independently of
+OddEinR; its protocol references are the ytcast and casttube projects.
 
 The TV's YouTube application and account handle playback, including ads and
-access restrictions. OER-YT does not transfer its account session, browser
-cookies or local library. With **Skip sponsors (SponsorBlock)** enabled, OER-YT
-also checks the sent video's TV position and sends remote seeks over DIAL/Lounge
-or Google Cast (`catt`). It automatically skips skip-action segments for categories
-configured as **Skip automatically** (mute segments are not muted on the TV). Keep OER-YT running and
-connected; disconnecting or disabling SponsorBlock stops further automatic seeks.
+access restrictions. OddEinR does not transfer its account session, browser
+cookies or local library. With **Skip sponsors (SponsorBlock)** enabled, OddEinR
+also checks the sent video's TV position over Lounge and sends remote seeks for
+all cast routes (Google Cast, DIAL and linked TVs). It automatically skips
+skip-action segments for categories configured as **Skip automatically** (mute
+segments are not muted on the TV). Keep OddEinR running and connected;
+disconnecting or disabling SponsorBlock stops further automatic seeks.
 This applies to the video explicitly sent, not subsequent videos chosen by the
 TV's autoplay. Live streams, paused playback and missing seek telemetry are not
 skipped. Checks run about every two seconds near a segment and up to ten seconds
-apart when the next one is far. TV position polling and helper startup can delay a skip; the last two
-seconds of a segment are left alone. Lounge advertisement events suppress sponsor
-seeks; `catt` does not expose a reliable separate ad flag, so Cast relies on the
-receiver's play state and seek capability. This does not block YouTube ads.
-Physical TV/Chromecast and native platform qualification remain pending.
+apart when the next one is far; the last two seconds of a segment are left
+alone. Lounge advertisement events suppress sponsor seeks; this does not block
+YouTube ads.
 
 Local captions settings, local autoplay/queue and account history-sync rules are
-not transferred to the TV;
-YouTube on the TV may record its own history. Discovery results and the selected
-TV are kept only in memory. Raw helper output and errors are never displayed
-or logged, including with verbose logging.
+not transferred to the TV; YouTube on the TV may record its own history.
+Discovery results, active sessions and Lounge tokens live only in memory; only
+explicitly code-paired TV screen IDs and names are persisted locally (and never
+exported or synced). Raw transport errors are never displayed or logged,
+including with verbose logging.
 
 ## Your library, with or without an account
 
@@ -361,12 +351,13 @@ command-line clients for their peers, and devices that synced tell each other
 about the other computers they know. Any one of these is enough: once a
 computer meets another one, it meets every computer that one knows, so a new
 computer pulls the library of all the others a few seconds after you paste
-the key. Devices are searched again every 10 minutes and whenever the known
-ones stop answering. On the local network, the question carries only the
-listen port and a code proving the key, never the key itself; allow incoming
-TCP and UDP on **Listen port** in the firewall. To use one computer only, or
-when no search can reach it (the Flatpak can't run the clients), enter its
-address (such as `100.64.0.2:38452`). Under **This device**, each displayed
+the key. Automatic syncs reuse the last search for 10 minutes, and search
+again when the known devices stop answering. On the local network, the
+question carries only the listen port and a code proving the key, never the
+key itself; allow incoming TCP and UDP on **Listen port** in the firewall. To
+use one computer only, or when no search can reach it (the Flatpak can't run
+the clients), enter its IPv4 address or host name (such as `100.64.0.2:38452`;
+IPv6 addresses are not accepted). Under **This device**, each displayed
 address has an icon for the detected VPN or local network. Click the address
 or its copy button, then paste it into **Other device address** on the other
 computer. Known container and VM bridges are hidden from this list.
@@ -383,8 +374,8 @@ update both computers and generate a new key.
 - **Separate** (the default) keeps the Account and This device lists separate.
 - **Merged in OER-YT** opens History on **All**, combining both lists without
   duplicate videos. **Account** and **This device** remain available as filters.
-  Search filters the combined list; local resume positions and watched notes
-  take precedence. Nothing is sent to YouTube.
+  Search filters the combined list; local watched notes still come from this
+  device. Nothing is sent to YouTube.
 - **Merged and sent to YouTube** also reports videos that actually start playing
   here, after two seconds of active playback, to the account active when playback
   starts. Quickly passed-over Shorts are not reported. This sends playback reports
@@ -396,8 +387,12 @@ The merged list keeps YouTube's day headings. Because account history has day
 labels rather than exact watch times, ordering between the two sources is an
 approximation; unfamiliar day labels retain account order. The remove button is
 available only for videos kept on this device and deletes only that local entry.
-Account history stays read-only for deletion. The setting has no effect while
-signed out.
+Account history stays read-only for deletion. While signed in with account
+history enabled, playback resume and video card progress bars merge account
+and device progress — preferring the newer viewing day, or completion and
+further progress on the same day — refreshing account history on view loads at
+most every 5 minutes without interrupting playback. The setting has no effect
+while signed out.
 
 An unreadable library or settings file is backed up before defaults can be
 saved. A read or backup failure stops startup rather than overwriting the
@@ -495,7 +490,7 @@ history so one watched channel does not crowd out your chosen topics. Only the f
 preset topics you select trigger searches; additional preset topics only boost
 matching titles or channel names in local ranking. Open
 **Custom interests & muted terms** to enter comma-separated interests or muted
-title terms (up to 300 characters per field) and press Enter or select
+title terms (up to 300 characters and 12 terms per field) and press Enter or select
 **Apply**. Matching ignores case: preset topics and custom interests boost
 matching titles or channel names, and muted terms hide matching titles. A
 duration filter excludes videos with unknown length. Duration only filters
@@ -515,7 +510,9 @@ device.
 YouTube's own notifications have no API, so OER-YT checks your
 subscriptions on a timer instead (every 15 minutes by default; 5, 15, 30
 or 60 in Settings). The top-bar bell opens a scrollable list without leaving
-the current page; you can check again or clear it there. Opening the bell
+the current page; you can check again or clear it there. Checking again asks
+the account anew; channels followed on this device may answer from the
+10-minute RSS cache. Opening the bell
 marks the current alerts as seen, but keeps them visible during that visit.
 Videos found by a check while the list is open appear there and are also
 marked as seen.
@@ -696,6 +693,14 @@ wait and gets longer if YouTube still refuses the check.
 Waiting gives YouTube time to lift the temporary limit. If the next try is
 still blocked, using a different network can help: the limit can apply to a
 shared public IP address. Changing networks does not skip the app's countdown.
+
+When YouTube asks for a bot check on signed-out playback, YouTFast first
+retries that video once through yt-dlp's embedded YouTube player
+(`web_embedded`), still signed out, for videos that allow embedding. If that
+also fails and you are signed in with a browser account, YouTFast retries the
+video once with your browser session without pausing the app and keeps using it
+for playback for 30 minutes before trying signed out again. Signed-out usage,
+`cookies.txt` accounts and downloads never read browser cookies.
 
 YouTube refuses a video's streams for a few seconds after handing them out
 (until their `available_at` time). libmpv 0.42+ (with Lua) waits for that time;

@@ -275,6 +275,24 @@ impl State {
         true
     }
 
+    /// Defers Subscriptions and Liked videos the same way: signed out, one
+    /// would load a feed soon thrown away and the other has nothing to ask.
+    /// The end of the sign-in, either way, loads the view on screen again.
+    fn defer_account_load_for_sign_in(&mut self, view: View) -> bool {
+        if self.account != AccountState::SigningIn {
+            return false;
+        }
+        let listing = match view {
+            View::Subscriptions => &mut self.feed,
+            View::Liked => &mut self.liked,
+            _ => return false,
+        };
+        if matches!(listing, Listing::Idle) {
+            *listing = Listing::Loading;
+        }
+        true
+    }
+
     /// Holds off on starting the subscription feed while the visible For you
     /// tab is still loading so startup RSS/Shorts traffic does not compete
     /// with recommendations.
@@ -348,6 +366,7 @@ impl State {
             Slot::History => {
                 state.account_history = Listing::Loading;
                 state.account_history_generation += 1;
+                state.history_requested_at = None;
                 state.history_more = None;
                 state.history_more_state = Fetch::Idle;
             }
@@ -411,10 +430,14 @@ impl State {
                 .clone()
                 .filter(|_| in_flight(&state.subscriptions_more_state))
                 .map(|more| (Slot::Subscriptions, Request::MoreSubscriptions(more))),
+            // A continuation shares the slot with the background refresh
+            // and would abort it, leaving `history_refresh_in_flight` set.
             View::History if state.history_source() != Some(Source::Device) => state
                 .history_more
                 .clone()
-                .filter(|_| in_flight(&state.history_more_state))
+                .filter(|_| {
+                    in_flight(&state.history_more_state) && !state.history_refresh_in_flight
+                })
                 .map(|more| (Slot::History, Request::MoreHistory(more))),
             View::WatchLater if state.source() == Source::Account => state
                 .watch_later_more

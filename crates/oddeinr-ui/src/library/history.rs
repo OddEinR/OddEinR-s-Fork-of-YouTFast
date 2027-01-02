@@ -3,7 +3,7 @@
 use egui::{CornerRadius, RichText, Sense, Stroke, Ui, vec2};
 use oddeinr_i18n::{format as trf, gettext as tr};
 
-use super::{controls, filtered_empty_state, toolbar_summary};
+use super::{awaiting_account, controls, filtered_empty_state, toolbar_summary};
 use crate::{results, widgets};
 use oddeinr_app::{Action, State};
 use oddeinr_appearance::theme::{self};
@@ -109,6 +109,8 @@ pub fn history(ui: &mut Ui, state: &State, actions: &mut Vec<Action>) {
                     tr(locale, "Clear filter").as_ref(),
                     || actions.push(Action::SetHistoryQuery(String::new())),
                 );
+            } else if awaiting_account(state) {
+                results::loading(ui, state, "history");
             } else {
                 let text = if source == Some(Source::Account) {
                     "The account's watch history"
@@ -291,14 +293,7 @@ fn history_row(
         note
     });
     let video = row.video;
-    let fraction = row
-        .device
-        .and_then(|watched| {
-            video
-                .duration
-                .map(|duration| (watched.position / duration) as f32)
-        })
-        .or_else(|| widgets::watched(&state.library, video));
+    let fraction = widgets::watched_progress(state, video);
     let selected = state.is_cursor(index);
     ui.push_id(&video.id, |ui| {
         ui.horizontal(|ui| {
@@ -374,6 +369,7 @@ mod tests {
                     account_history: Listing::Ready(vec![HistoryRow {
                         video: Video::from_id("account-only".into()),
                         when: Some("Today".into()),
+                        left: None,
                     }]),
                     ..Default::default()
                 };
@@ -382,6 +378,7 @@ mod tests {
                     video: Video::from_id("device-only".into()),
                     at: 0,
                     position: 0.0,
+                    finished: false,
                 }]);
                 let mut output = ctx.run_ui(
                     egui::RawInput {
@@ -443,10 +440,12 @@ mod tests {
                 HistoryRow {
                     video: Video::from_id("shared".into()),
                     when: Some("Today".into()),
+                    left: None,
                 },
                 HistoryRow {
                     video: Video::from_id("account-only".into()),
                     when: Some("Today".into()),
+                    left: None,
                 },
             ]),
             ..Default::default()
@@ -459,6 +458,7 @@ mod tests {
             video: local,
             at: 0,
             position: 42.0,
+            finished: false,
         }]);
         assert_eq!(state.history_source(), None);
         assert_eq!(state.source(), Source::Account);
@@ -507,6 +507,7 @@ mod tests {
                         video: Video::from_id(format!("history{index:04}")),
                         at: 0,
                         position: 0.0,
+                        finished: false,
                     })
                     .collect(),
             );
@@ -547,6 +548,7 @@ mod tests {
                 video,
                 at,
                 position: 0.0,
+                finished: false,
             }
         };
         let mut state = State {
@@ -554,6 +556,7 @@ mod tests {
             account_history: Listing::Ready(vec![HistoryRow {
                 video: Video::from_id("account-only".into()),
                 when: Some("Today".into()),
+                left: None,
             }]),
             history_requested_at: Some(1_000_000),
             ..Default::default()
@@ -601,6 +604,7 @@ mod tests {
         state.account_history.items_mut().push(HistoryRow {
             video: Video::from_id("later".into()),
             when: Some("Today".into()),
+            left: None,
         });
         assert_eq!(state.history_rows().len(), 3);
         state.history_filter = HistoryFilter::Device;

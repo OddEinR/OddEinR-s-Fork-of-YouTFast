@@ -13,6 +13,7 @@ fn watched(id: &str, channel: &str, position: f64) -> Watched {
         video: watched_video,
         at: 0,
         position,
+        finished: false,
     }
 }
 
@@ -33,6 +34,14 @@ fn recent_and_finished_videos_seed_the_most() {
     // Barely watched counts less than finished, later as well.
     assert!(seeds[0].weight > seeds[1].weight);
     assert!(seeds[2].weight > seeds[1].weight);
+}
+
+#[test]
+fn a_finished_video_seeds_more_than_one_almost_finished() {
+    let mut finished = watched("a", "UCa", 0.0);
+    finished.finished = true;
+    let almost = watched("a", "UCa", 90.0);
+    assert!(seeds(&[finished])[0].weight > seeds(&[almost])[0].weight);
 }
 
 #[test]

@@ -5,10 +5,9 @@ use super::{
     results, theme, tr, widgets,
 };
 
-/// The sidebar: the `OddEinR` wordmark and the collapse toggle, the
-/// views as nav items (icon and label), then the channels subscribed to.
-/// Collapsed (`b`), it is a rail of the views' icons and the channels'
-/// avatars, each named on hover.
+/// The sidebar: the views as nav items (icon and label), then the channels
+/// subscribed to. Collapsed (`b`, or the top bar's toggle), it is a rail of
+/// the views' icons and the channels' avatars, each named on hover.
 pub(super) fn sidebar(ui: &mut egui::Ui, state: &State, actions: &mut Vec<Action>) {
     // The watch page and narrow windows start folded to the rail; from the
     // toggle's first press the saved choice rules every page (#25).
@@ -93,47 +92,11 @@ pub(super) fn sidebar(ui: &mut egui::Ui, state: &State, actions: &mut Vec<Action
     }
 }
 
-/// The buttons the sidebar draws, in the order the user chose (the number
-/// keys' order too): hidden ones are left out, and Liked videos needs a
-/// signed-in account whatever the setting says. The stored list is already
-/// sanitized (on load, by default and by `SetSidebar`).
-pub(super) fn sidebar_buttons(state: &State) -> impl Iterator<Item = SidebarButton> + '_ {
-    state
-        .settings
-        .sidebar
-        .iter()
-        .filter(|entry| entry.visible)
-        .map(|entry| entry.button)
-        .filter(|button| match button {
-            SidebarButton::Liked => state.signed_in(),
-            SidebarButton::Downloads => state.settings.downloads.enabled,
-            _ => true,
-        })
-}
-
-/// The views of [`sidebar_buttons`], for the number keys.
-pub(super) fn sidebar_views(state: &State) -> Vec<View> {
-    sidebar_buttons(state)
-        .filter_map(|button| match button {
-            SidebarButton::Home => Some(View::Home),
-            SidebarButton::Subscriptions => Some(View::Subscriptions),
-            SidebarButton::History => Some(View::History),
-            SidebarButton::WatchLater => Some(View::WatchLater),
-            SidebarButton::Downloads => Some(View::Downloads),
-            SidebarButton::Liked => Some(View::Liked),
-            SidebarButton::Playlists => Some(View::Playlists),
-            SidebarButton::Notifications => Some(View::Notifications),
-            SidebarButton::Account => Some(View::Account),
-            SidebarButton::Settings => Some(View::Settings),
-            SidebarButton::Unknown => None,
-        })
-        .collect()
-}
-
 /// The sidebar's views: icon, view, label and a count to show.
 pub(super) fn sidebar_items(state: &State) -> Vec<(Icon, View, Cow<'_, str>, Option<usize>)> {
     let locale = state.settings.language;
-    sidebar_buttons(state)
+    state
+        .sidebar_buttons()
         .filter_map(|button| {
             let item = |icon, view, label: &'static str, count| {
                 Some((icon, view, tr(locale, label), count))

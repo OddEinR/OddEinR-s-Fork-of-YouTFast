@@ -260,6 +260,52 @@ fn signed_in() -> State {
     }
 }
 
+#[test]
+fn background_history_refresh_respects_circuit_pause_and_throttle() {
+    let mut state = signed_in();
+    let now = 1_000_000;
+    state.history_needs_refresh = true;
+
+    // Circuit pause suppresses background refresh without clearing flags.
+    assert!(!state.should_background_refresh_history(View::Home, now, false));
+    assert!(state.history_needs_refresh);
+    assert_eq!(state.history_refresh_at, None);
+
+    // Once allowed again, refresh runs and respects HISTORY_AGE thereafter.
+    assert!(state.should_background_refresh_history(View::Home, now, true));
+    state.history_refresh_at = Some(now);
+    assert!(!state.should_background_refresh_history(View::Home, now + 60, true));
+    assert!(state.should_background_refresh_history(
+        View::Home,
+        now + requests::HISTORY_AGE + 1,
+        true
+    ));
+
+    // In-flight refresh or History view skips the background trigger.
+    state.history_refresh_at = None;
+    state.history_refresh_in_flight = true;
+    assert!(!state.should_background_refresh_history(View::Home, now, true));
+    state.history_refresh_in_flight = false;
+    assert!(!state.should_background_refresh_history(View::History, now, true));
+}
+
+#[test]
+fn history_continuation_waits_for_the_background_refresh() {
+    let mut state = State {
+        view: View::History,
+        history_more: Some(more("next")),
+        history_refresh_in_flight: true,
+        ..signed_in()
+    };
+    assert!(state.next_page(true).is_none());
+    assert!(matches!(state.history_more_state, Fetch::Idle));
+
+    state.history_refresh_in_flight = false;
+    let (slot, request) = state.next_page(true).expect("the next history page");
+    assert_eq!(slot, Slot::History);
+    assert_eq!(token(&request), "next");
+}
+
 fn token(request: &Request) -> &str {
     match request {
         Request::More { more, .. }

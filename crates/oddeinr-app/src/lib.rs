@@ -22,7 +22,9 @@ use oddeinr_core::util;
 use oddeinr_desktop::instance::{self, Queue as RemoteQueue};
 use oddeinr_logic::alerts;
 use oddeinr_logic::warm_pool::{SlotKind, WarmPool};
-use oddeinr_mpv::{self as mpv, GetProcAddress, Mpv, NativeDisplay, VideoSurface};
+use oddeinr_mpv::{self as mpv, Mpv, VideoSurface};
+#[cfg(not(target_os = "macos"))]
+use oddeinr_mpv::{GetProcAddress, NativeDisplay};
 use oddeinr_storage::account;
 use oddeinr_storage::downloads::Downloads;
 use oddeinr_storage::library::{Account, DevicePlaylist, Import, Library};
@@ -70,6 +72,9 @@ const RATING_FRESH: i64 = 30 * 60;
 
 pub struct App {
     cast_worker: Option<oddeinr_cast::Worker>,
+    /// The TV has the video, but local playback was skipped or has failed.
+    cast_local_skipped: bool,
+    tv_volume_pending: Option<(u8, Instant)>,
     local_playback_generation: u64,
     state: State,
     backend: Backend,
@@ -84,8 +89,13 @@ pub struct App {
     /// Monotonic epoch for warm-slot LRU and idle-TTL timing.
     started_at: Instant,
     /// OpenGL loader & native display handle saved for lazily creating warm slots.
+    #[cfg(not(target_os = "macos"))]
     gl_proc_address: Option<GetProcAddress>,
+    #[cfg(not(target_os = "macos"))]
     native_display: NativeDisplay,
+    /// `wgpu` surface target format on macOS, saved for lazily creating warm slots.
+    #[cfg(target_os = "macos")]
+    wgpu_target_format: Option<eframe::wgpu::TextureFormat>,
     playback_request: Option<watch::PlaybackRequest>,
     /// In-memory direct stream URLs for the active video, moved into its tab
     /// snapshot when switching away.
@@ -95,10 +105,11 @@ pub struct App {
     direct_fallback: Option<watch::DirectFallback>,
     pending_local_playback: Option<watch::LocalPlayback>,
     playback_deferred: bool,
-    bot_checked_videos: HashSet<String>,
+    bot_check: watch::BotCheckRecovery,
     surface: Option<VideoSurface>,
-    /// Bumped by every request; each slot remembers its latest, so a late
-    /// answer to an older request is dropped.
+    /// Bumped by every new listing request (a continuation reuses its
+    /// slot's) and whenever answers in flight must be dropped; each slot
+    /// remembers its latest, so a late answer to an older request is ignored.
     generation: u64,
     generations: HashMap<Slot, u64>,
     topic_search: loading::ForYouTopicSearch,
@@ -195,6 +206,7 @@ mod notifications;
 pub mod now_playing;
 pub mod player;
 mod selection;
+mod sidebar;
 mod snapshots;
 mod state;
 #[cfg(test)]

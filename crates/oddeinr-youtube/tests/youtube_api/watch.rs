@@ -1,5 +1,5 @@
 //! Watch pages, comments, Shorts' accessibility counts and playability
-//! reasons (`YT-11`).
+//! reasons (`YT-11`), and videos of several channels (`YT-12`).
 
 use oddeinr_youtube::innertube;
 use serde_json::Value;
@@ -265,30 +265,139 @@ fn shorts_accessibility_counts_keep_spelled_out_multipliers() {
 
 #[test]
 fn yt11_a_bot_check_in_http_200_playability_reason_is_a_request_limit() {
-    let value = serde_json::json!({
-        "playabilityStatus": {
-            "status": "LOGIN_REQUIRED",
-            "reason": "Sign in to confirm you're not a bot"
-        }
-    });
-    assert!(innertube::client::response_reports_limit(200, &value));
+    for reason in [
+        "Sign in to confirm you're not a bot",
+        "Sign in to confirm you\u{2019}re not a bot",
+    ] {
+        let value = serde_json::json!({
+            "playabilityStatus": { "status": "LOGIN_REQUIRED", "reason": reason }
+        });
+        assert!(
+            innertube::client::response_reports_limit(200, &value),
+            "{reason}"
+        );
+    }
 }
 
 #[test]
 fn yt11_a_bot_check_in_http_403_error_message_is_not_an_account_rejection() {
-    let value = serde_json::json!({"error": {"message": "Sign in to confirm you're not a bot"}});
-    assert!(innertube::client::response_reports_limit(403, &value));
+    for message in [
+        "Sign in to confirm you're not a bot",
+        "Sign in to confirm you\u{2019}re not a bot",
+    ] {
+        let value = serde_json::json!({"error": {"message": message}});
+        assert!(
+            innertube::client::response_reports_limit(403, &value),
+            "{message}"
+        );
+    }
     let value = serde_json::json!({"error": {"message": "Invalid credentials"}});
     assert!(!innertube::client::response_reports_limit(403, &value));
 }
 
 #[test]
 fn yt11_a_sign_in_reason_without_bot_check_wording_is_not_a_request_limit() {
-    let value = serde_json::json!({
-        "playabilityStatus": {
-            "status": "LOGIN_REQUIRED",
-            "reason": "Sign in to confirm your age"
-        }
+    for reason in [
+        "Sign in to confirm your age",
+        "Sign in if you\u{2019}ve been granted access to this video",
+    ] {
+        let value = serde_json::json!({
+            "playabilityStatus": { "status": "LOGIN_REQUIRED", "reason": reason }
+        });
+        assert!(
+            !innertube::client::response_reports_limit(200, &value),
+            "{reason}"
+        );
+    }
+}
+
+#[test]
+fn yt12_a_video_of_several_channels_is_the_first_ones() {
+    let member = |name: &str, id: &str, line: &str| {
+        serde_json::json!({ "listItemViewModel": {
+            "title": { "content": name, "commandRuns": [ { "onTap": { "innertubeCommand": {
+                "browseEndpoint": { "browseId": id } } } } ] },
+            "subtitle": { "content": line },
+            "leadingAccessory": { "avatarViewModel": { "image": { "sources": [
+                { "url": format!("https://yt3.ggpht.com/{id}=s88") } ] } } }
+        } })
+    };
+    let collaboration = |items: Value| {
+        serde_json::json!({
+            "contents": { "twoColumnWatchNextResults": { "results": { "results": { "contents": [
+                { "videoSecondaryInfoRenderer": { "owner": { "videoOwnerRenderer": {
+                    "attributedTitle": { "content": "One and Two" },
+                    "navigationEndpoint": { "showDialogCommand": { "panelLoadingStrategy": {
+                        "inlineContent": { "dialogViewModel": { "customContent": { "listViewModel": {
+                            "listItems": items
+                        } } } }
+                    } } }
+                } } } }
+            ] } } } }
+        })
+    };
+
+    let page = collaboration(serde_json::json!([
+        member(
+            "One",
+            "UCaaaaaaaaaaaaaaaaaaaaaa",
+            "\u{200e}\u{2068}@one\u{2069} \u{2022} \u{2068}1.68M subscribers\u{2069}"
+        ),
+        member(
+            "Two",
+            "UCbbbbbbbbbbbbbbbbbbbbbb",
+            "\u{200e}\u{2068}@two\u{2069} \u{2022} \u{2068}48.1K subscribers\u{2069}"
+        )
+    ]));
+    let details = innertube::watch::parse_details(&page, "ddddddddddd");
+    assert_eq!(details.channel.name, "One");
+    assert_eq!(details.channel.id, "UCaaaaaaaaaaaaaaaaaaaaaa");
+    assert_eq!(
+        details.channel.avatar.as_deref(),
+        Some("https://yt3.ggpht.com/UCaaaaaaaaaaaaaaaaaaaaaa=s88")
+    );
+    assert_eq!(details.subscribers, Some(1_680_000));
+
+    let without_handle = collaboration(serde_json::json!([member(
+        "One",
+        "UCaaaaaaaaaaaaaaaaaaaaaa",
+        "\u{2068}42K subscribers\u{2069}"
+    )]));
+    assert_eq!(
+        innertube::watch::parse_details(&without_handle, "ddddddddddd").subscribers,
+        Some(42_000)
+    );
+
+    let handle_only = collaboration(serde_json::json!([member(
+        "One",
+        "UCaaaaaaaaaaaaaaaaaaaaaa",
+        "@one"
+    )]));
+    assert_eq!(
+        innertube::watch::parse_details(&handle_only, "ddddddddddd").subscribers,
+        None
+    );
+
+    // Empty legacy owner fields must not suppress the collaboration fallback.
+    let empty_legacy = serde_json::json!({
+        "contents": { "twoColumnWatchNextResults": { "results": { "results": { "contents": [
+            { "videoSecondaryInfoRenderer": { "owner": { "videoOwnerRenderer": {
+                "title": { "runs": [ { "text": "", "navigationEndpoint": {
+                    "browseEndpoint": { "browseId": "" }
+                } } ] },
+                "navigationEndpoint": { "showDialogCommand": { "panelLoadingStrategy": {
+                    "inlineContent": { "dialogViewModel": { "customContent": { "listViewModel": {
+                        "listItems": [member(
+                            "One",
+                            "UCaaaaaaaaaaaaaaaaaaaaaa",
+                            "\u{200e}\u{2068}@one\u{2069} \u{2022} \u{2068}1.68M subscribers\u{2069}"
+                        )]
+                    } } } }
+                } } }
+            } } } }
+        ] } } } }
     });
-    assert!(!innertube::client::response_reports_limit(200, &value));
+    let fallback = innertube::watch::parse_details(&empty_legacy, "ddddddddddd");
+    assert_eq!(fallback.channel.name, "One");
+    assert_eq!(fallback.channel.id, "UCaaaaaaaaaaaaaaaaaaaaaa");
 }

@@ -14,8 +14,7 @@ Every file comes from the
 [latest GitHub release](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases/latest).
 Flathub and the AUR are not used at this time (use the Flatpak bundle or Arch
 package directly instead). On macOS, a personal Homebrew tap is available at
-`OddEinR/homebrew-tap`; Winget (`microsoft/winget-pkgs`) has prepared
-manifests pending PR acceptance.
+`bcosta19/homebrew-tap`. Winget catalog submission is not pursued.
 
 ## 1. Find your route
 
@@ -282,11 +281,9 @@ with `winget upgrade --id yt-dlp.yt-dlp` when videos stop loading.
 **Remove:** Use Windows **Settings → Apps → Installed apps → OER-YT** (or run
 `Uninstall.exe`) if installed via `.exe`, or delete the extracted folder if
 using the portable `.zip`.
-**Google Cast (optional):** casting uses the TV's YouTube app and needs no
-extra tool. To also find Chromecast devices, install catt with
-`pip install --user catt` (or `pipx install catt`): OER-YT checks the
-folders pip and pipx use, so no `PATH` change is needed, and a running
-OER-YT finds it at the next search.
+**Cast to TV:** Google Cast (Chromecast/Google TV), YouTube DIAL TVs and TV-code
+pairing all work natively with no extra tools. Allow OddEinR through Windows
+Firewall when prompted so local TV discovery replies are received.
 
 ## macOS
 
@@ -342,8 +339,19 @@ well for a clean removal:
 | Windows | `%APPDATA%\oddeinr\data` | `%APPDATA%\oddeinr\config` |
 | macOS | `~/Library/Application Support/oddeinr` | (same folder) |
 
-A signed-in session is kept in the system's credential store, not in these
-folders: sign out in the app before removing it.
+Caches, logs and downloaded videos are kept apart from these; delete them too
+if you want nothing left:
+
+- Caches: `~/.cache/youtfast` (Linux), `%LOCALAPPDATA%\youtfast\cache`
+  (Windows), `~/Library/Caches/youtfast` (macOS).
+- Logs: `~/.local/state/youtfast` (Linux), `%LOCALAPPDATA%\youtfast\data\logs`
+  (Windows); on macOS they are in the library folder above.
+- Downloaded videos: the `YouTFast` folder in your videos folder (`~/Videos`,
+  `%USERPROFILE%\Videos` or `~/Movies`), unless you chose another one.
+
+The Flatpak keeps its caches and logs in its folder above. A signed-in session
+is kept in the system's credential store, not in any of these folders: remove
+each account (Account page → **Remove**) before removing the app.
 
 ## If something goes wrong
 

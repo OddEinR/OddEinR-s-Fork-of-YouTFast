@@ -30,6 +30,7 @@ use crate::sync::SyncMetadata;
 use oddeinr_core::model::{AccountSource, Channel, Video};
 use serialization::RawLibrary;
 
+pub use oddeinr_core::model::RESUME_MARGIN;
 pub use playlists::DevicePlaylist;
 
 /// History keeps the most recent this many videos.
@@ -42,6 +43,10 @@ pub const BLOCKED_CHANNELS_LIMIT: usize = 1_000;
 pub const PLAYLISTS_LIMIT: usize = 200;
 /// Maximum number of videos kept in a single device-local playlist.
 pub const PLAYLIST_VIDEOS_LIMIT: usize = 5_000;
+/// Maximum number of open video tabs remembered across launches.
+pub const OPEN_TABS_LIMIT: usize = 50;
+/// Most upload ids kept in each of the new-upload alerts' two lists.
+pub const ALERT_IDS_LIMIT: usize = 500;
 /// Prefix distinguishing device-local playlist IDs from YouTube playlist IDs.
 const LOCAL_PLAYLIST_PREFIX: &str = "local-";
 
@@ -69,6 +74,15 @@ pub struct Library {
     /// Unix seconds of the newest upload already shown as a desktop
     /// notification.
     pub alerts_notified_at: Option<i64>,
+    /// Ids of uploads already marked seen, oldest first, bounded to
+    /// [`ALERT_IDS_LIMIT`]. Needed beside the stamps: a relative age ("2 hours
+    /// ago") can date the same upload later on a later load. Device-local, like
+    /// the stamps.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    alerts_seen_ids: Arc<Vec<String>>,
+    /// The same, for uploads already told about.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    alerts_notified_ids: Arc<Vec<String>>,
     /// Video ids hidden via "Not interested", oldest first, bounded to
     /// [`HIDDEN_VIDEOS_LIMIT`].
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
@@ -80,6 +94,11 @@ pub struct Library {
     /// Per-item modification timestamps and tombstones for device sync.
     #[serde(default, skip_serializing_if = "SyncMetadata::is_empty")]
     pub(crate) sync: Arc<SyncMetadata>,
+    /// Video tabs open when the app last ran, in order; reopened as
+    /// background tabs on launch. Device-local: excluded from device sync
+    /// and backups.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    open_tabs: Arc<Vec<Video>>,
     /// Whether loading assigned fresh IDs that must be saved before syncing.
     #[serde(skip)]
     migrated_playlist_ids: bool,
@@ -87,11 +106,11 @@ pub struct Library {
     /// load, then never written again.
     #[serde(skip_serializing)]
     pub account: Option<AccountSource>,
-    /// The history's video ids with where each was left, for `watched` and
-    /// `resume_position` without scanning it. Kept by `reindex_watched` and
-    /// the position setters; rebuilt on load, never written.
+    /// Maps each history video id to its first index in `history`, so
+    /// `watched`, `watched_entry`, and `resume_position` avoid scanning it.
+    /// Kept by `reindex_watched`; rebuilt on load, never written.
     #[serde(skip)]
-    watched_ids: Arc<HashMap<String, f64>>,
+    watched_ids: Arc<HashMap<String, usize>>,
     /// Changes whenever the history's rows or their titles change (not their
     /// resume positions), so views can cache what they derive from it.
     /// Unique across libraries; 0 until the first change.
@@ -131,14 +150,21 @@ pub struct Account {
     pub source: AccountSource,
 }
 
+fn is_false(value: &bool) -> bool {
+    !*value
+}
+
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Watched {
     pub video: Video,
     /// Unix seconds.
     pub at: i64,
-    /// Where it was left, in seconds; zero once finished.
+    /// Where it was left, in seconds; zero when unstarted or finished.
     #[serde(default)]
     pub position: f64,
+    /// Whether the video was explicitly finished (as opposed to unstarted at 0s).
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub finished: bool,
 }
 
 /// An imported watch entry, whose source may not supply resume data.
@@ -161,6 +187,44 @@ pub struct Import {
 }
 
 impl Library {
+    /// Uploads the new-upload alerts already marked seen.
+    pub fn alerts_seen_ids(&self) -> &[String] {
+        &self.alerts_seen_ids
+    }
+
+    /// Uploads the new-upload alerts already told about.
+    pub fn alerts_notified_ids(&self) -> &[String] {
+        &self.alerts_notified_ids
+    }
+
+    /// Records uploads, newest first, as seen. Returns `true` when the list
+    /// changed.
+    pub fn remember_alerts_seen<'a>(&mut self, ids: impl IntoIterator<Item = &'a str>) -> bool {
+        remember_alert_ids(&mut self.alerts_seen_ids, ids)
+    }
+
+    /// Records uploads, newest first, as told about. Returns `true` when the
+    /// list changed.
+    pub fn remember_alerts_notified<'a>(&mut self, ids: impl IntoIterator<Item = &'a str>) -> bool {
+        remember_alert_ids(&mut self.alerts_notified_ids, ids)
+    }
+
+    /// Video tabs remembered on this device from the previous launch.
+    pub fn open_tabs(&self) -> &[Video] {
+        &self.open_tabs
+    }
+
+    /// Replaces the device-local open video tabs after deduplicating and
+    /// bounding them to [`OPEN_TABS_LIMIT`]. Returns `true` when changed.
+    pub fn set_open_tabs(&mut self, tabs: Vec<Video>) -> bool {
+        let normalized = normalize_open_tabs(tabs);
+        if *self.open_tabs == normalized {
+            return false;
+        }
+        self.open_tabs = Arc::new(normalized);
+        true
+    }
+
     /// Reserves a new local keyring identity. The caller must save before using it.
     pub fn reserve_account_id(&mut self) -> Option<u32> {
         let largest_existing = self
@@ -308,4 +372,53 @@ impl Library {
 fn take_first<T>(list: &mut Vec<T>, matches: impl FnMut(&T) -> bool) -> Option<T> {
     let index = list.iter().position(matches)?;
     Some(list.remove(index))
+}
+
+/// Keeps `ids`, given newest first, ahead of the ones kept before, up to
+/// [`ALERT_IDS_LIMIT`]. The page still on YouTube wins the places, known or
+/// not, so that repeating a longer page does not push its own ids out.
+fn remember_alert_ids<'a>(
+    kept: &mut Arc<Vec<String>>,
+    ids: impl IntoIterator<Item = &'a str>,
+) -> bool {
+    let mut page = HashSet::new();
+    let newest: Vec<&str> = ids
+        .into_iter()
+        .filter(|id| page.insert(*id))
+        .take(ALERT_IDS_LIMIT)
+        .collect();
+    let known: HashSet<&str> = kept.iter().map(String::as_str).collect();
+    if newest.iter().all(|id| known.contains(id)) {
+        return false;
+    }
+    let mut merged: Vec<String> = kept
+        .iter()
+        .filter(|id| !page.contains(id.as_str()))
+        .cloned()
+        .collect();
+    merged.extend(newest.into_iter().rev().map(str::to_owned));
+    bound_alert_ids(&mut merged);
+    *kept = Arc::new(merged);
+    true
+}
+
+fn bound_alert_ids(ids: &mut Vec<String>) {
+    ids.drain(..ids.len().saturating_sub(ALERT_IDS_LIMIT));
+}
+
+/// Drops empty video ids, keeps the first occurrence of each id, and caps the
+/// list at [`OPEN_TABS_LIMIT`].
+fn normalize_open_tabs(tabs: Vec<Video>) -> Vec<Video> {
+    let mut seen = HashSet::new();
+    let mut kept = Vec::new();
+    for video in tabs {
+        if video.id.is_empty() || !seen.insert(video.id.clone()) {
+            continue;
+        }
+        kept.push(video);
+        if kept.len() == OPEN_TABS_LIMIT {
+            break;
+        }
+    }
+    kept
 }

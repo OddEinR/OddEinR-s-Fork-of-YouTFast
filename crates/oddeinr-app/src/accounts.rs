@@ -21,6 +21,34 @@ fn unique_name(library: &Library, name: &str) -> String {
 }
 
 impl State {
+    /// Leaves any open cookies.txt dialog behind: its file is ignored.
+    fn forget_cookies_pick(&mut self) {
+        self.cookies_pick.number = self.cookies_pick.number.wrapping_add(1);
+    }
+
+    /// The number of a dialog opened now, for the name typed in the form.
+    fn open_cookies_pick(&mut self) -> u64 {
+        self.forget_cookies_pick();
+        self.cookies_pick.name = self.account_name.trim().to_owned();
+        self.cookies_pick.number
+    }
+
+    /// The free name for the account of `pick`'s file, when it is the dialog
+    /// still waited for. It then no longer is.
+    fn take_cookies_pick(&mut self, pick: u64) -> Option<String> {
+        if self.cookies_pick.number != pick {
+            return None;
+        }
+        self.forget_cookies_pick();
+        Some(unique_name(&self.library, &self.cookies_pick.name))
+    }
+
+    /// Lists a stored account. Another one may have taken its name since.
+    pub(super) fn account_added(&mut self, mut account: Account) {
+        account.name = unique_name(&self.library, &account.name);
+        self.library.accounts.push(account);
+    }
+
     fn request_account_removal(&mut self, id: u32) -> Option<bool> {
         self.removing = None;
         if self.library.account(id).is_none() || !self.removing_accounts.insert(id) {
@@ -72,6 +100,8 @@ impl State {
         self.account_history_generation += 1;
         self.history_needs_refresh = false;
         self.history_requested_at = None;
+        self.history_refresh_at = None;
+        self.history_refresh_in_flight = false;
         self.history_filter = oddeinr_logic::history::HistoryFilter::All;
         self.history_more = None;
         self.history_more_state = Fetch::Idle;
@@ -150,6 +180,10 @@ impl State {
 
 impl App {
     pub(super) fn begin_account_change(&mut self) {
+        self.begin_account_transition(watch::PlaybackCookiesChange::AccountChanged);
+    }
+
+    fn begin_account_transition(&mut self, cookies_change: watch::PlaybackCookiesChange) {
         self.playback_report.cancel();
         self.playing_generation += 1;
         self.back.clear();
@@ -169,7 +203,7 @@ impl App {
         for snapshot in self.state.video_tabs.contexts_mut() {
             snapshot.clear_account_data();
         }
-        self.set_playback_cookies(None);
+        self.set_playback_cookies(None, cookies_change);
         self.state.forget_account_data(self.backend.context());
         self.revoke_topic_search();
         self.for_you_refresh = loading::ForYouRefresh::default();
@@ -185,6 +219,7 @@ impl App {
     }
 
     pub(super) fn sign_out(&mut self) {
+        self.state.forget_cookies_pick();
         self.begin_account_change();
         self.backend.send(Command::SignOut);
     }
@@ -201,6 +236,10 @@ impl App {
         } else {
             typed.to_owned()
         };
+        self.reserve_account(name, source)
+    }
+
+    fn reserve_account(&mut self, name: String, source: AccountSource) -> Option<Account> {
         let Some(id) = self.state.library.reserve_account_id() else {
             self.state.notice = Some("No more account IDs are available.".to_owned());
             return None;
@@ -217,12 +256,13 @@ impl App {
         Some(Account { id, name, source })
     }
 
-    /// Adds the form's account from a cookies.txt file the user picks.
+    /// Asks for the cookies.txt the form's account signs in with. Nothing
+    /// changes, and no id is reserved, until a file is chosen.
     pub(super) fn add_account_file(&mut self) {
-        // The name makes the account; the pick happens on the way.
-        let Some(account) = self.new_account(AccountSource::File, "YouTube account") else {
+        let typed = self.state.account_name.trim();
+        if !typed.is_empty() && self.state.library.account_name_taken(typed) {
             return;
-        };
+        }
         let picked = rfd::AsyncFileDialog::new()
             .set_title(oddeinr_i18n::gettext(
                 self.state.settings.language,
@@ -230,11 +270,28 @@ impl App {
             ))
             .add_filter("cookies.txt", &["txt"])
             .pick_file();
-        self.begin_account_change();
-        self.backend.send(Command::AddAccount {
-            account,
-            method: SignInMethod::File(Box::pin(picked)),
+        let pick = self.state.open_cookies_pick();
+        self.backend.send(Command::PickCookies {
+            pick,
+            picked: Box::pin(picked),
         });
+    }
+
+    /// Adds the form's account from the cookies.txt just picked, unless
+    /// another dialog or account action came after that one opened.
+    pub(super) fn add_account_cookies(&mut self, pick: u64, path: std::path::PathBuf) {
+        let Some(name) = self.state.take_cookies_pick(pick) else {
+            return;
+        };
+        if let Some(account) = self.reserve_account(name, AccountSource::File) {
+            self.start_sign_in(account, SignInMethod::File(path));
+        }
+    }
+
+    fn start_sign_in(&mut self, account: Account, method: SignInMethod) {
+        self.state.forget_cookies_pick();
+        self.begin_account_change();
+        self.backend.send(Command::AddAccount { account, method });
     }
 
     /// Adds the form's account from the chosen browser and profile.
@@ -248,11 +305,7 @@ impl App {
         let Some(account) = self.new_account(AccountSource::Browser(spec), &suggested) else {
             return;
         };
-        self.begin_account_change();
-        self.backend.send(Command::AddAccount {
-            account,
-            method: SignInMethod::Browser,
-        });
+        self.start_sign_in(account, SignInMethod::Browser);
     }
 
     /// Adds an account from a detected browser profile: one click, the
@@ -266,16 +319,13 @@ impl App {
             return;
         };
         self.state.account_name.clear();
-        self.begin_account_change();
-        self.backend.send(Command::AddAccount {
-            account,
-            method: SignInMethod::Browser,
-        });
+        self.start_sign_in(account, SignInMethod::Browser);
     }
 
     /// Signs in as another kept account.
     pub(super) fn switch_account(&mut self, id: u32) {
         if let Some(account) = self.state.account_to_switch(id) {
+            self.state.forget_cookies_pick();
             self.begin_account_change();
             self.state.switching_account = Some(id);
             self.backend.send(Command::Switch(account));
@@ -313,8 +363,17 @@ impl App {
     /// Makes a signed-in account the source of the account pages and
     /// reloads them.
     pub(super) fn on_signed_in(&mut self, id: u32) {
-        // The browser for playback follows once it is known.
-        self.begin_account_change();
+        // The browser for playback follows once it is known. Startup
+        // restoration confirms the account that was already active; every
+        // other sign-in or switch invalidates any in-flight video's retry.
+        let cookies_change = if self.state.account == AccountState::SigningIn
+            && self.state.library.active_account == Some(id)
+        {
+            watch::PlaybackCookiesChange::SessionUpdate
+        } else {
+            watch::PlaybackCookiesChange::AccountChanged
+        };
+        self.begin_account_transition(cookies_change);
         self.state.account = AccountState::SignedIn(id);
         self.state.library.active_account = Some(id);
         self.save_library();
@@ -322,8 +381,11 @@ impl App {
         self.state.history_filter = oddeinr_logic::history::HistoryFilter::All;
         self.state.history_needs_refresh = false;
         // The account's subscriptions keep their channels out of the
-        // RSS half of the feed, so they come first.
-        self.request(Slot::Subscriptions, Request::Subscriptions);
+        // RSS half of the feed, so they come first. Their own page asks for
+        // them, also before the feed, when it loads below.
+        if self.state.view != View::Subscriptions {
+            self.request(Slot::Subscriptions, Request::Subscriptions);
+        }
         self.state.feed = Listing::Idle;
         self.state.shorts = Listing::Idle;
         self.load(self.state.view, true);
@@ -376,6 +438,42 @@ mod tests {
             name: format!("Account {id}"),
             source: AccountSource::File,
         }
+    }
+
+    #[test]
+    fn only_the_latest_cookies_dialog_signs_in_and_only_once() {
+        let mut state = State::default();
+        let first = state.open_cookies_pick();
+        let second = state.open_cookies_pick();
+        assert_eq!(state.take_cookies_pick(first), None, "a newer one is open");
+        assert_eq!(
+            state.take_cookies_pick(second).as_deref(),
+            Some("YouTube account")
+        );
+        assert_eq!(state.take_cookies_pick(second), None, "already used");
+        // Switching, signing out or another sign-in moves past an open dialog.
+        let open = state.open_cookies_pick();
+        state.forget_cookies_pick();
+        assert_eq!(state.take_cookies_pick(open), None);
+        // The name is the one typed when it opened, made free if taken since.
+        state.account_name = " Account 1 ".to_owned();
+        let named = state.open_cookies_pick();
+        state.account_name = "Something else".to_owned();
+        state.library.accounts = vec![test_account(1)];
+        assert_eq!(
+            state.take_cookies_pick(named).as_deref(),
+            Some("Account 1 2")
+        );
+    }
+
+    #[test]
+    fn a_stored_account_is_listed_under_a_free_name() {
+        let mut state = State::default();
+        state.account_added(test_account(1));
+        let mut late = test_account(2);
+        late.name = "Account 1".to_owned();
+        state.account_added(late);
+        assert_eq!(state.library.accounts[1].name, "Account 1 2");
     }
 
     #[test]
@@ -447,6 +545,7 @@ mod tests {
             account_history: Listing::Ready(vec![HistoryRow {
                 video: private.clone(),
                 when: None,
+                left: None,
             }]),
             account_watch_later: Listing::Ready(vec![private.clone()]),
             liked: Listing::Ready(vec![private.clone()]),

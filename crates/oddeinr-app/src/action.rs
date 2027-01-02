@@ -6,8 +6,9 @@ use oddeinr_core::model::{
     SponsorCategory, Video, View,
 };
 
-/// What a view asks the app to do. Views push these while drawing; the app
-/// applies them after the frame.
+/// What a view asks the app to do. Views push these while drawing and the
+/// app applies them after the frame; desktop, picture-in-picture and
+/// second-instance requests are applied in `App::logic`.
 #[derive(Clone, Debug, PartialEq)]
 pub enum Action {
     /// Open or close the command palette (`Ctrl+K` / `Cmd+K`).
@@ -98,6 +99,8 @@ pub enum Action {
     SetScrollMiniplayer(bool),
     /// The sidebar's buttons: their order and which are shown.
     SetSidebar(Vec<oddeinr_storage::settings::SidebarEntry>),
+    /// Start on the sidebar's first button instead of on Home.
+    SetStartOnFirstButton(bool),
     SetPlaybackBuffer(oddeinr_storage::settings::PlaybackBuffer),
     SetHistorySync(oddeinr_storage::settings::HistorySync),
     SeekChapter(bool),

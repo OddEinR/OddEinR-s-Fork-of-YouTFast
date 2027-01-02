@@ -8,6 +8,8 @@ mod library;
 mod media;
 mod thumbnails;
 
+pub(crate) use desktop::show_notification;
+
 pub(super) async fn handle(command: Command, context: Context) {
     match command {
         Command::MarkWatched { id, session } => account::mark_watched(&context, id, session).await,
@@ -86,6 +88,9 @@ pub(super) async fn handle(command: Command, context: Context) {
             import,
             revision,
         } => library::merge_import(&context, library, import, revision).await,
+        Command::PickCookies { pick, picked } => {
+            sessions::pick_cookies(&context, pick, picked).await
+        }
         Command::AddAccount { account, method } => sessions::add(&context, account, method).await,
         Command::Switch(account) => sessions::switch(&context, account).await,
         Command::SignOut => {

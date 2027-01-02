@@ -1211,8 +1211,11 @@ msgstr "YouTube no aceptó esta sesión. Inicia sesión de nuevo en youtube.com 
 msgid "YouTube is limiting requests (HTTP 429). Wait a while before trying again."
 msgstr "YouTube está limitando las solicitudes (HTTP 429). Espera un momento antes de volver a intentarlo."
 
-msgid "YouTube is limiting requests from this connection. Try again later."
-msgstr "YouTube está limitando las solicitudes desde esta conexión. Inténtalo más tarde."
+msgid "YouTube asked to confirm you are not a bot for this connection. Sign in with a browser account or try again later."
+msgstr "YouTube pidió confirmar que no eres un bot en esta conexión. Inicia sesión con una cuenta del navegador o inténtalo más tarde."
+
+msgid "YouTube asked to confirm you are not a bot even with your browser session. Verify your session in the browser or try again later."
+msgstr "YouTube pidió confirmar que no eres un bot incluso con la sesión del navegador. Verifica tu sesión en el navegador o inténtalo más tarde."
 
 msgid "YouTube is limiting requests. Retry later."
 msgstr "YouTube está limitando las solicitudes. Inténtalo más tarde."
@@ -1631,8 +1634,11 @@ msgstr "Transmitir a la TV"
 msgid "Google Cast devices on your local network."
 msgstr "Dispositivos Google Cast en tu red local."
 
-msgid "Install catt"
-msgstr "Instalar catt"
+msgid "Forget"
+msgstr "Olvidar"
+
+msgid "Casting to {tv}"
+msgstr "Transmitiendo a {tv}"
 
 msgid "Searching for TVs…"
 msgstr "Buscando televisores…"
@@ -1661,8 +1667,8 @@ msgstr "Volumen de TV +"
 msgid "Command sent to TV."
 msgstr "Comando enviado a la TV."
 
-msgid "Use these controls for the TV. Player controls and media keys control this computer."
-msgstr "Usa estos controles para la TV. El reproductor y las teclas multimedia controlan este equipo."
+msgid "Player controls, miniplayer and media keys also control this TV. Opening another video plays it on the TV."
+msgstr "Los controles del reproductor, el minirreproductor y las teclas multimedia también controlan esta TV. Abrir otro vídeo lo reproduce en la TV."
 
 msgid "Stop on TV"
 msgstr "Detener en la TV"
@@ -1685,12 +1691,6 @@ msgstr "Buscar televisores"
 msgid "The TV uses its YouTube app and account. Local playback pauses only after confirmation."
 msgstr "La TV usa su aplicación y cuenta de YouTube. La reproducción local solo se pausa tras la confirmación."
 
-msgid "Install catt to use Google Cast, then search again."
-msgstr "Instala catt para usar Google Cast y vuelve a buscar."
-
-msgid "Google Cast is optional: without the catt tool, only TVs with the YouTube app are found."
-msgstr "Google Cast es opcional: sin la herramienta catt, solo se encuentran las TVs con la aplicación de YouTube."
-
 msgid "Could not start the TV connection. Try again."
 msgstr "No se pudo iniciar la conexión con la TV. Inténtalo de nuevo."
 
@@ -1699,9 +1699,6 @@ msgstr "El comando para la TV falló. Comprueba la TV y la red e inténtalo de n
 
 msgid "The TV did not respond in time. Check the TV before retrying."
 msgstr "La TV no respondió a tiempo. Compruébala antes de reintentar."
-
-msgid "Could not read the TV response. Update catt and retry."
-msgstr "No se pudo leer la respuesta de la TV. Actualiza catt y reintenta."
 
 msgid "Playback on TV was not confirmed. Check the TV before retrying."
 msgstr "No se confirmó la reproducción en la TV. Compruébala antes de reintentar."
@@ -1756,6 +1753,12 @@ msgstr "Vincular TV"
 
 msgid "Choose which buttons the sidebar shows and in what order. The number keys 1 to 9 follow the buttons as shown. Account and Settings always stay."
 msgstr "Elige qué botones muestra la barra lateral y en qué orden. Las teclas numéricas del 1 al 9 siguen los botones tal como se muestran. Cuenta y Configuración siempre permanecen."
+
+msgid "Start on the first button"
+msgstr "Iniciar en el primer botón"
+
+msgid "Open the first button the sidebar shows when OddEinR starts, instead of Home."
+msgstr "Abre el primer botón que muestra la barra lateral al iniciar OddEinR, en lugar de Inicio."
 
 msgid "Move {name} up"
 msgstr "Subir {name}"
@@ -2239,8 +2242,8 @@ msgstr "La sincronización entre dispositivos solo se conecta a direcciones de r
 msgid "Could not reach the other device. Check that OddEinR is open with Device sync enabled and that both devices are on the same Tailscale, NetBird, or local network."
 msgstr "No se pudo conectar con el otro dispositivo. Comprueba que OddEinR esté abierto con la sincronización entre dispositivos activada y que ambos dispositivos estén en la misma red Tailscale, NetBird o local."
 
-msgid "The other device rejected the pairing key. Check that both devices use the same key."
-msgstr "El otro dispositivo rechazó la clave de emparejamiento. Comprueba que ambos dispositivos usen la misma clave."
+msgid "The other device closed the connection. Check that both use the same key, then try again."
+msgstr "El otro dispositivo cerró la conexión. Comprueba que ambos usen la misma clave e inténtalo de nuevo."
 
 msgid "The other device uses an incompatible sync version. Update OddEinR on both devices."
 msgstr "El otro dispositivo usa una versión de sincronización incompatible. Actualiza OddEinR en ambos dispositivos."
@@ -2819,3 +2822,48 @@ msgstr "No se encontraron canciones."
 
 msgid "Could not reach YouTube Music."
 msgstr "No se pudo conectar con YouTube Music."
+
+msgid "This window has no OpenGL context for video"
+msgstr "Esta ventana no tiene un contexto OpenGL para el vídeo"
+
+msgid "This window has no Metal context for video"
+msgstr "Esta ventana no tiene un contexto Metal para el vídeo"
+
+msgid "Could not start mpv: {error}"
+msgstr "No se pudo iniciar mpv: {error}"
+
+msgid "Could not save the downloads: {error}"
+msgstr "No se pudieron guardar las descargas: {error}"
+
+msgid "This is not a cookies.txt file (Netscape format)."
+msgstr "Este no es un archivo cookies.txt (formato Netscape)."
+
+msgid "These cookies have no signed-in YouTube session. Sign in to youtube.com before exporting them."
+msgstr "Estas cookies no contienen una sesión iniciada de YouTube. Inicia sesión en youtube.com antes de exportarlas."
+
+msgid "Could not run Python for yt-dlp."
+msgstr "No se pudo ejecutar Python para yt-dlp."
+
+msgid "The library exceeds the backup limit of 20,000 subscriptions."
+msgstr "La biblioteca supera el límite de respaldo de 20.000 suscripciones."
+
+msgid "The library exceeds the backup limit of 1,000 history entries."
+msgstr "La biblioteca supera el límite de respaldo de 1.000 entradas del historial."
+
+msgid "The library exceeds the backup limit of 5,000 Watch later videos."
+msgstr "La biblioteca supera el límite de respaldo de 5.000 vídeos en Ver más tarde."
+
+msgid "The library backup exceeds the 64 MiB size limit."
+msgstr "El respaldo de la biblioteca supera el límite de tamaño de 64 MiB."
+
+msgid "Could not serialize the library backup."
+msgstr "No se pudo serializar el respaldo de la biblioteca."
+
+msgid "Could not resolve the export destination."
+msgstr "No se pudo determinar el destino de la exportación."
+
+msgid "Choose an export destination other than OddEinR’s library or settings file."
+msgstr "Elige un destino de exportación distinto del archivo de biblioteca o de configuración de YouTFast."
+
+msgid "This is Takeout's HTML history. Export it again with JSON chosen as the history format."
+msgstr "Este es el historial de Takeout en HTML. Vuelve a exportarlo eligiendo JSON como formato del historial."

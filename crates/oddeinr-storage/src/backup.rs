@@ -73,13 +73,15 @@ fn export_history<S: Serializer>(rows: &[Watched], serializer: S) -> Result<S::O
         #[serde(with = "PortableVideo")]
         video: &'a Video,
         at: i64,
-        position: f64,
+        /// Zero means finished on import, so an unstarted video has none.
+        #[serde(skip_serializing_if = "Option::is_none")]
+        position: Option<f64>,
     }
 
     serializer.collect_seq(rows.iter().map(|row| Row {
         video: &row.video,
         at: row.at,
-        position: row.position,
+        position: (row.finished || row.position > 0.0).then_some(row.position),
     }))
 }
 
@@ -470,6 +472,18 @@ mod tests {
     }
 
     #[test]
+    fn a_round_trip_keeps_unstarted_videos_unfinished() {
+        let mut library = Library::default();
+        library.record_watch(sample_video("VID00000001", "Unstarted"), 100);
+        library.record_watch(sample_video("VID00000002", "Finished"), 101);
+        library.mark_finished("VID00000002");
+        let mut restored = Library::default();
+        restored.merge(parse_reader(to_json(&library).unwrap().as_bytes()).unwrap());
+        assert!(!restored.watched_entry("VID00000001").unwrap().finished);
+        assert!(restored.watched_entry("VID00000002").unwrap().finished);
+    }
+
+    #[test]
     fn portable_backups_omit_avatars_and_ignore_legacy_avatar_metadata() {
         let mut library = Library::default();
         let mut channel = sample_channel("UC1234567890123456789012", "Channel");
@@ -622,12 +636,14 @@ mod tests {
                 video: sample_video(&format!("V{i:010}"), &format!("Video {i}")),
                 at: i,
                 position: if i == 3_199 { -5.0 } else { 42.0 },
+                finished: false,
             })
             .collect();
         history.push(Watched {
             video: sample_video("V0000001198", "Updated"),
             at: 5_000,
             position: 77.0,
+            finished: false,
         });
         let watch_later: Vec<Video> = (0..(WATCH_LATER_LIMIT + 10))
             .map(|i| sample_video(&format!("W{i:010}"), &format!("WL {i}")))

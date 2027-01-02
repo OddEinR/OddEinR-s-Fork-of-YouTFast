@@ -65,6 +65,7 @@ enum Command {
 
 fn main() -> eframe::Result {
     oddeinr_mpv::configure_allocator();
+    oddeinr_mpv::configure_tool_path();
     let cli = Cli::parse();
     #[cfg(feature = "demo")]
     if cli.demo {
@@ -82,14 +83,17 @@ fn main() -> eframe::Result {
     };
 
     let options = eframe::NativeOptions {
+        window_builder: Some(Box::new(clear_startup_fullscreen)),
         viewport: egui::ViewportBuilder::default()
             .with_title("OddEinR")
             .with_app_id("oddeinr")
             .with_inner_size([1280.0, 800.0])
             .with_min_inner_size([480.0, 360.0])
             .with_icon(app_icon(128)),
-        // The video is drawn by libmpv's OpenGL renderer, so OpenGL it is.
-        renderer: eframe::Renderer::Glow,
+        // macOS renders the UI with wgpu/Metal (bridging libmpv via a
+        // dedicated CGL context and an IOSurface ring); Linux and Windows use
+        // OpenGL directly via glow.
+        renderer: default_renderer(),
         ..Default::default()
     };
     // One running copy: a later launch hands its link or search to the
@@ -156,6 +160,23 @@ fn main() -> eframe::Result {
     result
 }
 
+/// Restores persisted window geometry without reopening stuck in fullscreen:
+/// fullscreen belongs to an active video, and none is open at startup.
+fn clear_startup_fullscreen(builder: egui::ViewportBuilder) -> egui::ViewportBuilder {
+    builder.with_fullscreen(false)
+}
+
+pub(crate) fn default_renderer() -> eframe::Renderer {
+    #[cfg(target_os = "macos")]
+    {
+        eframe::Renderer::Wgpu
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        eframe::Renderer::Glow
+    }
+}
+
 const NEEDS_OPENGL: &str = "OddEinR needs OpenGL 2.0 or newer to draw its window. Update the graphics driver; in a virtual machine, turn on 3D acceleration.";
 
 /// Whether the window could not get the OpenGL it draws with: no driver
@@ -220,6 +241,12 @@ mod tests {
             safe_error("private-profile python-secretstorage synthetic-secret"),
             "Install python-secretstorage, unlock the desktop keyring, and retry browser sign-in."
         );
+    }
+
+    #[test]
+    fn a_closed_sync_connection_keeps_its_message() {
+        let message = oddeinr_storage::sync::ERR_KEY_REJECTED;
+        assert_eq!(safe_error(message), message);
     }
 
     #[test]
@@ -327,5 +354,15 @@ mod tests {
             let middle = ((size / 2 * size + size / 2) * 4 + 3) as usize;
             assert_eq!(icon.rgba[middle], 255);
         }
+    }
+
+    #[test]
+    fn startup_window_clears_persisted_fullscreen_while_keeping_geometry() {
+        let persisted = egui::ViewportBuilder::default()
+            .with_inner_size([1440.0, 900.0])
+            .with_fullscreen(true);
+        let restored = clear_startup_fullscreen(persisted);
+        assert_eq!(restored.fullscreen, Some(false));
+        assert_eq!(restored.inner_size, Some(egui::vec2(1440.0, 900.0)));
     }
 }

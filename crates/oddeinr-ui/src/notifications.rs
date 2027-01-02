@@ -337,7 +337,12 @@ fn checked_line(state: &State) -> String {
     let mut line = match state.last_checked {
         Some(at) => {
             let clock = jiff::Timestamp::from_second(at)
-                .map(|at| format!("{}", at.to_zoned(jiff::tz::TimeZone::system()).time()))
+                .map(|at| {
+                    format!(
+                        "{}",
+                        at.to_zoned_datetime(jiff::tz::TimeZone::system()).time()
+                    )
+                })
                 .unwrap_or_else(|_| "?".to_owned());
             trf(
                 locale,
@@ -386,7 +391,7 @@ fn rows(ui: &mut Ui, state: &State, actions: &mut Vec<Action>, page: bool) {
                 let index = start + offset;
                 let video = &videos[index];
                 let selected = page && state.is_cursor(index);
-                let watched = widgets::watched(&state.library, video);
+                let watched = widgets::watched(state, video);
                 let response =
                     widgets::video_row(ui, state, video, None, watched, selected, locale);
                 if selected && state.cursor_moved {

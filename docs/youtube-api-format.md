@@ -25,10 +25,13 @@ token builders live in `crates/oddeinr-youtube/src/innertube/`.
 - **Silently empty or wrong page.** YouTube accepts the request, but an item no
   longer fits the readers in `crates/oddeinr-youtube/src/innertube/`, which
   skip it, so a tab can come back empty ("No playlists"), or a field can take
-  another field's value, with no error. Renderers in an item list that no
-  reader recognises are logged (`items::UnrecognisedItems`), with a warning
-  when the page yielded nothing. A wrong `params` can also make YouTube answer
-  with another tab than the one asked for.
+  another field's value, with no error. In video, channel, playlist and history
+  listings (search, channel tabs, subscriptions, related), renderers in an item
+  list that no reader recognises are logged (`items::UnrecognisedItems`), with
+  a warning when the page yielded nothing; Home, playlist contents and comments
+  report nothing, and a known renderer that fails to parse is dropped without a
+  word. A wrong `params` can also make YouTube answer with another tab than the
+  one asked for.
 
 Recorded responses keep passing after YouTube changes. Only a live request
 shows a new format: `cargo test -p oddeinr-youtube -- --ignored` covers the
@@ -140,7 +143,7 @@ public endpoints.
   Our own reader of the first Home page never read an avatar, and rustypipe's
   lockup type had no `image` field, so serde dropped it on every later page.
 - **Fix:** `from_lockup` and `from_renderer` in
-  `crates/oddeinr-youtube/src/innertube/home.rs`; `LockupViewModelMetadataInner` and
+  `crates/oddeinr-youtube/src/innertube/items.rs`; `LockupViewModelMetadataInner` and
   `map_lockup` in the fork's `src/client/response/video_item.rs`.
 - **Tests:** `yt6_a_video_lockup_keeps_its_channels_avatar`,
   `yt6_a_video_lockup_with_another_image_is_still_read`.
@@ -246,9 +249,8 @@ public endpoints.
   labeled view count. `lockup_stats` scans up to 32 non-channel metadata parts
   in a single pass without collecting, classifying exact age/schedule strings,
   labeled or bare counts, or another date wording, and `parse_relative_age`
-  uses checked multiplication and requires `"ago"`. `home::from_lockup`
-  delegates to the canonical `items::from_lockup` instead of repeating the
-  positional read.
+  uses checked multiplication and requires `"ago"`. The Home feed reads its
+  cards with the same `items::from_lockup`.
 - **Tests:** `yt10_a_members_only_channel_lockup_keeps_its_age`,
   `yt10_a_scheduled_card_keeps_its_date_and_views`,
   `yt10_an_unlinked_channel_name_is_not_read_as_a_view_count`,
@@ -273,12 +275,38 @@ public endpoints.
   `crates/oddeinr-youtube/src/innertube/client.rs` checks the wording in
   both fields. The HTTP reader maps a bot check to a controlled rate-limit
   error and opens the shared circuit, without reporting an expired session.
+  It matches `not a bot`, so the wording with a typographic apostrophe
+  (`you’re`) is recognised too (not checked live).
 - **Tests:** `yt11_a_bot_check_in_http_200_playability_reason_is_a_request_limit`,
   `yt11_a_bot_check_in_http_403_error_message_is_not_an_account_rejection`,
   and `yt11_a_sign_in_reason_without_bot_check_wording_is_not_a_request_limit`
   in `crates/oddeinr-youtube/tests/youtube_api/watch.rs`; the client module's
   loopback HTTP test also checks that the 200 and 403 cases open the circuit.
   No live check was run for this change.
+
+### YT-12: the owner of a video by several channels (2026-12-25)
+
+- **Symptom:** the watch page showed no channel name, picture or subscribers,
+  and Subscribe had no channel to act on.
+- **Old format:** `videoOwnerRenderer` holds `title`, `thumbnail`,
+  `subscriberCountText` and a `browseEndpoint`.
+- **New format:** for a collaboration it holds `attributedTitle`
+  ("One and Two"), `avatarStack` and a `showDialogCommand` with one
+  `listItemViewModel` per channel, the uploader first.
+- **Fix:** `first_collaborator`, `collaborator_channel_id` and
+  `collaborator_subscribers` in
+  `crates/oddeinr-youtube/src/innertube/watch.rs` fall back to the first
+  channel listed in the dialog; `fill_if_empty` in
+  `crates/oddeinr-core/src/model.rs` lets `Video::complete_from` replace
+  empty channel fields stored before.
+- **Tests:** `yt12_a_video_of_several_channels_is_the_first_ones` in
+  `crates/oddeinr-youtube/tests/youtube_api/watch.rs`, and the unit test
+  `complete_from_replaces_empty_channel_fields` in
+  `crates/oddeinr-core/src/model/tests.rs`. Verified live against public
+  multi-channel collaboration video `27C4pfRsf9g` (`HYBE LABELS`,
+  `UC3IZKseVpdzPSBaWxBxundA`, `83.5M subscribers`, inline `listItemViewModel`
+  dialog with bidi marks); both regression tests failed on the previous
+  implementation before the fix.
 
 ## Adding an entry
 

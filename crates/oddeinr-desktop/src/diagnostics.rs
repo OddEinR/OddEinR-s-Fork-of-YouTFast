@@ -44,7 +44,9 @@ pub fn redact_log(
     if record.target() == "oddeinr" && message == startup {
         return None;
     }
-    if record.target().starts_with("oddeinr") && controlled(message) {
+    if record.target().starts_with("oddeinr") && controlled(message)
+        || record.target() == "oddeinr_youtube::innertube::items" && unrecognised_items(message)
+    {
         return None;
     }
     let category = if record.target() == "mpv" {
@@ -53,6 +55,7 @@ pub fn redact_log(
         [
             "could not save the library",
             "could not save the settings",
+            "could not save the downloads",
             "could not save the recommendation cache",
             "the backend has stopped",
             "loading comments failed",
@@ -79,6 +82,9 @@ pub fn redact_log(
             "could not start mpv",
             "the alerts check failed",
             "refused signed out",
+            "bot check; trying the embedded player",
+            "the embedded player opened the video",
+            "the embedded player could not open the video",
             "opening video",
             "signed-in playback retry enabled",
             "quality set",
@@ -87,6 +93,7 @@ pub fn redact_log(
             "could not restrict",
             "the library file was unreadable",
             "the settings file was unreadable",
+            "the downloads file was unreadable",
             "another copy is running",
             "no running copy answered",
             "could not reach the running copy",
@@ -256,6 +263,40 @@ impl Write for Rotating {
     }
 }
 
+/// The InnerTube readers' report of renderer keys they do not know
+/// (`items::UnrecognisedItems`), how a YouTube layout change is noticed.
+/// Only its two exact sentences pass, with keys that can be nothing but a
+/// bounded list of renderer names.
+fn unrecognised_items(message: &str) -> bool {
+    const KINDS: [&str; 4] = ["videos", "channels", "playlists", "history rows"];
+    const MAX_KEYS: usize = 32;
+    const MAX_KEY_BYTES: usize = 64;
+    let keys = if let Some(rest) = message.strip_prefix("no ") {
+        KINDS.iter().find_map(|kind| {
+            rest.strip_prefix(kind)?
+                .strip_prefix(" read; unrecognised InnerTube items: ")
+        })
+    } else {
+        message
+            .strip_prefix("unrecognised InnerTube items alongside ")
+            .and_then(|rest| rest.split_once(' '))
+            .filter(|(found, _)| !found.is_empty() && found.bytes().all(|b| b.is_ascii_digit()))
+            .and_then(|(_, rest)| {
+                KINDS
+                    .iter()
+                    .find_map(|kind| rest.strip_prefix(kind)?.strip_prefix(": "))
+            })
+    };
+    keys.is_some_and(|keys| {
+        keys.split(", ").enumerate().all(|(index, key)| {
+            index < MAX_KEYS
+                && key.len() <= MAX_KEY_BYTES
+                && (key.ends_with("Renderer") || key.ends_with("ViewModel"))
+                && key.bytes().all(|b| b.is_ascii_alphanumeric())
+        })
+    })
+}
+
 /// These exact codes are safe to preserve even under verbose logging. Never
 /// accept a prefix: an appended dependency error could carry a signed URL.
 pub fn controlled(message: &str) -> bool {
@@ -332,6 +373,62 @@ mod tests {
             "animation: streaming https://example.invalid/signed?secret=x"
         ));
     }
+    #[test]
+    fn downloads_file_failures_keep_their_category() {
+        for (message, category) in [
+            (
+                "could not save the downloads: synthetic-secret",
+                "could not save the downloads",
+            ),
+            (
+                "the downloads file was unreadable; a private backup was kept",
+                "the downloads file was unreadable",
+            ),
+        ] {
+            let record = log::Record::builder()
+                .target("oddeinr_storage::paths")
+                .build();
+            assert_eq!(redact_log(&record, message).as_deref(), Some(category));
+        }
+    }
+
+    #[test]
+    fn only_the_real_unrecognised_items_report_passes() {
+        let passes = |target: &str, message: &str| {
+            redact_log(&log::Record::builder().target(target).build(), message).is_none()
+        };
+        let items = "oddeinr_youtube::innertube::items";
+        for message in [
+            "no videos read; unrecognised InnerTube items: fooRenderer, barViewModel",
+            "unrecognised InnerTube items alongside 12 history rows: fooViewModel",
+        ] {
+            assert!(passes(items, message), "{message}");
+            for target in ["oddeinr_backend", "oddeinr_youtube::innertube::items_x"] {
+                assert!(!passes(target, message), "{target}: {message}");
+            }
+        }
+        let long = format!(
+            "no videos read; unrecognised InnerTube items: {}Renderer",
+            "a".repeat(64)
+        );
+        let many = format!(
+            "no videos read; unrecognised InnerTube items: {}",
+            ["fooRenderer"; 33].join(", ")
+        );
+        for message in [
+            "no videos read; unrecognised InnerTube items: https://example.invalid/Renderer",
+            "no videos read; unrecognised InnerTube items: synthetic_Renderer",
+            "no videos read; unrecognised InnerTube items: fooRenderer synthetic-secret",
+            "no videos read; unrecognised InnerTube items: privateName",
+            "no secrets read; unrecognised InnerTube items: fooRenderer",
+            "unrecognised InnerTube items alongside some videos: fooRenderer",
+            long.as_str(),
+            many.as_str(),
+        ] {
+            assert!(!passes(items, message), "{message}");
+        }
+    }
+
     #[test]
     fn persisted_records_are_redacted_before_writing_and_owner_only() {
         use log::Log;

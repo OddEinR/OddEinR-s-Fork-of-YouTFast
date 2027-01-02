@@ -45,14 +45,7 @@ pub(crate) trait DownloadRunner: Send + Sync + 'static {
     fn notify_finished(&self, title: String, language: oddeinr_i18n::Locale) {
         tokio::task::spawn_blocking(move || {
             let summary = oddeinr_i18n::gettext(language, "Download finished");
-            if notify_rust::Notification::new()
-                .appname("OddEinR")
-                .summary(&summary)
-                .body(&title)
-                .icon("oddeinr")
-                .show()
-                .is_err()
-            {
+            if !crate::commands::show_notification(&summary, &title) {
                 log::warn!("the download notification failed");
             }
         });

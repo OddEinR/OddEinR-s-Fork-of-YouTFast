@@ -6,8 +6,8 @@ describe exactly what each version includes and excludes.
 
 ## Open release gates
 
-Published versions are the [GitHub releases](https://github.com/OddEinR/OddEinR-s-Fork-of-YouTFast/releases);
-the 0.6.1 tag/draft is preserved. Before publishing a version or promoting one to latest:
+Published versions are the [GitHub releases](https://github.com/bcosta19/youtfast/releases);
+the 0.6.1 tag is preserved and has no release. Before publishing a version or promoting one to latest:
 
 - Validate the exact candidate with the hosted Release dry run, inspect every
   package and its checksums, and review the matching Windows and macOS native
@@ -27,17 +27,17 @@ the 0.6.1 tag/draft is preserved. Before publishing a version or promoting one t
 | Arch AUR `oddeinr` | Deferred while AUR new-account registrations remain closed (`HTTP 503`); Arch users install `.pkg.tar.zst` directly via `pacman -U` or `install.sh` | Re-evaluate if AUR registration opens |
 | Flathub | Not pursued directly; Linux users install the standalone `.flatpak` bundle directly or via `install.sh` | Optional future decision |
 | Signed pacman / Flatpak repository | Signing-key ownership, repository hosting and update policy | Verified repository install/update |
-| Windows | Publisher signing (Authenticode) and acceptance of the `microsoft/winget-pkgs` pull request that the Publish workflow opens from each release's manifests (needs the `WINGET_TOKEN` secret) | Clean-machine install/update/uninstall, Winget validation, and signature verification |
-| macOS | Developer ID, hardened runtime/notarization, DMG installer and Intel/universal support. The Publish workflow syncs the `OddEinR/homebrew-tap` cask per release (needs the `HOMEBREW_TAP_TOKEN` secret) | Clean-machine Gatekeeper/playback tests and `brew install --cask OddEinR/tap/oddeinr` verification |
+| Windows | Publisher signing (Authenticode). Winget catalog submission is not pursued | Clean-machine install/update/uninstall and signature verification |
+| macOS | Developer ID, hardened runtime/notarization, DMG installer and Intel/universal support. The Publish workflow syncs the `bcosta19/homebrew-tap` cask per release (needs the `HOMEBREW_TAP_TOKEN` secret) | Clean-machine Gatekeeper/playback tests and `brew install --cask bcosta19/tap/youtfast` verification |
 | Linux ARM64 | Native and Flatpak builds plus GPU validation | Published architecture-specific packages and tested playback |
 
 ## Product follow-ups
 
-- Qualify the optional `catt` Google Cast adapter on physical Chromecast and
-  Google TV devices, and native Windows/macOS. Check resume, live playback,
-  disconnect, network loss and the TV's reported video identity. Bundling the
-  helper, Flatpak qualification, live remote-status synchronization and broader
-  DIAL TV model qualification remain separate work.
+- Qualify native Google Cast v2 casting on physical Chromecast and Google TV
+  devices, as well as native Windows, macOS and Flatpak. Check resume, live
+  playback, player/media-key forwarding, disconnect position restore, network
+  loss and the TV's reported video identity. Broader DIAL TV model
+  qualification remains separate work.
 - Live chat needs its own design and resource/privacy limits.
 - Cookies.txt accounts have no signed-in playback retry; any future session
   handoff to extraction tools must preserve the no-session-file boundary.

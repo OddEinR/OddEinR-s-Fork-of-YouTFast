@@ -3,11 +3,12 @@
 use std::time::Duration;
 
 use egui::{Color32, CornerRadius, Mesh, Pos2, Rect, Shape, Stroke, Ui, pos2, vec2};
-use oddeinr_i18n::{Locale, gettext as tr};
+use oddeinr_i18n::{Locale, format as trf, gettext as tr};
 
 use oddeinr_app::player::PictureStatus;
 use oddeinr_app::{Action, State};
 use oddeinr_appearance::theme;
+use oddeinr_core::model::Video;
 use oddeinr_core::util;
 use oddeinr_mpv::{Status, VideoSurface};
 
@@ -16,6 +17,13 @@ const SPINNER_FRAME: Duration = Duration::from_millis(33);
 
 /// The gradient behind them, taller than the strip.
 const SHADE: f32 = 140.0;
+
+/// The context menu's "Loop video": whether it is ticked, and whether it can
+/// be changed. A Short that loops by itself stays ticked.
+fn loop_menu(state: &State, video: &Video) -> (bool, bool) {
+    let short_loops = state.loops_short(video);
+    (state.playback_loop || short_loops, !short_loops)
+}
 
 pub(super) fn video_context_menu(
     response: &egui::Response,
@@ -42,10 +50,10 @@ pub(super) fn video_context_menu(
             )));
             ui.close();
         }
-        let mut looping = state.playback_loop || video.short;
+        let (mut looping, enabled) = loop_menu(state, video);
         if ui
             .add_enabled(
-                !video.short,
+                enabled,
                 egui::Checkbox::new(&mut looping, tr(locale, "Loop video")),
             )
             .changed()
@@ -88,6 +96,7 @@ fn opening(status: &PictureStatus, waiting_for_frame: bool, audio_only: bool) ->
 pub(super) struct PictureContent<'a> {
     pub locale: Locale,
     pub audio_only: bool,
+    pub cast_target: Option<&'a str>,
     pub thumbnail: Option<&'a str>,
     pub player_error: Option<&'a str>,
     pub retry_hint: Option<&'a str>,
@@ -102,10 +111,14 @@ pub(super) fn picture_rounded(
     status: Option<&Status>,
     surface: Option<&VideoSurface>,
 ) {
+    let cast_target = state
+        .watching
+        .as_ref()
+        .and_then(|video| state.cast.active_device_name_for(&video.id));
     let thumbnail = state
         .watching
         .as_ref()
-        .filter(|_| state.audio_only)
+        .filter(|_| state.audio_only || cast_target.is_some())
         .map(|video| {
             state
                 .dearrow_thumbnail_url(video)
@@ -132,6 +145,7 @@ pub(super) fn picture_rounded(
         PictureContent {
             locale: state.settings.language,
             audio_only: state.audio_only,
+            cast_target,
             thumbnail: thumbnail.as_deref(),
             player_error: state.player_error.as_deref(),
             retry_hint: retry_hint.as_deref(),
@@ -151,8 +165,9 @@ pub(super) fn picture_content(
     surface: Option<&VideoSurface>,
 ) {
     let locale = content.locale;
+    let cover_only = content.audio_only || content.cast_target.is_some();
     ui.painter().rect_filled(rect, radius, Color32::BLACK);
-    if content.audio_only {
+    if cover_only {
         if let Some(thumbnail) = content.thumbnail {
             oddeinr_app::images::remote(ui, thumbnail)
                 .fit_to_exact_size(rect.size())
@@ -160,26 +175,31 @@ pub(super) fn picture_content(
                 .paint_at(ui, rect);
             ui.painter()
                 .rect_filled(rect, radius, Color32::from_black_alpha(150));
-            let badge_width = 130.0_f32.min(rect.width() - 16.0);
-            if badge_width > 40.0 && rect.height() >= 40.0 {
-                let badge_rect = Rect::from_center_size(rect.center(), vec2(badge_width, 32.0));
-                ui.painter().rect_filled(
-                    badge_rect,
-                    CornerRadius::same(0),
-                    Color32::from_black_alpha(180),
-                );
-                let text = tr(locale, "Audio only");
-                let galley = ui.painter().layout_no_wrap(
-                    text.into_owned(),
-                    theme::medium(13.0),
-                    Color32::WHITE,
-                );
-                ui.painter().galley(
-                    badge_rect.center() - galley.size() / 2.0,
-                    galley,
-                    Color32::WHITE,
-                );
-            }
+        }
+        let available = (rect.width() - 16.0).max(0.0);
+        if available > 40.0 && rect.height() >= 40.0 {
+            let label = match content.cast_target {
+                Some(tv) => trf(locale, "Casting to {tv}", &[("tv", tv)]),
+                None => tr(locale, "Audio only").into_owned(),
+            };
+            let max_text = (available - 28.0).max(1.0);
+            let galley = ui
+                .painter()
+                .layout(label, theme::medium(13.0), Color32::WHITE, max_text);
+            let badge_width = (galley.size().x + 28.0).max(90.0).min(available);
+            let badge_height =
+                (galley.size().y + 14.0).clamp(32.0, (rect.height() - 12.0).max(32.0));
+            let badge_rect = Rect::from_center_size(rect.center(), vec2(badge_width, badge_height));
+            ui.painter().rect_filled(
+                badge_rect,
+                CornerRadius::ZERO,
+                Color32::from_black_alpha(180),
+            );
+            ui.painter().galley(
+                badge_rect.center() - galley.size() / 2.0,
+                galley,
+                Color32::WHITE,
+            );
         }
     } else if content.player_error.is_none() {
         if let Some(surface) = surface {
@@ -210,7 +230,7 @@ pub(super) fn picture_content(
         opening(
             status,
             surface.is_none_or(VideoSurface::waiting_for_frame),
-            content.audio_only,
+            cover_only,
         )
     }) {
         let size = (rect.height() / 6.0).clamp(20.0, 40.0);
@@ -341,6 +361,18 @@ mod tests {
     use super::*;
 
     #[test]
+    fn a_short_loops_by_itself_only_outside_a_playlist() {
+        let mut short = Video::from_id("aaaaaaaaaaa".into());
+        short.short = true;
+        let mut state = State::default();
+        assert_eq!(loop_menu(&state, &short), (true, false));
+        state.playing_playlist = Some("local-1".into());
+        assert_eq!(loop_menu(&state, &short), (false, true));
+        state.playback_loop = true;
+        assert_eq!(loop_menu(&state, &short), (true, true));
+    }
+
+    #[test]
     fn the_spinner_covers_the_gap_before_the_first_frame() {
         const NO_FRAME_YET: bool = true;
         const FRAME_SHOWN: bool = false;
@@ -409,6 +441,7 @@ mod tests {
         let content = || PictureContent {
             locale: Locale::default(),
             audio_only: false,
+            cast_target: None,
             thumbnail: None,
             player_error: None,
             retry_hint: None,
@@ -452,5 +485,38 @@ mod tests {
         // Completely clipped/off-screen buffering player requests no repaint at all.
         let offscreen = Rect::from_min_size(pos2(0.0, -400.0), vec2(640.0, 360.0));
         assert_eq!(run_steady(offscreen), Duration::MAX);
+    }
+
+    #[test]
+    fn cast_badge_handles_narrow_surfaces_without_panicking() {
+        let ctx = egui::Context::default();
+        for width in [0.0, 20.0, 50.0, 105.0, 106.0, 320.0] {
+            let rect = Rect::from_min_size(pos2(0.0, 0.0), vec2(width, 60.0));
+            let mut output = ctx.run_ui(
+                egui::RawInput {
+                    screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(320.0, 200.0))),
+                    ..Default::default()
+                },
+                |ui| {
+                    picture_content(
+                        ui,
+                        rect,
+                        CornerRadius::ZERO,
+                        PictureContent {
+                            locale: Locale::default(),
+                            audio_only: false,
+                            cast_target: Some("Living Room TV with a very long device name"),
+                            thumbnail: None,
+                            player_error: None,
+                            retry_hint: None,
+                            demo_synthetic_images: false,
+                        },
+                        None,
+                        None,
+                    );
+                },
+            );
+            output.textures_delta.clear();
+        }
     }
 }

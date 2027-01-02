@@ -20,15 +20,20 @@ pub(super) struct RawLibrary {
     active_account: Option<u32>,
     alerts_seen_at: Option<i64>,
     alerts_notified_at: Option<i64>,
+    alerts_seen_ids: Vec<String>,
+    alerts_notified_ids: Vec<String>,
     hidden_videos: Vec<String>,
     blocked_channels: Vec<Channel>,
     sync: SyncMetadata,
+    open_tabs: Vec<Video>,
     account: Option<AccountSource>,
     playlists: Vec<DevicePlaylist>,
 }
 
 impl From<RawLibrary> for Library {
-    fn from(raw: RawLibrary) -> Self {
+    fn from(mut raw: RawLibrary) -> Self {
+        super::bound_alert_ids(&mut raw.alerts_seen_ids);
+        super::bound_alert_ids(&mut raw.alerts_notified_ids);
         let mut library = Self {
             subscriptions: Arc::new(raw.subscriptions),
             history: Arc::new(raw.history),
@@ -45,9 +50,12 @@ impl From<RawLibrary> for Library {
             active_account: raw.active_account,
             alerts_seen_at: raw.alerts_seen_at,
             alerts_notified_at: raw.alerts_notified_at,
+            alerts_seen_ids: Arc::new(raw.alerts_seen_ids),
+            alerts_notified_ids: Arc::new(raw.alerts_notified_ids),
             hidden_videos: Arc::new(raw.hidden_videos),
             blocked_channels: Arc::new(raw.blocked_channels),
             sync: Arc::new(raw.sync),
+            open_tabs: Arc::new(super::normalize_open_tabs(raw.open_tabs)),
             migrated_playlist_ids: false,
             account: raw.account,
             watched_ids: Arc::new(HashMap::new()),
